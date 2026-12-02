@@ -39,7 +39,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "The CTGAN paper (Xu et al., 2019) is the basis for the model. Two ideas make tabular GANs work: mode-specific normalisation for multimodal continuous columns, and conditional training-by-sampling for imbalanced categoricals. Neither is obvious, and both are implemented from the paper rather than inherited from a library.",
       "The synthetic-data survey (Jordon et al., 2022) and the SDMetrics scoring conventions set the evaluation. They are why the first validation run was measuring the wrong thing. A KS p-value is meaningless at n=10,000. The field scores the KS statistic, the effect size, instead.",
       "WGAN-GP (Gulrajani et al., 2017) is the stabiliser. Plain GAN training on tabular data is unstable. The gradient penalty keeps the critic honest, and PacGAN packing is a cheap defence against mode collapse.",
-      "TimeGAN (Yoon et al., 2019) covers sequential data. This project is tabular, so it was not used. It is the right next step for real fraud data.",
+      "TimeGAN (Yoon et al., 2019) covers sequential data. This project is tabular, so it was not used. It would be a sensible next step for real fraud data.",
       "West African microfinance dynamics set the calibration. Loan sizes run 50 to 2,000 USD. APRs sit at 8 to 30 percent. Default rates at 20 to 30 percent. Group-lending lowers that. Rural borrowers skew agricultural, urban borrowers skew trading. None of this is in the architecture papers, and without it the ground-truth data would be a fantasy.",
     ],
     constraints: [
@@ -72,7 +72,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         call: "Ship a deployed web app on a real backend, not a notebook.",
         reason:
-          "A notebook serves an analyst. A running app serves whoever needs the output. The model is served by a FastAPI backend behind a Next.js studio. Upload a CSV and copy it, or pick a domain and create from rules. Getting it live meant solving the unglamorous parts: a CPU-only torch image, a checkpoint that only unpickles under the right library versions. Those decide whether a thing runs in production or just on my machine.",
+          "A notebook serves an analyst. A running app serves whoever needs the output. The model is served by a FastAPI backend behind a Next.js studio. Upload a CSV and copy it, or pick a domain and create from rules. Getting it live meant dealing with practical problems: a CPU-only torch image, a checkpoint that only unpickles under the right library versions. Those decide whether a thing runs in production or just on my machine.",
       },
     ],
     pivots: [
@@ -119,7 +119,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "The UN WPP data portal's /data API is token-gated (returns 401 without a generated bearer token), so the obvious programmatic route was closed.",
       "Mid-project the machine's C: drive hit ~50 MB free. The PyMC conda environment, which pulls a multi-GB compiler toolchain, could not install.",
       "PyMC on Windows had no C++ compiler available, so PyTensor fell back to its slow no-compiler mode.",
-      "Examiner-grade accuracy: every figure had to regenerate from public data, and I refused to invent any number I couldn't source (I left the exact census total flagged for verification rather than guess).",
+      "Every figure had to regenerate from public data, and no number could be used without a source (I left the exact census total flagged for verification rather than guess).",
     ],
     decisions: [
       {
@@ -177,7 +177,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   "ayat": {
     slug: "ayat",
     problem:
-      "I had been reading the Qur'an my whole life through scrolling apps that treat the book as a list of 6,236 numbered cells. Every Quran app does the same thing: scroll, tap, scroll, tap. But the Qur'an is not linear. It loops. It cross-references itself. Surah 2 borrows imagery from Surah 12. Surah 12 mirrors structures from Surah 7. Reading it linearly is like reading a hypertext document with all the links removed. I wanted to make those connections physically visible. Let a reader feel the book's geometry instead of just see its text.",
+      "I had been reading the Qur'an my whole life through scrolling apps that treat the book as a list of 6,236 numbered cells. The apps I used all worked the same way: scroll, tap, scroll, tap. But the Qur'an often refers back to itself. Surah 2 borrows imagery from Surah 12. Surah 12 mirrors structures from Surah 7. Reading it as a list hides those links. I wanted to try making them visible.",
     research: [
       "The UMAP paper (McInnes, Healy 2018) is the reason for picking it over t-SNE. UMAP preserves global structure better, which is what the visualisation needs: themes have to land near each other across the whole corpus, not just locally.",
       "Two sentence-transformer candidates were tested: `all-mpnet-base-v2` (768-dim, slower) and `all-MiniLM-L6-v2` (384-dim, faster). MiniLM lost about 3% on cluster coherence over a 200-verse sample but ran 2.5x faster on CPU. MiniLM was picked because the corpus is fixed and the speed allows iterating on clustering parameters at no cost.",
@@ -227,7 +227,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         call: "AI tafsir cached per verse globally, not per user.",
         reason:
-          "Once the model has analysed verse 2:255, that analysis is the same for every user. I cache it server-side keyed on `surah:ayah`, so the second user pays nothing. With ~6,236 verses, the entire tafsir corpus costs about $30 to generate once, then is free forever.",
+          "Once the model has analysed verse 2:255, that analysis is the same for every user. I cache it server-side keyed on `surah:ayah`, so the second user pays nothing. With ~6,236 verses, the entire tafsir corpus costs about $30 to generate once, and costs nothing after that.",
       },
       {
         call: "Custom pill dropdown for reciter selection, not native <select>.",
@@ -241,7 +241,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       },
     ],
     pivots: [
-      "The feature I was proudest of designing did not survive measurement, and killing it was the right call. The plan was that a question would fan the matching verses into a ring of labelled arcs, so 'mercy' would separate into mercy-as-forgiveness, mercy-as-provision, mercy-as-withheld-punishment. I built a demo on synthetic vectors and it looked beautiful. Then I checked it against the actual corpus. The residual after removing the query direction is essentially one-dimensional: across five queries the first eigenvalue carries 22-33% of the variance and the second only 4-6%, indistinguishable from the third and fourth. My two-axis fan was spreading verses along one real direction and one axis of pure noise. I tried clustering the matched set instead, and k-means silhouette scored 0.03-0.07 for every k from 2 to 6, which is near zero, meaning the groups overlap almost entirely. This corpus is semantically continuous rather than clumpy, which is the same property that made HDBSCAN call 78% of it noise.",
+      "The feature I liked most did not survive measurement, so I dropped it. The plan was that a question would fan the matching verses into a ring of labelled arcs, so 'mercy' would separate into mercy-as-forgiveness, mercy-as-provision, mercy-as-withheld-punishment. I built a demo on synthetic vectors and it looked beautiful. Then I checked it against the actual corpus. The residual after removing the query direction is essentially one-dimensional: across five queries the first eigenvalue carries 22-33% of the variance and the second only 4-6%, indistinguishable from the third and fourth. My two-axis fan was spreading verses along one real direction and one axis of pure noise. I tried clustering the matched set instead, and k-means silhouette scored 0.03-0.07 for every k from 2 to 6, which is near zero, meaning the groups overlap almost entirely. This corpus is semantically continuous rather than clumpy, which is the same property that made HDBSCAN call 78% of it noise.",
       "What survived that measurement is different from what I designed. One axis of difference is real and reads as a genuine polarity: for 'mercy' it runs from divine attribute (The Most Merciful) to mercy enacted (protect them from evil consequences); for 'patience in hardship' from the counsel to be patient to the affliction itself; for 'forgiving my father' from literal kin to repentance before God. So the galaxy spreads answers along one named axis instead of a fictional ring, and the two ends are labelled by one cached model call rather than the arcs I could not produce. The visualisation now claims only as much structure as the data contains.",
       "First version did the embedding + clustering at request time on Vercel Edge. It worked but took 8 seconds on cold start. Moved everything to a one-shot Python pipeline that writes the static file at build time. Cold start is now instant. Documented in commit 9520c55: galaxy physics, video reset, debounce, shooting stars all stabilised together.",
       "Originally fetched the AI analysis on every verse open. Realised most users skim, so I made it click-to-reveal, the analysis only fetches when the user explicitly asks for it. Cut my LLM spend by ~70%. This pattern became the default for every AI feature in v2.",
@@ -272,17 +272,17 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     regret:
       "I proposed the labelled-arc feature publicly before I had tested whether the structure existed. The write-up was confident, the demo was persuasive, and the whole thing rested on synthetic vectors with the clusters planted in them by construction. If I had run the eigenvalue check first, an afternoon's work, I would have designed the one-dimensional version from the start.",
     takeaway:
-      "When the corpus is fixed, do the expensive work once and ship the artefact. When the per-user cost is zero, the app runs on free tiers forever. The narrower lesson: measure the claim your design depends on before you build on it. Two thirds of the proposed feature died to an eigenvalue check and a silhouette score.",
+      "Because the text never changes, the expensive work can be done once, which keeps the running cost close to zero. The more useful lesson for me was to measure the claim a design depends on before building on it. Two thirds of the proposed feature died to an eigenvalue check and a silhouette score.",
   },
   "vantage": {
     slug: "vantage",
     problem:
-      "Tech news is unreadable. The volume per day is in the hundreds of thousands of articles globally, and most of it is noise, patch notes, gadget sales, recycled press releases, identical takes on the same Reuters wire. I wanted a feed that did the synthesis for me, scored each story by signal strength, and let me skim only what mattered across six regions. I also wanted it to read like editorial, in the register of Ben Thompson or The Economist.",
+      "I found it hard to keep up with technology news. Hundreds of thousands of articles are published every day, and many repeat the same story or add little to it. I wanted a feed that did the synthesis for me, scored each story by signal strength, and let me skim only what mattered across six regions. I also wanted the summaries to read like short editorials rather than lists of facts.",
     research: [
       "The Stratechery structure is the model: every piece is a verdict (the headline IS the thesis), follow the money first, name names, end with a falsifiable prediction. It became an explicit system prompt with banned phrases ('In a move that…', 'It's worth noting…') and required structures.",
       "NewsAPI's free tier sets the pipeline: 100 requests/day, language=en filter, 10 articles per query. That number rules out parallel fan-out across six regions, so the regions chain through a single daily run.",
       "Vercel's Hobby plan sets the constraints: crons run once per day max, edge functions time out at 60s. Those two limits shaped everything: chain-of-regions through a single cron, every region fits inside 60s, drop the slowest sub-pipelines.",
-      "The provider's pricing tiers made Haiku the choice. Sonnet costs 3x as much. For an unattended synthesise-and-score pipeline, Haiku at one-third the cost is the right trade. The strict prompt carries the editorial voice.",
+      "The provider's pricing tiers made Haiku the choice. Sonnet costs 3x as much. For an unattended summarise-and-score pipeline, Haiku at a third of the cost seemed a reasonable trade. The strict prompt carries the editorial voice.",
       "RSS (RFC 5005 and the general specs) is the entry point. Most regional tech publications publish RSS even if their websites are bad, Africa especially: TechCabal, Disrupt Africa, Iwacu. RSS was the cheapest way in.",
     ],
     constraints: [
@@ -357,7 +357,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   "gambia-legal-aid": {
     slug: "gambia-legal-aid",
     problem:
-      "Gambians have almost no access to legal information. Lawyers are scarce and expensive, a one-hour consultation is more than a week's wage for most. The laws themselves are scattered across PDFs that most people will never find or be able to read. Hallucinated legal advice from a chatbot would be actively harmful: a person told they have rights they don't, or vice versa, in matters of arrest, dismissal, eviction, domestic violence. The requirement was a chatbot that refuses to invent an answer, even at the cost of being less useful.",
+      "Legal information is hard to reach for many people in The Gambia. Lawyers are few and costly, and the laws themselves are spread across separate PDF files that are difficult to find and read. Hallucinated legal advice from a chatbot would be actively harmful: a person told they have rights they don't, or vice versa, in matters of arrest, dismissal, eviction, domestic violence. The requirement was a chatbot that refuses to invent an answer, even at the cost of being less useful.",
     research: [
       "The full text of every Act ingested (Constitution, Criminal Code, Labour Act, Children's Act, Sexual Offences Act, Domestic Violence Act, Immigration Act, Rent Act 2014/2017/2024) set the system prompt. Grounding cannot be enforced without knowing what grounded actually means.",
       "Westlaw and LexisNexis cite by section number, sub-section, and Act. The retrieval had to surface those exact metadata pieces or the citations would be unverifiable.",
@@ -450,7 +450,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   "dalasi-pulse": {
     slug: "dalasi-pulse",
     problem:
-      "Remittances are ~20% of The Gambia's GDP. Every Gambian family has someone abroad sending money home. The Central Bank of The Gambia has internal forecasts of FX rates and remittance inflows; ordinary Gambians don't. There is no public-facing forecast of what the Dalasi will do next month, no dashboard showing diaspora corridors, no calculator for 'what will £100 be worth when I receive it'. I built the citizens' version: a public dashboard that shows what the Dalasi is doing, where remittances are coming from, and what the next six months look like, so a family deciding when to send or receive can plan instead of guess.",
+      "Remittances are ~20% of The Gambia's GDP. Many Gambian families rely on money sent from relatives abroad. The Central Bank of The Gambia has internal forecasts of FX rates and remittance inflows; ordinary Gambians don't. There is no public-facing forecast of what the Dalasi will do next month, no dashboard showing diaspora corridors, no calculator for 'what will £100 be worth when I receive it'. I wanted to try a public version: a dashboard that shows what the Dalasi is doing, where remittances are coming from, and what the next six months look like, so a family deciding when to send or receive can plan instead of guess.",
     research: [
       "The Central Bank of The Gambia's annual reports (2019-2024) set the currency list (USD, EUR, GBP, CHF, JPY) and the seasonality: remittance peaks during Ramadan, Eid, school-year start in September.",
       "The World Bank KNOMAD methodology on bilateral remittance estimation is the source. The data is corridor-level: UK to GM, US to GM, ES to GM, DE to GM. The methodology matters because the numbers are mostly imputed from migration stocks and sender-country incomes, not actual transaction data.",
@@ -533,96 +533,77 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   "forge": {
     slug: "forge",
     problem:
-      "I kept skipping days on my own learning and lying to myself about it. Streak apps don't work because they're trivially fakeable, you tap 'yes I studied' and move on. I wanted a lock screen that would actually grill me on what I claimed to have done, the way a good coach would. The app's job is to push back when I try to coast.",
+      "FORGE started as a personal tool. I kept skipping days of study and telling myself I had not, and streak apps did not help because a single tap marks a day as done. The first version was a lock screen that asked what I had done that day and questioned vague answers. Using it taught me that a conversation can be talked around, while finished work cannot. So FORGE became what it is now: a mentored learning platform in which a week only counts once it is backed by real commits and deployed work, and a mentor has approved it.",
     research: [
-      "The behavioural-economics literature on commitment devices (Karlan's stickK, Beeminder's monetary penalties, Forest's tree-killing) is the reference. The apps that work make failure expensive in a way the user actually feels.",
-      "The structure of a good cross-examination (Reid technique critique, NIJ structured interviewing) is the model for the interrogator. What makes it hard to fake is asking for SPECIFICS the liar doesn't have. 'What did you build?' is gameable. 'What was the bug, what did you try first, why didn't it work?' isn't.",
-      "Apple's Screen Time and Android's Focus Mode share the same flaw: they can be disabled from inside themselves. If the constraint can be turned off when willpower is low, it does nothing. Settings live behind a PIN.",
-      "OpenRouter's routing model is the fit. Quality on a daily 200-token interrogation is fine across many models. Locking to one provider costs more without a quality benefit.",
-      "Accountability-pod patterns from Nat Eliason and Tim Ferriss are the reference.",
+      "Work on commitment devices (stickK, Beeminder) suggested that a commitment holds better when failing it has a visible cost. That shaped the early streak design.",
+      "Structured interviewing guidance suggested that specific questions ('what was the bug, what did you try first?') are harder to answer vaguely than general ones. That shaped the first version's questions.",
+      "Screen Time and Focus Mode can both be switched off from inside themselves, which made me think about where a constraint should live so that it still works when motivation is low.",
+      "For the current platform, existing curricula and roadmaps were the reference for the 13 career tracks, and the Society of Actuaries syllabi for Exams P and FM were the reference for the practice engine.",
     ],
     constraints: [
-      "Has to be impossible to bypass casually, a checkbox isn't enough.",
-      "Has to feel earned to unlock, not annoying, otherwise you uninstall it within a week.",
-      "LLM cost per check-in had to stay near zero, since this fires every day, every user.",
-      "Has to work without the user opening the app, push notification at the lock-time.",
-      "Couldn't be coercive in a way that crosses ethical lines (no surveillance, no shaming).",
+      "Progress had to be checked against something outside the learner's own report.",
+      "Checks had to be strict enough to mean something without feeling punishing, or people would stop using it.",
+      "Running costs had to stay close to zero, since it runs on free tiers.",
+      "It could not rely on surveillance or public shaming to work.",
     ],
     decisions: [
       {
-        call: "An LLM interrogator, not a form.",
+        call: "Verify the week against commits and deployed work.",
         reason:
-          "A form asks 'what did you do today?' and accepts any answer. The interrogator reads your claim and asks specific cross-examining follow-ups. Generic 'I studied React' gets pushed back: 'what specifically did you build, what was the bug, what would you do differently?' The system prompt is calibrated to reject vague claims and require specifics.",
+          "In the first version a language model questioned the learner about their day. It helped, but a confident description could still get through. Checking each week against the learner's actual GitHub commits and a deployed URL is harder to fake and easier to review.",
       },
       {
-        call: "PIN-locked settings, not user-disable.",
+        call: "A mentor releases and approves each week.",
         reason:
-          "If the app can be disabled from inside the app, it will be, when willpower runs out at 11 PM after a bad day. Settings live behind a PIN that was set when the decision was fresh and cannot be changed without re-entering it. Same logic as ScreenTime parental controls. The PIN is checked server-side, so clearing the app cache or reinstalling does not help.",
+          "Automated checks can confirm that work exists, not that it is good. A mentor's approval covers the part software cannot judge.",
       },
       {
-        call: "OpenRouter, not major AI labs direct.",
+        call: "Settings that cannot be changed on impulse (first version).",
         reason:
-          "OpenRouter routes to whatever model is cheapest while meeting quality bar. For a daily 200-token interrogation, GPT-4o-mini or Llama 3.3 70B is fine. I save 10x vs hardcoding to a single provider, and if one provider goes down the app keeps working. Provider neutrality is the right architecture for high-volume low-stakes calls.",
+          "In the lock-screen version, settings sat behind a PIN set in advance, because I found I wanted to switch the app off on exactly the days it mattered.",
       },
       {
-        call: "Streak resets on skip, no make-ups, no buybacks.",
+        call: "Signed certificates.",
         reason:
-          "If yesterday can be bought back with twice the work today, the gamble becomes attractive and skipping increases. Streak loss has to be permanent or it is not a deterrent.",
-      },
-      {
-        call: "Accountability pods, small groups (3-5), public skip notifications.",
-        reason:
-          "Internal motivation is unreliable. External accountability is harder to fool. When you skip, your pod sees it. When they skip, you see it. Built this in (commit 7fbcdb2). Opt-in because forced groups feel coercive.",
-      },
-      {
-        call: "Public build log, posts of what users built, opt-in.",
-        reason:
-          "A public stream of 'today I built X' creates a soft pressure to have something interesting to post.",
-      },
-      {
-        call: "Grace days, but limited and visible.",
-        reason:
-          "Pure no-skip is too brittle. Real life: travel, illness, family emergencies. I added 3 grace days per quarter, visible in the streak UI. Using them costs nothing but is visible to your pod. Skipping without grace days resets the streak.",
+          "A certificate is only useful if an employer can check it, so each one is signed and verifiable.",
       },
     ],
     pivots: [
-      "Original interrogator was too soft, accepted 'I studied for 2 hours' without follow-up. Tightened the system prompt: 'Reject any claim that lacks specifics. Ask for what was built, what failed, what was learned.' Pass rate dropped 40%. Iteratively rewrote the prompt 6+ times to get the right level of skepticism.",
-      "First model was the model Sonnet, which was overkill and expensive for daily check-ins. Moved to OpenRouter with cheaper routing (Llama / Gemma / Mixtral, picked by cost-quality bid). Quality stayed identical, cost dropped 90%.",
-      "Tried camera-based proctoring, make the user appear on camera during interrogation to make lying harder. Removed it (commit b032662). Reasons: too invasive for the religious and privacy-conscious users I cared about, and it proved you were physically there without preventing lying about what was done.",
-      "Added a leaderboard of streaks. Removed it (commit b032662). Public ranking turned the system into a competition and produced the wrong incentive: people gaming streak length instead of doing work. Built it, shipped it, removed it.",
-      "Re-entry flow: when a user broke their streak, the original UX showed them a sad face and 'streak: 0'. Felt punishing in a demoralising way, not a productive way. Rewrote the re-entry as 'day 1 again, what's the first specific thing you'll build?' (commit 7fbcdb2).",
-      "Initially required sign-up for every visit. Added a guest/demo mode (commit 12cdb83). Users try the interrogator without creating an account, data wipes on tab close. Activation went up about 10x.",
+      "The first questioning prompt accepted answers like 'I studied for 2 hours' without follow-up. I rewrote it several times to ask for specifics without sounding harsh.",
+      "I tried asking the user to appear on camera during check-ins. I removed it: it was intrusive, and it showed that someone was present without showing what they had done.",
+      "I added a public streak leaderboard and later removed it, because it encouraged people to protect a number rather than do the work.",
+      "When a streak broke, the early version showed a zero and a sad face. I changed it to ask for the first specific thing the user would build next, which felt more like a restart than a penalty.",
+      "Sign-up was required from the start, so I added a guest mode (commit 12cdb83) that lets people try it with data wiped when the tab closes.",
+      "The biggest change was moving from questioning a learner about their day to verifying finished work against roadmaps, with a mentor in the loop.",
     ],
     weaknesses: [
-      "I had not built a NextAuth v5 app before. Spent days on the new auth.config / middleware patterns. NextAuth v4, then v5 is a breaking redesign. Had to rebuild the whole auth surface around the new useSession hook + edge-friendly middleware.",
-      "I underestimated how aggressive my own willpower-bypass instincts would be. Built features assuming users would respect them; tested on myself; immediately broke them by uninstalling and reinstalling. Hardened them against my own future self. The PIN lock is there because I tried to disable it on day 3.",
-      "Prompt engineering for 'be skeptical without being cruel' is a delicate calibration. Overshoot and the app feels mean and people uninstall. Undershoot and it accepts anything. Eventually settled on a tone that's like a respectful old coach: 'I hear you. Tell me more. What was the actual bug you hit?'",
-      "Cron jobs on Vercel free tier max at one per day. I needed multiple, one for daily check-ins, one for streak-loss notifications, one for digest emails. Worked around it by triggering downstream crons from the daily one (chain pattern, same as VANTAGE).",
+      "I had not used NextAuth v5 before, and its configuration differs a lot from v4, so I spent several days rebuilding the authentication around it.",
+      "I underestimated how quickly I would try to get around my own rules. Testing on myself is what led to the PIN on settings.",
+      "Writing a prompt that is sceptical without being unkind took many attempts, and I am still not sure it is right.",
+      "Vercel's free tier allows one scheduled job a day, so the daily job triggers the others in sequence.",
     ],
     outcome: [
-      "Daily lock-screen interrogation, ~200 tokens/day per user via OpenRouter",
-      "PIN-protected settings (anti-cheat against your future self)",
-      "Streak engine with no buy-back, 3 quarterly grace days",
-      "Accountability pods (3-5 users, opt-in, peer skip-visibility)",
-      "Public build log",
-      "Re-entry flow that reframes failure as fresh start",
-      "Guest/demo mode for instant try-without-signup",
-      "PWA, share certificates, OG images, onboarding shortcut",
-      "Removed features (leaderboard, camera proctoring) when they produced wrong incentives",
+      "13 career roadmaps, 12 to 43 weeks long, with curated video resources",
+      "Weekly progress verified against GitHub commits and deployed URLs",
+      "Mentors who release and approve each week",
+      "Signed certificates that an employer can verify",
+      "An Exam P and FM practice engine with graded, non-repeating questions",
+      "Guest mode for trying it without an account",
+      "Still in development",
     ],
     regret:
-      "I'd add a calendar-blocking feature: when you set 'I'll build between 7 AM and 9 AM tomorrow', the app automatically blocks distracting apps during that window. Pure check-in is reactive. Pre-commitment + blocking is proactive. Adding next iteration.",
+      "I would have tested the core idea, that verified work beats self-reporting, with a few real learners much earlier, instead of building features for a version I was the only user of.",
     takeaway:
-      "The leaderboard and camera proctoring both shipped and were later removed when they produced the wrong incentive.",
+      "The first version tried to judge what people said they had done. The current one checks what they actually produced, which so far seems both simpler and fairer.",
   },
   "hireiq": {
     slug: "hireiq",
     problem:
-      "Job application forms are a disaster for both sides. Candidates dump CVs into black holes; hiring teams drown in unqualified applications. The conversation that should be happening, 'tell me about a project, I'll ask follow-ups', is replaced with a static form. A static form can't ask follow-ups, can't probe weak answers, and can't tell a strong candidate from a polished CV. I built an AI that has the conversation instead, and produces a scored, defensible report at the end.",
+      "Application forms are frustrating on both sides. Candidates often hear nothing back, and hiring teams receive many applications that are hard to compare. The conversation that should be happening, 'tell me about a project, I'll ask follow-ups', is replaced with a static form. A static form can't ask follow-ups, can't probe weak answers, and can't tell a strong candidate from a polished CV. I built a system that holds that conversation instead and produces a scored report at the end, with the reasoning shown.",
     research: [
       "Structured-interview research (Schmidt & Hunter 1998 meta-analysis, more recent McDaniel reviews) is the basis. Structured interviews predict job performance about 2x better than unstructured ones. Key levers: rubric-based scoring, anchored rating scales, multiple criteria per run.",
       "Workday, Greenhouse and Lever structure their candidate pipelines around the static form, which is what 1990s HR software was. The conversation is absent from all three.",
-      "Gemini Flash 2.0 was the choice for latency and cost: sub-second responses, 10x cheaper than GPT-4. For a high-volume conversational interviewer, latency and cost matter more than peak reasoning ability.",
+      "Gemini Flash 2.0 was the choice for latency and cost: fast responses at a much lower cost than larger models. For a high-volume conversational interviewer, latency and cost matter more than peak reasoning ability.",
       "Legal hiring constraints (EEOC US, GDPR EU, employment law) set the boundaries on what the AI can ask and what the report can say. Protected-category questions are avoided; assessments are role-relevant.",
       "WeasyPrint and CSS-print specs are the PDF path. PDF generation from HTML is well-trodden, but small mistakes (missing print stylesheet, browser-quirk fonts) ruin the output.",
     ],
@@ -637,7 +618,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         call: "Gemini Flash 2.0, not GPT-4 or the model.",
         reason:
-          "Conversational interviewing is high-volume, low-stakes-per-token (the report is where reasoning matters, not the question generation). Flash is sub-second, 10x cheaper than GPT-4, and quality is fine for structured Q&A. Saving budget for scoring, where quality actually matters.",
+          "Conversational interviewing is high-volume, low-stakes-per-token (the report is where reasoning matters, not the question generation). Flash is fast, much cheaper than larger models, and good enough for structured questions. Saving budget for scoring, where quality actually matters.",
       },
       {
         call: "Adaptive follow-up, not a fixed question list.",
@@ -707,7 +688,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   "credit-risk-scorecard": {
     slug: "credit-risk-scorecard",
     problem:
-      "Microfinance institutions in West Africa make lending decisions on intuition because the analytical infrastructure isn't there. Loans are granted or denied based on the loan officer's read of the applicant's character, with results that range from biased to disastrous depending on the officer. I wanted to build a Basel II-compliant credit scorecard from scratch, not import a black-box library, to actually understand WoE, IV, points conversion, validation gauntlets, and stress testing the way an actuary would. It gives the loan officer a quantified second opinion rather than taking the decision off them.",
+      "Microfinance institutions in West Africa make lending decisions on intuition because the analytical infrastructure isn't there. Decisions can depend heavily on the individual loan officer's judgement. I wanted to build a credit scorecard following the Basel II approach myself, rather than through a library, to understand WoE, IV, points conversion, validation and stress testing properly. It gives the loan officer a quantified second opinion rather than taking the decision off them.",
     research: [
       "Naeem Siddiqi's 'Credit Risk Scorecards' is the methodology reference. The WoE/IV chapter is the core of the pipeline.",
       "The Basel II framework (BCBS Pillar 1) sets the target. The Internal Ratings-Based Approach has three components: PD (probability of default), LGD (loss given default), EAD (exposure at default). The scorecard implements PD; the rest are placeholders for the next iteration.",
@@ -784,7 +765,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     regret:
       "I'd swap synthetic data for real anonymised data the moment I have access. The synthetic generator is calibrated to public stats, but it cannot capture interaction effects I have not thought of. I also need to extend to LGD and EAD for full Basel II coverage.",
     takeaway:
-      "In regulated domains, explainability is the constraint that picks the model. Logistic regression with WoE is the industry standard because a regulator can read the points off it. Random-split metrics that look good but will not survive production are how models fail after deployment.",
+      "In a regulated setting, being able to explain the model mattered as much as its accuracy, which is a large part of why WoE logistic regression is so widely used. I also learned that a random split can make a model look better than it will be on later loans.",
   },
   "life-insurance-risk": {
     slug: "life-insurance-risk",
@@ -866,7 +847,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     regret:
       "I'd add a reserves projection module: given current policies and the mortality model, what's the IBNR (incurred but not reported) estimate? I also need to add LGD and EAD analogues for life products (sum-assured at risk).",
     takeaway:
-      "The textbook explains Gompertz-Makeham. Writing the gradient descent yourself shows why the second term matters in the data you actually have.",
+      "Reading about Gompertz-Makeham explained the formula. Fitting it myself showed me why the second term matters.",
   }
 };
 
