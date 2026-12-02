@@ -73,17 +73,17 @@ export function About() {
           </div>
 
           <h2 className="mt-14 text-[13px] font-semibold uppercase tracking-[0.08em] text-text">
-            What I am looking for
+            Where my work is going
           </h2>
           <div className="measure mt-4 space-y-5 text-[1.0625rem] leading-[1.75] text-text">
             <p>
-              A funded master&apos;s in statistics or data science, where I can
-              go deeper on Bayesian methods, forecast uncertainty and models
-              that have to work outside the data they were trained on. In the
-              meantime, internships and research assistant roles in statistics,
-              data science or actuarial work. I am reading Lee-Carter, Cox models
-              and the Basel II framework alongside coursework, toward the
-              actuarial exams.
+              One question runs through all three of my papers: does a model,
+              and the uncertainty it reports, still hold when it is used in a
+              country it was not built for? It matters most in places like The
+              Gambia, where models are often borrowed from elsewhere. I intend
+              to keep working on it, with more depth in Bayesian methods and in
+              mortality and risk modelling. Alongside my coursework I am
+              studying for the actuarial exams.
             </p>
           </div>
 

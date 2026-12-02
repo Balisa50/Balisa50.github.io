@@ -25,13 +25,12 @@ export function Contact() {
         <div className="lg:col-span-7">
           <p className="label">Contact</p>
           <h1 id="contact-heading" className="display mt-6 text-[clamp(2.25rem,5vw,3.75rem)]">
-            Write to me.
+            Get in touch
           </h1>
           <p className="measure mt-6 text-[1.0625rem] leading-[1.75] text-text">
-            I am looking for internships and research assistant roles in
-            statistics, data science and actuarial work, and for a funded
-            master&apos;s place in statistics or data science. If you are
-            reviewing an application, the CV has everything in one place.
+            Thank you for taking the time to look through my work. If you have a
+            question about a project or a paper, email is the most reliable way
+            to reach me. The CV sets out the full record on two pages.
           </p>
 
           <div className="mt-10 flex flex-col items-start gap-4 text-[15px]">

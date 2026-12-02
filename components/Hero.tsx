@@ -22,12 +22,8 @@ export function Hero() {
     >
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="label hero-item flex items-center gap-2">
-            <span
-              className="inline-block h-1.5 w-1.5 rounded-full bg-status-live"
-              aria-hidden="true"
-            />
-            Open to internships &amp; graduate study · {PROFILE.location}
+          <p className="label hero-item">
+            Statistics · Machine learning · Applied research
           </p>
 
           <p
@@ -55,20 +51,21 @@ export function Hero() {
             className="hero-item measure mt-8 text-[1.0625rem] leading-[1.7] text-text"
             style={{ animationDelay: "0.18s" }}
           >
-            I work on statistical models for places where the data is thin,
-            mostly West Africa, and on the checks that say whether to trust
-            them. A lot of what I know came from getting those checks wrong
-            first: answers that cited sections which did not exist, and
-            validation splits that flattered the model.
+            I am a final-year statistics student from The Gambia. I build
+            models for questions about West Africa where the data is
+            incomplete, such as how many people will live in The Gambia in
+            2074, and the software that lets other people use them. Most of my
+            time goes into checking whether a result can be trusted before I
+            show it to anyone.
           </p>
 
           <p
             className="hero-item measure mt-4 text-[1.0625rem] leading-[1.7] text-text-secondary"
             style={{ animationDelay: "0.21s" }}
           >
-            Three working papers, eleven projects built end to end, and
-            a final year at KNUST. Looking for internships and a funded
-            master&apos;s place in statistics or data science.
+            So far that work has produced three research papers, written up as
+            working drafts, and eleven projects, most of which you can try
+            online.
           </p>
 
           <nav
