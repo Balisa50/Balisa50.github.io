@@ -1,6 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Download, Mail } from "lucide-react";
+import { Download, Mail } from "lucide-react";
 import { PROFILE } from "@/lib/projects";
 
 /**
@@ -106,16 +105,6 @@ export function About() {
               <Mail className="h-4 w-4" aria-hidden="true" />
               Email me
             </a>
-            <Link
-              href="/build-log"
-              className="group inline-flex min-h-11 items-center gap-2 text-text-secondary transition-colors hover:text-ink"
-            >
-              The build log
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
           </nav>
         </div>
 

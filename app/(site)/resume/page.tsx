@@ -295,7 +295,7 @@ export default function ResumePage() {
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h3 className="text-[16px] font-medium text-ink">BSc Statistics</h3>
           <span className="font-mono text-[11px] text-text-faint">
-            2024 - Present
+            2023 - Present
           </span>
         </div>
         <p className="mt-0.5 text-[14px] italic text-text-secondary">

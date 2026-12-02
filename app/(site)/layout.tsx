@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
  * Chrome shared by the intro page and the five routes.
  *
  * This is a route group, so it adds nothing to the URL. It exists because the
- * nav and the footer belong on /, /work, /papers, /build-log, /about and
+ * nav and the footer belong on /, /work, /papers, /about and
  * /contact and on nothing else. They deliberately do NOT belong on
  * /case-studies/<slug>, which is chrome-free so a study can be shared on its
  * own, so this cannot move up into the root layout.
