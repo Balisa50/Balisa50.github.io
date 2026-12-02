@@ -105,7 +105,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   "gambia-population-projection": {
     slug: "gambia-population-projection",
     problem:
-      "The Gambia has no complete civil registration. Deaths go largely unrecorded, so there is no national time series of age-specific death rates, and the country is absent from the Human Mortality Database, the standard input for mortality forecasting. Every long-range public decision still runs on population projections: how many classrooms to build, how large the future labour force and pension bill will be, how many clinics to staff. The only figures available are the UN's. Those were finalised before The Gambia's first-ever digital census in 2024. I wanted to build an independent projection, based on the 2024 census, with uncertainty quantified, that a Gambian could check and a planner could use.",
+      "Death registration in The Gambia is still incomplete, so there is no national time series of age-specific death rates, and the country is absent from the Human Mortality Database, the standard input for mortality forecasting. Every long-range public decision still runs on population projections: how many classrooms to build, how large the future labour force and pension bill will be, how many clinics to staff. The only figures available are the UN's. Those were finalised before The Gambia's first digital census in 2024. I wanted to build an independent projection, based on the 2024 census, with uncertainty quantified, that a Gambian could check and a planner could use.",
     research: [
       "Lee & Carter's 1992 paper is the basis for the model. The single-index log-bilinear structure (log m(x,t) = a_x + b_x k_t) is the backbone of every mortality forecast the UN publishes. The classical SVD version was the first implementation, as a transparent baseline.",
       "Brouhns, Denuit & Vermunt (2002) is the Poisson log-bilinear approach. The standard SVD assumes homoskedastic Gaussian errors on log-rates, which is wrong where death counts are small and noisy. Exactly The Gambia's case. Poisson-on-deaths is the principled fix and the basis for the Bayesian version.",
@@ -115,7 +115,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "The Human Mortality Database does not list The Gambia. The thing that made the project feasible is the Farafenni Health & Demographic Surveillance System, running since 1981, and Basse since 2007. Rare multi-decade empirical mortality data for a sub-Saharan country.",
     ],
     constraints: [
-      "No civil registration, no national age-specific death-rate series, The Gambia is absent from the HMD. Any model runs on reconstructed or surveillance data, and pretending otherwise would be indefensible to an examiner.",
+      "Death registration is incomplete, there is no national age-specific death-rate series, and The Gambia is not in the HMD. Any model therefore runs on reconstructed or surveillance data, and the write-up has to say so.",
       "The UN WPP data portal's /data API is token-gated (returns 401 without a generated bearer token), so the obvious programmatic route was closed.",
       "Mid-project the machine's C: drive hit ~50 MB free. The PyMC conda environment, which pulls a multi-GB compiler toolchain, could not install.",
       "PyMC on Windows had no C++ compiler available, so PyTensor fell back to its slow no-compiler mode.",
@@ -125,7 +125,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         call: "Make the data-scarcity limitation the research question, not a footnote.",
         reason:
-          "The obvious version of this project is to fit Lee-Carter to the available series and publish a point estimate. That leaves the central problem, no national death registration, unaddressed. So I reframed: how does one build a credible, uncertainty-honest projection for a country with no death registration, and how much do the answers depend on the method and the data vintage?",
+          "The obvious version of this project is to fit Lee-Carter to the available series and publish a point estimate. That leaves the central problem, incomplete death registration, unaddressed. So I reframed: how does one build a credible, uncertainty-honest projection for a country with incomplete death registration, and how much do the answers depend on the method and the data vintage?",
       },
       {
         call: "Pin the data to the UN team's open R package, not the token-gated API.",
@@ -741,7 +741,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         call: "Validation gauntlet: Gini, KS, PSI, ROC, all required to pass.",
         reason:
-          "Three different lenses on model quality: Gini (overall discrimination, want > 0.4), KS (best cutoff separation, want > 0.3), PSI (population stability over time, want < 0.1). A model that passes one and fails another is a red flag. I rejected several feature sets that had high Gini but unstable PSI before settling on the final set. Final: Gini 0.29 and KS 0.23 on the time-based holdout, both short of those thresholds, with PSI 0.008 comfortably inside. The discrimination ceiling is set by the generator, not the modelling: no feature clears Strong information value (previous_defaults tops out at IV 0.13, total IV across the eight selected features is about 0.51), and a scorecard cannot separate better than its features do. The number reported is the one the pipeline actually produces.",
+          "Three different lenses on model quality: Gini (overall discrimination, want > 0.4), KS (best cutoff separation, want > 0.3), PSI (population stability over time, want < 0.1). A model that passes one and fails another is a red flag. I rejected several feature sets that had high Gini but unstable PSI before settling on the final set. Final: Gini 0.27 and KS 0.21 on the time-based holdout, both short of those thresholds, with PSI 0.002 comfortably inside. The discrimination ceiling is set by the generator, not the modelling: no feature reaches Strong information value (the strongest, dti_ratio, reaches IV 0.15, and the ten selected features sum to about 0.59), and a scorecard cannot separate better than its features do. The number reported is the one the pipeline actually produces.",
       },
       {
         call: "Time-based holdout, not random-split holdout.",
@@ -789,7 +789,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   "life-insurance-risk": {
     slug: "life-insurance-risk",
     problem:
-      "I wanted to learn actuarial science by doing, not by reading textbooks. Built a full life insurance risk model for Sub-Saharan Africa from scratch, mortality, survival analysis, premium pricing, Monte Carlo VaR. Every step is implemented myself rather than imported from an actuarial package. Sub-Saharan Africa specifically, because the standard models are calibrated on US and UK data. They under-represent the constant background hazard rate that matters here: accidents, infectious disease, road traffic. They also over-represent old-age mortality patterns that do not apply to a younger population.",
+      "I wanted to learn actuarial science by applying it as well as reading it, so I built a full life insurance risk model for Sub-Saharan Africa from first principles: mortality, survival analysis, premium pricing and Monte Carlo VaR. All data is synthetic, so the project demonstrates the method and does not measure real mortality experience. Every step is implemented myself rather than imported from an actuarial package. Sub-Saharan Africa specifically, because the standard models are calibrated on US and UK data. They under-represent the constant background hazard rate that matters here: accidents, infectious disease, road traffic. They also over-represent old-age mortality patterns that do not apply to a younger population.",
     research: [
       "Gompertz (1825) and Makeham (1860) are the basis. Pure Gompertz models exponential mortality increase with age; Makeham adds a constant background hazard. For Sub-Saharan Africa, where the constant hazard is materially higher (malaria, road traffic, infectious disease), the Makeham term is essential. The original papers, rather than the textbook summaries, are where the second term's role becomes clear.",
       "Cox (1972) Proportional Hazards is the survival-analysis standard. The C-index (concordance) is the equivalent of AUC. Industry-standard 'good' is above 0.7, 'excellent' above 0.8.",

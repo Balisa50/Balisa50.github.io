@@ -84,7 +84,7 @@ const PROJECTS = [
     name: "The Gambia 2074",
     tech: "Python, PyMC, NumPy, pandas",
     bullets: [
-      "Projected national population to 2074 for a country with no death registration, using Lee-Carter mortality in classical, Bayesian Poisson and coherent multi-country forms feeding a cohort-component model.",
+      "Projected national population to 2074 for a country where death registration is incomplete, using Lee-Carter mortality in classical, Bayesian Poisson and coherent multi-country forms feeding a cohort-component model.",
       "Validated the engine against the United Nations projection to within 1 percent, and backtested the mortality forecast to a mean error of 0.65 years over 13 held-out years.",
       "Found that published UN figures sit about 13 percent above the 2024 census, and re-based the projection accordingly."
     ],
@@ -326,7 +326,7 @@ export default function ResumePage() {
         <article>
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <h3 className="text-[16px] font-medium text-ink">
-              Project Lead &amp; Technical Lead, Final Year Project
+              Project Lead &amp; Technical Lead, Final Year Project: Model Validation Engine
             </h3>
             <span className="font-mono text-[11px] text-text-faint">
               2026 - 2027
@@ -337,22 +337,20 @@ export default function ResumePage() {
           </p>
           <ul className="mt-2 space-y-1.5 measure">
             <Bullet>
-              Leading a 4-person team building the Assumption Audit Engine, a
-              statistical decision system that enforces assumption checks
-              before a test is trusted, proves the consequences of violations
-              through Monte Carlo simulation, and recommends the correct
-              alternative when assumptions fail.
+              Building a pipeline that decides whether a credit-risk model can
+              be trusted, judging it on a later out-of-time window rather than
+              on loans from the period it learned from. In progress.
             </Bullet>
             <Bullet>
-              Responsible for problem definition and scope, and for the rule
-              engine that maps each supported statistical test (t-test,
-              ANOVA, regression, chi-square) to its required assumptions, its
-              diagnostics, and its fallback.
+              Compares five model families, from weight-of-evidence logistic
+              regression to LightGBM, choosing calibration and the decision
+              threshold on validation data only, and reports ranking,
+              calibration and stability with bootstrap intervals.
             </Bullet>
             <Bullet>
-              Defined the scope, split the six-module build across the team,
-              and selected the stack (R for diagnostics, Python for the Monte
-              Carlo simulation, Streamlit for the interface).
+              Seven synthetic datasets with known faults (leakage, population
+              and default-rate shifts, concept drift, missing data) check that
+              each diagnostic catches the fault it is designed for.
             </Bullet>
           </ul>
         </article>

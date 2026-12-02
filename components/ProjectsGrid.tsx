@@ -61,7 +61,7 @@ export function ProjectsGrid() {
   return (
     <section
       id="projects"
-      className="relative mx-auto w-full max-w-shell px-6 sm:px-10 scroll-mt-20 py-20"
+      className="relative mx-auto w-full max-w-shell px-6 sm:px-10 scroll-mt-20 py-16"
       aria-labelledby="projects-heading"
     >
       <div className="mb-16 flex flex-col items-start gap-4">
@@ -73,11 +73,11 @@ export function ProjectsGrid() {
           id="projects-heading"
           className="display text-[clamp(2rem,4.5vw,3.25rem)]"
         >
-          Work
+          Projects
         </h2>
         <p className="measure text-[15px] leading-relaxed text-text-secondary">
           {PROJECTS.length} projects across statistics, AI systems, and client
-          delivery. {liveCount} shipped, {wipCount} in active development.
+          delivery. {liveCount} live, {wipCount} in development.
         </p>
       </div>
 

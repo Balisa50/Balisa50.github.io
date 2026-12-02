@@ -31,6 +31,9 @@ export function Education() {
                 {ed.degree} {ed.field}
               </h3>
               <p className="mt-1 text-[15px] text-text-secondary">{ed.institution}</p>
+              {ed.standing && (
+                <p className="mt-1 text-[15px] text-text">{ed.standing}</p>
+              )}
               <p className="mt-1 text-[15px] text-text-secondary">
                 Mastercard Foundation Scholar
               </p>

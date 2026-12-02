@@ -45,7 +45,7 @@ export const PRINT_ENTRIES: PrintEntry[] = [
     slug: "gambia-population-projection",
     kicker: "Statistical modelling · Demography",
     standfirst:
-      "A probabilistic population projection for a country with no death registration, built from open data and re-based on the 2024 census.",
+      "A probabilistic population projection for a country where death registration is incomplete, built from open data and re-based on the 2024 census.",
     spread: true,
     figures: [
       {

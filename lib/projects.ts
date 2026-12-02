@@ -49,7 +49,7 @@ export const PROJECTS: Project[] = [
     title: "NOVA",
     tagline: "Synthetic financial data, generated from rules or learned from real records",
     description:
-      "Banks in West Africa hold customer data they cannot share, and for many rural borrowers the data was never collected. NOVA generates realistic synthetic data in two ways: from a description of the columns and the rules between them, or by learning from a real dataset with a conditional tabular GAN that I implemented from scratch in PyTorch. Every dataset passes four checks before release: its statistics match the real data (similarity 0.94), relationships between columns are preserved (correlation error 0.05), a model trained on it and tested on real data scores 0.92, and its records are not close copies of real ones.",
+      "Banks in West Africa hold customer data they cannot share, and for many rural borrowers the data was never collected. NOVA generates realistic synthetic data in two ways: from a description of the columns and the rules between them, or by learning from a real dataset with a conditional tabular GAN that I implemented from scratch in PyTorch. Every dataset passes four checks before release: its statistics match the real data (similarity 0.94), relationships between columns are preserved (correlation error 0.05), a model trained on it reaches 92 percent of the accuracy of one trained on real data, and only 1.1 percent of its records are near-copies of real ones.",
     tech: ["Python", "PyTorch", "CTGAN", "FastAPI", "Next.js 16", "scikit-learn"],
     github: "https://github.com/Balisa50/nova",
     githubRepo: "Balisa50/nova",
@@ -152,7 +152,7 @@ export const PROJECTS: Project[] = [
     title: "VANTAGE",
     tagline: "A daily technology briefing, produced automatically",
     description:
-      "Hundreds of thousands of technology articles are published every day, and most add little. VANTAGE gathers stories from six regions, covering startups, policy, large technology firms, markets and infrastructure. It writes a short summary of each and scores it by significance, so the briefing can be skimmed rather than read in full. It runs once a day without manual input.",
+      "Hundreds of thousands of technology articles are published every day, and most add little. VANTAGE gathers stories from six regions, covering startups, policy, large technology firms, markets, infrastructure and AI. It writes a short summary of each and scores it by significance, so the briefing can be skimmed rather than read in full. It runs once a day without manual input.",
     tech: ["Next.js", "TypeScript", "AI synthesis", "Vercel"],
     github: "https://github.com/Balisa50/vantage",
     githubRepo: "Balisa50/vantage",
@@ -201,13 +201,13 @@ export const PROJECTS: Project[] = [
     title: "Life Insurance Risk Model",
     tagline: "An actuarial risk model for Sub-Saharan Africa",
     description:
-      "Standard actuarial models are calibrated on US and UK data and understate the constant background mortality that dominates in Sub-Saharan Africa. I built the model from the mortality table upward: Gompertz-Makeham mortality, select-and-ultimate tables, a Cox proportional hazards model, and Monte Carlo simulation of claims over 5,000 scenarios. The Cox model reaches a C-index of 0.765 on a held-out 30 percent of the data. Baseline value-at-risk is $8.19 million against mean claims of $6.04 million; under a 1.6 times mortality shock, mean claims rise to $9.59 million, above the 1-in-200 capital requirement.",
+      "Standard actuarial models are calibrated on US and UK data and understate the constant background mortality that dominates in Sub-Saharan Africa. Using synthetic data, I built the model from the mortality table upward to demonstrate the method: Gompertz-Makeham mortality, select-and-ultimate tables, a Cox proportional hazards model, and Monte Carlo simulation of claims over 5,000 scenarios. The Cox model reaches a C-index of 0.765 on a held-out 30 percent of the data. Baseline value-at-risk is $8.19 million against mean claims of $6.04 million; under a 1.6 times mortality shock, mean claims rise to $9.59 million, above the 1-in-200 capital requirement.",
     tech: ["Python", "lifelines", "NumPy", "Next.js", "Recharts"],
     github: "https://github.com/Balisa50/life-insurance-risk",
     githubRepo: "Balisa50/life-insurance-risk",
     demo: "https://life-insurance-ab.vercel.app/",
     status: "live",
-    metric: "Cox model C-index 0.77 · 5,000 Monte Carlo scenarios",
+    metric: "Cox model C-index 0.77 on synthetic data · 5,000 Monte Carlo scenarios",
     accent: "violet",
     fallbackStars: 0,
     featured: true
@@ -424,6 +424,7 @@ export interface Education {
   institution: string;
   degree: string;
   field: string;
+  standing?: string;
   period: string;
   location: string;
   coursework?: string[];
@@ -434,6 +435,7 @@ export const EDUCATION: Education[] = [
     institution: "Kwame Nkrumah University of Science and Technology (KNUST)",
     degree: "BSc",
     field: "Statistics",
+    standing: "Second Class Upper",
     period: "2022 - present",
     location: "Kumasi, Ghana",
     coursework: [

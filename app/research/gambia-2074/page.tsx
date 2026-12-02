@@ -159,7 +159,7 @@ export default function GambiaResearchArticle() {
               This is not the UN being careless. Their 2024 estimates were locked in before the census
               results came out, and they deliberately adjust counts upward for people they think get
               missed. But the gap is real, and it matters, because if you start a 50-year projection from
-              a number that is already too high, every future year inherits the error. Re-basing the whole
+              a number that is already above the census count, every future year inherits the difference. Re-basing the whole
               thing on the census is the single most important decision in this project.
             </P>
 
@@ -284,7 +284,7 @@ export default function GambiaResearchArticle() {
               figure in circulation today, once the new census is taken into account, and the country is
               heading into a window of falling dependency that is also the run-up to an ageing society. The figure
               in circulation today was set before the 2024 census. Any plan that still starts from the
-              older numbers now starts from a base that is roughly 13% too high.
+              older numbers now starts from a base roughly 13% above the census count.
             </P>
 
             <nav className="mt-16 flex flex-col gap-4 border-t border-rule pt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">

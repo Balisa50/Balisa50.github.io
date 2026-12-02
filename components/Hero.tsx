@@ -51,21 +51,22 @@ export function Hero() {
             className="hero-item measure mt-8 text-[1.0625rem] leading-[1.7] text-text"
             style={{ animationDelay: "0.18s" }}
           >
-            I am a final-year statistics student from The Gambia. I build
-            models for questions about West Africa where the data is
-            incomplete, such as how many people will live in The Gambia in
-            2074, and the software that lets other people use them. Most of my
-            time goes into checking whether a result can be trusted before I
-            show it to anyone.
+            Many of the models used to make decisions in West Africa were built
+            on data from somewhere else: mortality tables, credit scores,
+            poverty maps. I am a final-year statistics student from The Gambia,
+            and my work asks a simple question about them: do they still hold
+            here?
           </p>
 
           <p
             className="hero-item measure mt-4 text-[1.0625rem] leading-[1.7] text-text-secondary"
             style={{ animationDelay: "0.21s" }}
           >
-            So far that work has produced three research papers, written up as
-            working drafts, and eleven projects, most of which you can try
-            online.
+            I test that on data the model has never seen, usually a whole
+            country held out, and I report the result even when it goes against
+            me. Where a method does hold up, I turn it into a working tool. So
+            far that has produced three research papers, written up as working
+            drafts, and eleven projects, most of which you can try online.
           </p>
 
           <nav

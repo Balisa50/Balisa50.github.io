@@ -71,14 +71,13 @@ export const PAPERS: Paper[] = [
     title:
       "Reconstructed mortality series understate forecast uncertainty: evidence from The Gambia and thirty countries",
     finding:
-      "Mortality forecasts for countries without death registration report intervals three to five years wide against the UN's twenty, and the gap traces to reconstruction smoothing away the variation the model estimates its uncertainty from.",
+      "Mortality forecasts for countries with incomplete death registration report intervals three to five years wide against the UN's twenty, and the gap traces to reconstruction smoothing away the variation the model estimates its uncertainty from.",
     summary:
       "Lee-Carter in classical, Bayesian Poisson and coherent Li-Lee forms all place Gambian life expectancy in 2074 inside an interval far narrower than the United Nations reports. Three explanations are tested and the first two rejected: propagating disagreement between successive WPP revisions widens the interval by at most six per cent, and drift estimated on rolling windows varies no more than its own standard error. The absence of a long-run asymptote accounts for roughly fourteen per cent. The residual is multiplicative and independent of horizon, pointing at the innovation standard deviation. Across thirty countries the median is 2.95 where civil registration is complete and 1.02 where it is not; The Gambia sits at 1.02. A normalisation-invariant comparison gives a smaller separation, and the country groups also differ in income and age structure.",
     year: 2026,
     pdf: "/papers/reconstructed-mortality-uncertainty.pdf",
     pages: 12,
     repo: "https://github.com/Balisa50/gambia-population-projection",
-    repoPrivate: true,
     articleUrl: "/research/gambia-2074",
     methods: ["Lee-Carter", "PyMC", "Li-Lee coherent", "Mann-Whitney", "Cohort-component"],
     badges: ["Thirty-country comparison"]

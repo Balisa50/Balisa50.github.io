@@ -1,6 +1,7 @@
 import { Hero } from "@/components/Hero";
 import { Metrics } from "@/components/Metrics";
 import { SelectedWork } from "@/components/SelectedWork";
+import { Approach } from "@/components/Approach";
 import { ResearchPreview } from "@/components/ResearchPreview";
 import { LegacyHashRedirect } from "@/components/LegacyHashRedirect";
 
@@ -12,6 +13,7 @@ export default function HomePage() {
       <LegacyHashRedirect />
       <Hero />
       <Metrics />
+      <Approach />
       <SelectedWork />
       <ResearchPreview />
     </>
