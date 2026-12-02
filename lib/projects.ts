@@ -435,7 +435,6 @@ export const EDUCATION: Education[] = [
     institution: "Kwame Nkrumah University of Science and Technology (KNUST)",
     degree: "BSc",
     field: "Statistics",
-    standing: "Second Class Upper",
     period: "2022 - present",
     location: "Kumasi, Ghana",
     coursework: [
