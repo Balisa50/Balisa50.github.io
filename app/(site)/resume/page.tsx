@@ -50,13 +50,13 @@ const EXPERIENCE = [
     ]
   },
   {
-    role: "Data Automation Assistant",
-    period: "Mar - Jun 2024",
+    role: "AI Automation Developer",
+    period: "Mar 2024, 3-week contract",
     org: "Lujo Heights Real Estate",
     place: "Remote, Nigeria",
     bullets: [
       "Built a lead-classification system from CRM engagement data that tagged prospects as hot, warm or cold, replacing manual sorting by the sales team.",
-      "Wrote Python ETL workflows and a dashboard for tracking sales conversion."
+      "Wired up n8n workflows so leads were routed to the sales team automatically, and handed over a working system with a short guide."
     ]
   },
   {
