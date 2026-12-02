@@ -282,7 +282,7 @@ export default function ResumePage() {
       </div>
 
       <p className="mt-6 measure text-[15px] leading-relaxed text-text-secondary">
-        <span className="font-medium text-ink">Also shipped:</span>{" "}
+        <span className="font-medium text-ink">Other projects:</span>{" "}
         {ADDITIONAL}{" "}
         <Link href="/work" className="link-underline text-text">
           Full write-ups on the work page

@@ -19,12 +19,12 @@ export function SelectedWork() {
           id="selected-work-heading"
           className="display text-[clamp(2rem,4.5vw,3.25rem)]"
         >
-          Three projects, in full
+          Three projects in depth
         </h2>
         <p className="measure text-[15px] leading-relaxed text-text-secondary">
-          Independent research, a synthetic-data engine, and a retrieval
-          system over Gambian law. Each row links to the live product, the
-          code where it is public, and the case study.
+          A population projection, a synthetic-data system for finance, and a
+          legal question-answering system. Each links to the working version,
+          the code where it is public, and a written case study.
         </p>
       </div>
 

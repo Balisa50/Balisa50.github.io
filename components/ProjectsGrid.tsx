@@ -34,7 +34,7 @@ const CATEGORIES: Category[] = [
   },
   {
     id: "shipped",
-    title: "Also shipped",
+    title: "Other projects",
     blurb: "Smaller builds and client work.",
     slugs: ["vantage", "forge", "bs-real-estate"],
   },

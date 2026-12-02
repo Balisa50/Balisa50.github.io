@@ -30,7 +30,7 @@ import { cn } from "@/lib/utils";
  * The whole description is still one keystroke away on the case-study page, so
  * nothing is lost by leading with the claim and letting the reader opt in.
  */
-function lead(text: string, maxChars = 320): string {
+function lead(text: string, maxChars = 440): string {
   if (text.length <= maxChars) return text;
   // Split only where terminal punctuation is followed by whitespace. The old
   // `match(/[^.!?]+[.!?]+/)` treated the point in "4.66" and "0.94" as a
