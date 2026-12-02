@@ -185,7 +185,7 @@ export default function ResumePage() {
       <SectionHeading>Summary</SectionHeading>
       <p className="measure text-[16px] leading-relaxed text-text-secondary">
         Statistics undergraduate at KNUST and Mastercard Foundation Scholar.
-        Work in data science, machine learning and statistical modeling, mainly
+        Work in data science, machine learning and statistical modelling, mainly
         in Python, R and SQL. Projects run end to end, from data pipeline to
         working interface, with validation documented as carefully as results.
         Three working papers test whether a model, or the uncertainty it

@@ -27,7 +27,7 @@ const PRINCIPLES: {
         href: "/case-studies/gambia-legal-aid/"
       },
       {
-        text: "Mortality assumptions calibrated on US and UK data, rebuilt for Sub-Saharan Africa",
+        text: "Mortality assumptions calibrated on US and UK data, rebuilt for Sub-Saharan Africa (on synthetic data)",
         href: "/case-studies/life-insurance-risk/"
       }
     ]
@@ -58,7 +58,7 @@ const PRINCIPLES: {
   {
     title: "Finish with something people can use",
     body:
-      "A result is only useful if someone can act on it. The methods that hold up become tools with a working version, uncertainty shown next to every estimate, and a plain-language reading for people who do not read charts.",
+      "A result is only useful if someone can act on it. The methods that hold up become tools with a working version, uncertainty shown alongside the estimates, and a plain-language summary where it helps.",
     evidence: [
       {
         text: "Nine projects running online, with the code public where data and clients allow",

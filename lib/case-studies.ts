@@ -34,7 +34,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   "nova": {
     slug: "nova",
     problem:
-      "Banks in West Africa hold the data that could power local AI. They cannot share it. Privacy law, customer trust, and competitive advantage keep loan books and transaction histories on bank servers. For rural borrowers, the informal economy, and most of the interior, though, the data does not exist anywhere to begin with. I did not want to build another model that copies a dataset somebody already has. I wanted two things. Learn a real dataset when one exists. Generate realistic data from domain knowledge when none does. Privacy-safe either way, with the validation numbers shown rather than claimed.",
+      "Banks in West Africa hold data that could support local research, but they cannot share it. Privacy law, customer trust, and competitive advantage keep loan books and transaction histories on bank servers. For rural borrowers, the informal economy, and most of the interior, though, the data does not exist anywhere to begin with. I did not want to build another model that copies a dataset somebody already has. I wanted two things. Learn a real dataset when one exists. Generate realistic data from domain knowledge when none does. Privacy-safe either way, with the validation numbers shown rather than claimed.",
     research: [
       "The CTGAN paper (Xu et al., 2019) is the basis for the model. Two ideas make tabular GANs work: mode-specific normalisation for multimodal continuous columns, and conditional training-by-sampling for imbalanced categoricals. Neither is obvious, and both are implemented from the paper rather than inherited from a library.",
       "The synthetic-data survey (Jordon et al., 2022) and the SDMetrics scoring conventions set the evaluation. They are why the first validation run was measuring the wrong thing. A KS p-value is meaningless at n=10,000. The field scores the KS statistic, the effect size, instead.",
@@ -688,7 +688,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   "credit-risk-scorecard": {
     slug: "credit-risk-scorecard",
     problem:
-      "Microfinance institutions in West Africa make lending decisions on intuition because the analytical infrastructure isn't there. Decisions can depend heavily on the individual loan officer's judgement. I wanted to build a credit scorecard following the Basel II approach myself, rather than through a library, to understand WoE, IV, points conversion, validation and stress testing properly. It gives the loan officer a quantified second opinion rather than taking the decision off them.",
+      "Microfinance institutions in West Africa often make lending decisions with limited analytical support. Decisions can depend heavily on the individual loan officer's judgement. I wanted to build a credit scorecard following the Basel II approach myself, rather than through a library, to understand WoE, IV, points conversion, validation and stress testing properly. It gives the loan officer a quantified second opinion rather than taking the decision off them.",
     research: [
       "Naeem Siddiqi's 'Credit Risk Scorecards' is the methodology reference. The WoE/IV chapter is the core of the pipeline.",
       "The Basel II framework (BCBS Pillar 1) sets the target. The Internal Ratings-Based Approach has three components: PD (probability of default), LGD (loss given default), EAD (exposure at default). The scorecard implements PD; the rest are placeholders for the next iteration.",

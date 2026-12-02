@@ -10,7 +10,7 @@ import Link from "next/link";
 import { ArrowLeft, Github, FileText } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "The Gambia in 2074: an independent population projection | Abdoulie Balisa",
+  title: "The Gambia in 2074: an independent population projection",
   description:
     "Built on the 2024 census and the UN's own methods, an independent projection puts The Gambia at 4.66 million by 2074 (4.35 to 4.98 million), about 13% below the official figure. The findings, the charts, and what they mean.",
 };
@@ -22,9 +22,9 @@ const SECTIONS = [
   ["why", "Why this matters"],
   ["data", "The numbers we actually have"],
   ["surprise", "A 13% gap"],
-  ["mortality", "How Gambians stopped dying young"],
-  ["models", "Three ways to guess the future"],
-  ["engine", "Checking the machine"],
+  ["mortality", "How mortality has fallen"],
+  ["models", "Three mortality models"],
+  ["engine", "Checking the method"],
   ["result", "What the projection says"],
   ["dividend", "The dividend, and the ageing"],
   ["limits", "What I'm not sure about"],
@@ -67,7 +67,7 @@ export default function GambiaResearchArticle() {
       <div className="mx-auto max-w-[1280px] px-6 pb-28 pt-24 md:pt-28">
         {/* Header, full width */}
         <header className="border-b border-rule pb-10">
-          <p className="font-mono text-xs uppercase tracking-[0.32em] text-cyan/85">~/research/gambia-2074</p>
+          <p className="font-mono text-xs uppercase tracking-[0.32em] text-cyan/85">Research article</p>
           <h1 className="mt-4 max-w-[18ch] text-balance text-[clamp(2.5rem,7vw,5rem)] font-semibold leading-[1.02] tracking-tight">
             The Gambia in 2074
           </h1>
@@ -87,7 +87,7 @@ export default function GambiaResearchArticle() {
             { v: "4.66M", l: "people by 2074 (range 4.35 to 4.98M)" },
             { v: "13%", l: "lower than the UN's current figure" },
             { v: "77 to 49", l: "the dependency ratio falls" },
-            { v: "1%", l: "how close my engine got to the UN's" },
+            { v: "1%", l: "agreement with the UN projection when given the same inputs" },
           ].map((s, i) => (
             <div key={s.l} className={i === 0 ? "md:pr-7" : "md:px-7 md:last:pr-0"}>
               <dt className="font-mono text-3xl font-semibold tabular-nums text-ink md:text-4xl">{s.v}</dt>
@@ -163,7 +163,7 @@ export default function GambiaResearchArticle() {
               thing on the census is the single most important decision in this project.
             </P>
 
-            <H id="mortality">How Gambians stopped dying young</H>
+            <H id="mortality">How mortality has fallen</H>
             <P>
               The good news first. Life in The Gambia has gotten dramatically longer. A baby born in 1950
               could expect to live about 31 years. By 2023 that was 66. Infant mortality fell by more than
@@ -177,7 +177,7 @@ export default function GambiaResearchArticle() {
               caption="Mortality in The Gambia from 1950 to 2023. On the left, the death-rate surface gets lighter over time. On the right, the age pattern of death drops decade by decade, with the familiar spike in infancy easing the most."
             />
 
-            <H id="models">Three ways to guess the future</H>
+            <H id="models">Three mortality models</H>
             <P>
               To project mortality forward I used the Lee-Carter model. It is the workhorse behind the
               UN&apos;s own forecasts, and the idea is intuitive: find the overall trend in how fast death
@@ -187,7 +187,7 @@ export default function GambiaResearchArticle() {
             </P>
             <P>
               The plain version fits the trend directly. The Bayesian version does the same thing but
-              keeps honest track of everything it is unsure about, using a method called Markov-chain Monte
+              keeps track of its uncertainty, using a method called Markov-chain Monte
               Carlo, so the final forecast comes with a proper range rather than a single line. The third,
               coherent version forecasts The Gambia alongside seven West-African neighbours at once, so the
               country cannot quietly drift off to a life expectancy its region has never seen. All three
@@ -207,7 +207,7 @@ export default function GambiaResearchArticle() {
               caption="Life expectancy to 2074. My Bayesian forecast (red) tracks close to the UN's middle estimate (blue) but with a much narrower band. The UN's wide band reflects long-run uncertainty that trend models tend to understate."
             />
 
-            <H id="engine">Checking the machine</H>
+            <H id="engine">Checking the method</H>
             <P>
               A forecast engine is only worth trusting if it can reproduce an answer we already know. So
               before I fed it my own inputs, I fed it the UN&apos;s, and asked whether it could rebuild the
@@ -268,8 +268,7 @@ export default function GambiaResearchArticle() {
 
             <H id="limits">What I&apos;m not sure about</H>
             <P>
-              I would rather be honest than impressive. Every number here comes with a range, not false
-              precision. The biggest open questions are migration, which is volatile for The Gambia and
+              Every number here comes with a range rather than a single figure. The biggest open questions are migration, which is volatile for The Gambia and
               which I handled as a single central scenario, and the fine detail of the new census, which
               will sharpen the starting point once it is fully published. Two checks are still on my list:
               comparing the model against the actual life tables from the Farafenni and Basse research

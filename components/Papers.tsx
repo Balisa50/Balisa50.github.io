@@ -80,7 +80,7 @@ export function Papers() {
             </h2>
             <p>
               The next step is to tell in advance when a model will transfer and
-              when it will not, and to report uncertainty that stays honest for
+              when it will not, and to report uncertainty that remains reliable for
               countries with sparse or reconstructed data. I would like to study
               this through Bayesian hierarchical models that share information
               across countries, and through methods for distribution shift.

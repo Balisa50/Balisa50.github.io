@@ -39,11 +39,11 @@ export function Certifications() {
           id="certs-heading"
           className="text-balance text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-tight tracking-tight"
         >
-          Credentials
+          Courses and certificates
         </h2>
         <p className="max-w-2xl text-text-secondary">
-          {CERTIFICATES.length} certificates spanning AI engineering, data
-          science, and software engineering. Tap any to verify.
+          Short courses and bootcamps in data science, AI and software
+          engineering. Where a certificate file is available, it is linked.
         </p>
       </div>
 

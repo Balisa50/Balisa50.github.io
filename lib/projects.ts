@@ -389,8 +389,8 @@ export const EXPERIENCE: Experience[] = [
     location: "The Gambia",
     bullets: [
       "Built a real estate website with a private admin dashboard for a property firm in The Gambia, so the team manages their own listings without touching code.",
-      "Next.js 16 and Prisma 7, a blue and gold brand, admin-only login, and real data throughout, no placeholder content.",
-      "Delivered the whole thing end to end: the design, the listings dashboard, and the deployment."
+      "Built with Next.js 16 and Prisma 7, with an admin-only login and the firm's real listings.",
+      "Handled the design, the listings dashboard and the deployment."
     ]
   },
   {
@@ -411,7 +411,7 @@ export const EXPERIENCE: Experience[] = [
     bullets: [
       "Short-term engagement to automate their manual lead pipeline, built a Python script that pulled CRM data and tagged prospects as Hot, Warm, or Cold based on engagement signals.",
       "Wired up n8n workflows to route leads automatically so the sales team stopped doing it by hand.",
-      "Left them with a working system and a brief doc, done in three weeks, no ongoing dependency."
+      "Handed over a working system with a short guide at the end of the three weeks."
     ]
   }
 ];

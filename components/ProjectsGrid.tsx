@@ -15,7 +15,7 @@ interface Category {
 const CATEGORIES: Category[] = [
   {
     id: "statistical",
-    title: "Statistical modeling and forecasting",
+    title: "Statistical modelling and forecasting",
     blurb:
       "Population projections, credit scoring, and life insurance risk. Mostly for places where data is thin.",
     slugs: [

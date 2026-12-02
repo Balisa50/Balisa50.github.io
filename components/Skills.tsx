@@ -16,42 +16,36 @@
  */
 const STACK: { label: string; note: string; items: string[] }[] = [
   {
-    label: "AI engineering",
-    note: "What I actually build with",
+    label: "Statistics & machine learning",
+    note: "Modelling, in Python and R",
     items: [
-      "LLM orchestration",
-      "RAG / retrieval",
+      "Bayesian inference (PyMC, MCMC)",
+      "Lee-Carter mortality models",
+      "Survival analysis (lifelines)",
+      "Conformal prediction",
+      "scikit-learn",
+      "PyTorch",
+      "UMAP, HDBSCAN",
+      "Pandas, NumPy",
+      "R",
+      "SQL"
+    ]
+  },
+  {
+    label: "Language models",
+    note: "Used in several projects",
+    items: [
+      "Retrieval (RAG)",
       "pgvector",
       "sentence-transformers",
-      "Prompt specification",
-      "Tool calling",
-      "Model fallback chains",
       "Output validation",
       "NVIDIA NIM",
       "Groq"
     ]
   },
   {
-    label: "Machine learning & statistics",
-    note: "Modelling, mostly Python",
-    items: [
-      "PyTorch",
-      "CTGAN",
-      "scikit-learn",
-      "PyMC / MCMC",
-      "Lee-Carter",
-      "lifelines",
-      "HDBSCAN",
-      "UMAP",
-      "Pandas",
-      "NumPy",
-      "R",
-      "SQL"
-    ]
-  },
-  {
     label: "Systems & delivery",
-    note: "Getting it in front of people",
+    note: "Building and deploying",
     items: [
       "Python",
       "TypeScript",
@@ -60,7 +54,6 @@ const STACK: { label: string; note: string; items: string[] }[] = [
       "PostgreSQL",
       "Prisma",
       "Supabase",
-      "Chrome MV3",
       "Vercel",
       "Docker"
     ]
