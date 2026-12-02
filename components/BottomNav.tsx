@@ -14,7 +14,7 @@ import { Home, Layers, BookOpen, User, Send } from "lucide-react";
 const LINKS = [
   { href: "/", label: "Home", Icon: Home },
   { href: "/work", label: "Work", Icon: Layers },
-  { href: "/papers", label: "Papers", Icon: BookOpen },
+  { href: "/papers", label: "Research", Icon: BookOpen },
   { href: "/about", label: "About", Icon: User },
   { href: "/contact", label: "Contact", Icon: Send },
 ] as const;

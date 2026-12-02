@@ -225,6 +225,7 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/abalisa",
   linkedinHandle: "abalisa",
   location: "Fajikunda, The Gambia",
+  cv: "/Abdoulie-Balisa-CV.pdf",
   tagline: "Retrieval and forecasting systems, and the checks around them."
 } as const;
 
@@ -368,14 +369,17 @@ export interface Experience {
 
 export const EXPERIENCE: Experience[] = [
   {
-    company: "Independent",
-    role: "Statistics student, systems builder",
+    // Self-directed, not employment, and labelled so it cannot be read as a job.
+    // An earlier version named a product (ColdPilot) the work page does not
+    // list and counted FORGE as shipped while it sat at 90%.
+    company: "Self-directed",
+    role: "Independent research and engineering",
     period: "2024 - present",
-    location: "Remote",
+    location: "Alongside the degree",
     bullets: [
-      "Building production AI products end to end: ingestion, modelling, orchestration, and the UIs on top.",
-      "Shipped VANTAGE, Gambia Legal Aid, Dalasi Pulse, FORGE, ColdPilot, and AYAT. Six production products built end to end, spanning AI agents, forecasting, and RAG systems.",
-      "Open-sourcing tooling around RAG, agentic pipelines, and forecasting on the Dalasi."
+      "Three working papers asking whether a model, or the uncertainty it reports, survives being moved to a country it was not fitted on. Unrefereed, with code.",
+      "Eleven projects built end to end, from data pipeline to model to deployed interface: nine live, two in progress. Most are open source; client and data-licensed work stays private.",
+      "Corrected my own published results more than once, including a projection re-based after the 2024 census and a model whose apparent accuracy was an artefact of the train-test split."
     ]
   },
   {

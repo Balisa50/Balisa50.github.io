@@ -1,111 +1,152 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, FileText, ArrowRight, User } from "lucide-react";
+import { ArrowRight, Download, Mail } from "lucide-react";
 import { PROFILE } from "@/lib/projects";
 
+/**
+ * Who this is, in the same editorial grid as the homepage.
+ *
+ * This section was the last one still dressed for the old dark theme: a
+ * round avatar with a glow, three pill buttons, and a "Request the CV" link
+ * that sent a recruiter to a contact page to ask for a file that was already
+ * on the server. The CV is now a download, and the portrait is the one the
+ * homepage uses.
+ *
+ * Nothing in the copy below is a claim the rest of the site does not show.
+ */
 export function About() {
   return (
     <section
       id="about"
-      className="relative mx-auto w-full max-w-shell px-6 sm:px-10 scroll-mt-20 py-20 md:py-28"
+      className="mx-auto w-full max-w-shell scroll-mt-20 px-6 pb-16 pt-28 sm:px-10 sm:pt-36"
       aria-labelledby="about-heading"
     >
-      <div className="flex flex-col items-start gap-4">
-        <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-cyan">
-          <User className="h-3.5 w-3.5" aria-hidden="true" />
-          About
-        </span>
+      <div className="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <p className="label">About</p>
+          <h1
+            id="about-heading"
+            className="display mt-6 text-[clamp(2.25rem,5vw,3.75rem)]"
+          >
+            Statistics student. Systems builder.
+          </h1>
+          <p className="mt-4 text-lg leading-relaxed text-text-secondary">
+            I turn statistical theory into tools that people can check.
+          </p>
 
-        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-rule bg-surface shadow-glow-cyan sm:h-28 sm:w-28">
-            <Image
-              src="/avatar.jpg"
-              alt={PROFILE.fullName}
-              fill
-              className="relative z-10 object-cover object-center"
-              sizes="(max-width: 640px) 96px, 112px"
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).style.display = "none";
-              }}
-            />
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 z-0 flex items-center justify-center font-mono text-2xl font-semibold text-cyan/80 select-none"
-            >
-              AB
-            </span>
+          <div className="measure mt-10 space-y-5 text-[1.0625rem] leading-[1.75] text-text">
+            <p>
+              I am in the final year of a BSc in Statistics at KNUST in Kumasi,
+              as a Mastercard Foundation Scholar. I am from The Gambia, and most
+              of what I build starts from a question about it that I could not
+              answer with what already existed.
+            </p>
+            <p>
+              The Gambia&apos;s population figures came from a UN projection set
+              before the 2024 census, so I built an independent Bayesian one to
+              see what a different method would give. West African banks cannot
+              share customer data, and rural borrowers were never recorded in the
+              first place, so I built a synthetic-data engine that does not need
+              a source dataset. Legal questions in The Gambia are expensive to
+              ask, so I built a retrieval system over the statutes that cites the
+              section or declines to answer.
+            </p>
           </div>
 
-          <h2
-            id="about-heading"
-            className="text-balance text-[clamp(1.75rem,4vw,2.75rem)] font-semibold leading-tight tracking-tight"
-          >
-            Statistics student. Systems builder.{" "}
-            <span className="text-text-secondary">
-              I turn statistical theory into working tools.
-            </span>
+          <h2 className="mt-14 text-[13px] font-semibold uppercase tracking-[0.08em] text-text">
+            How I work
           </h2>
+          <div className="measure mt-4 space-y-5 text-[1.0625rem] leading-[1.75] text-text">
+            <p>
+              I care more about whether a number can be trusted than about how
+              good it looks. In practice that means a held-out test the model
+              never saw, an interval next to every forecast, and a written note
+              when a result does not hold. Two of my three working papers report
+              hypotheses that were not supported, and I would rather publish
+              that than tune until something is significant.
+            </p>
+            <p>
+              I also build the software around the model, in Python and
+              TypeScript, because a forecast nobody can open is not much use to
+              the people it is about.
+            </p>
+          </div>
+
+          <h2 className="mt-14 text-[13px] font-semibold uppercase tracking-[0.08em] text-text">
+            What I am looking for
+          </h2>
+          <div className="measure mt-4 space-y-5 text-[1.0625rem] leading-[1.75] text-text">
+            <p>
+              A funded master&apos;s in statistics or data science, where I can
+              go deeper on Bayesian methods, forecast uncertainty and models
+              that have to work outside the data they were trained on. In the
+              meantime, internships and research assistant roles in statistics,
+              data science or actuarial work. I am reading Lee-Carter, Cox models
+              and the Basel II framework alongside coursework, toward the
+              actuarial exams.
+            </p>
+          </div>
+
+          <nav
+            aria-label="About actions"
+            className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm"
+          >
+            <a
+              href={PROFILE.cv}
+              download
+              className="group inline-flex min-h-11 items-center gap-2 font-medium text-ink link-underline"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Download the CV
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="inline-flex min-h-11 items-center gap-2 text-text-secondary transition-colors hover:text-ink"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              Email me
+            </a>
+            <Link
+              href="/build-log"
+              className="group inline-flex min-h-11 items-center gap-2 text-text-secondary transition-colors hover:text-ink"
+            >
+              The build log
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </nav>
         </div>
 
-        <div className="mt-2 space-y-4 text-pretty text-base leading-relaxed text-text-secondary md:text-lg">
-          <p>
-            I am finishing a BSc in Statistics at KNUST, and I am a Mastercard
-            Foundation Scholar. I build things, usually because I ran into a
-            question I could not answer with what already existed.
-          </p>
-          <p>
-            The Gambia&apos;s population figures come from the UN and were set
-            before the 2024 census, so I tried an independent Bayesian
-            projection to see what a different method would give. Banks in
-            West Africa cannot share customer data, and rural borrowers were
-            never collected in the first place, so I built a synthetic-data
-            engine that does not need a source dataset. Qur&apos;an apps treat
-            6,236 verses as a flat list, and the corpus cross-references
-            itself, so I built a galaxy that reorganises around a question.
-          </p>
-          <p>
-            I work in Python and TypeScript. I am reading Lee-Carter, Cox, and
-            the Basel II framework alongside my coursework, toward actuarial
-            exams. Right now I am applying for internships in data analytics,
-            statistics, or actuarial science.
-          </p>
-        </div>
-
-        <Link
-          href="/build-log"
-          className="group mt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.2em] text-text-secondary transition-colors hover:text-ink"
-        >
-          See the days I shipped
-          <ArrowRight
-            className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-            aria-hidden="true"
+        <div className="lg:col-span-4 lg:col-start-9">
+          <Image
+            src="/portrait.png"
+            alt={PROFILE.fullName}
+            width={528}
+            height={662}
+            priority
+            sizes="(min-width: 1024px) 30vw, 60vw"
+            className="h-auto w-full max-w-[320px] lg:max-w-none"
           />
-        </Link>
-
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <Link
-            href="/contact"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-cyan px-5 py-2.5 text-sm font-medium text-background transition hover:shadow-glow-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            Get in touch
-          </Link>
-          <Link
-            href="/work"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rule bg-surface px-5 py-2.5 text-sm font-medium text-ink transition hover:border-rule-strong hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
-          >
-            See the work
-          </Link>
-          <Link
-            href="/contact"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-cyan/40 bg-cyan/[0.06] px-5 py-2.5 text-sm font-medium text-cyan transition hover:bg-cyan/[0.12] hover:border-cyan/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
-            aria-label="Request a copy of the CV"
-          >
-            <FileText className="h-4 w-4" aria-hidden="true" />
-            Request the CV
-          </Link>
+          <dl className="mt-6 space-y-3 text-[14px]">
+            <div>
+              <dt className="label">Studying</dt>
+              <dd className="mt-1 text-text">BSc Statistics, KNUST, Ghana</dd>
+            </div>
+            <div>
+              <dt className="label">Scholarship</dt>
+              <dd className="mt-1 text-text">Mastercard Foundation Scholars Program</dd>
+            </div>
+            <div>
+              <dt className="label">From</dt>
+              <dd className="mt-1 text-text">{PROFILE.location}</dd>
+            </div>
+            <div>
+              <dt className="label">Works in</dt>
+              <dd className="mt-1 text-text">Python, R, SQL, TypeScript</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>

@@ -15,7 +15,7 @@ const LINKS: { href: string; label: string }[] = [
   { href: "/", label: "Home" },
   { href: "/work", label: "Work" },
   { href: "/build-log", label: "Build log" },
-  { href: "/papers", label: "Papers" },
+  { href: "/papers", label: "Research" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" }
 ];
@@ -66,7 +66,7 @@ export function Nav() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 hidden md:block transition-all duration-300",
         scrolled
-          ? "border-b border-rule bg-background/70 backdrop-blur-xl"
+          ? "border-b border-rule bg-background/95 backdrop-blur"
           : "border-b border-transparent bg-transparent"
       )}
     >
@@ -76,14 +76,9 @@ export function Nav() {
       >
         <Link
           href="/"
-          className="group inline-flex items-center gap-2 rounded-full px-2 py-1 font-mono text-sm font-semibold tracking-tight text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
+          className="group inline-flex items-center gap-2 rounded-full px-2 py-1 font-serif text-[17px] tracking-tight text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
         >
-          <span className="relative inline-flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan/40" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan" />
-          </span>
-          {PROFILE.name.toLowerCase()}
-          <span className="text-cyan">_</span>
+          {PROFILE.fullName}
         </Link>
 
         {/* Desktop links */}

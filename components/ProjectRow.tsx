@@ -32,13 +32,18 @@ import { cn } from "@/lib/utils";
  */
 function lead(text: string, maxChars = 320): string {
   if (text.length <= maxChars) return text;
-  const sentences = text.match(/[^.!?]+[.!?]+(?:\s|$)/g) ?? [text];
+  // Split only where terminal punctuation is followed by whitespace. The old
+  // `match(/[^.!?]+[.!?]+/)` treated the point in "4.66" and "0.94" as a
+  // sentence end and silently dropped the text around it, which is how the
+  // homepage came to print "7 million below the UN" (for 0.7) and a stray "10.".
+  const sentences = text.split(/(?<=[.!?])\s+/);
   let out = "";
   for (const sentence of sentences) {
-    if (out && (out + sentence).length > maxChars) break;
-    out += sentence;
+    const next = out ? `${out} ${sentence}` : sentence;
+    if (out && next.length > maxChars) break;
+    out = next;
   }
-  return (out || text.slice(0, maxChars)).trim();
+  return out.trim();
 }
 
 /** Per-project case-study URL, or null when there is no distinct page. */

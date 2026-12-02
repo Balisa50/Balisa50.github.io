@@ -49,7 +49,7 @@ export function Papers() {
         {PAPERS.map((paper, i) => (
           <li
             key={paper.slug}
-            className="border-t border-white/[0.08] py-8 first:border-t-0 first:pt-0 md:py-10"
+            className="border-t border-rule py-8 first:border-t-0 first:pt-0 md:py-10"
           >
             <div className="flex flex-col gap-4">
               <div className="flex items-baseline gap-4">

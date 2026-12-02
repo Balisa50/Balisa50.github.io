@@ -1,64 +1,79 @@
-"use client";
+import { EXPERIENCE, type Experience as Entry } from "@/lib/projects";
 
-import { Briefcase } from "lucide-react";
-import { EXPERIENCE } from "@/lib/projects";
+/**
+ * The record, split in two.
+ *
+ * Self-directed work used to sit at the top of one timeline, styled exactly
+ * like a job, which is the first thing a careful reader would hold against it.
+ * Paid and contracted work is listed first under its own heading; the
+ * independent research and engineering follows under a heading that says what
+ * it is.
+ */
+function Row({ exp }: { exp: Entry }) {
+  return (
+    <li className="grid grid-cols-1 gap-x-12 gap-y-2 border-t border-rule py-8 lg:grid-cols-12">
+      <div className="lg:col-span-4">
+        <p className="font-mono text-[12px] uppercase tracking-wider text-text-secondary">
+          {exp.period}
+        </p>
+        {exp.location && (
+          <p className="mt-1 text-[13px] text-text-secondary">{exp.location}</p>
+        )}
+      </div>
+      <div className="lg:col-span-8">
+        <h3 className="text-[18px] font-semibold leading-snug text-ink">
+          {exp.role}
+          <span className="font-normal text-text-secondary"> · {exp.company}</span>
+        </h3>
+        <ul className="mt-3 space-y-2 text-[15px] leading-relaxed text-text-secondary">
+          {exp.bullets.map((b, idx) => (
+            <li key={idx} className="flex gap-3">
+              <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-rule-strong" />
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  );
+}
 
 export function Experience() {
-  if (EXPERIENCE.length === 0) return null;
+  const independent = EXPERIENCE.filter((e) => e.company === "Self-directed");
+  const work = EXPERIENCE.filter((e) => e.company !== "Self-directed");
 
   return (
     <section
       id="experience"
-      className="relative mx-auto w-full max-w-shell px-6 sm:px-10 scroll-mt-20 py-20 md:py-28"
+      className="mx-auto w-full max-w-shell scroll-mt-20 border-t border-border px-6 py-20 sm:px-10"
       aria-labelledby="experience-heading"
     >
-      <div
-        className="mb-12 flex flex-col items-start gap-3 md:mb-16"
-      >
-        <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan">
-          Experience
-        </span>
-        <h2
-          id="experience-heading"
-          className="text-balance text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-tight tracking-tight"
-        >
-          Experience
-        </h2>
-      </div>
+      <p className="label">Record</p>
+      <h2 id="experience-heading" className="display mt-4 text-[clamp(2rem,4.5vw,3.25rem)]">
+        Experience
+      </h2>
 
-      <ol className="relative space-y-10 border-l border-rule pl-6 md:pl-10">
-        {EXPERIENCE.map((exp, i) => (
-          <li
-            key={`${exp.company}-${i}`}
-            className="relative"
-          >
-            {/* Timeline dot */}
-            <span
-              aria-hidden="true"
-              className="absolute -left-[31px] md:-left-[43px] top-1 flex h-6 w-6 items-center justify-center rounded-full border border-cyan/40 bg-background/90 shadow-glow-cyan"
-            >
-              <Briefcase className="h-3 w-3 text-cyan" />
-            </span>
-
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h3 className="text-lg font-semibold text-ink">{exp.role}</h3>
-              <span className="text-sm text-cyan">· {exp.company}</span>
-            </div>
-            <p className="mt-1 font-mono text-xs uppercase tracking-wider text-text-secondary">
-              {exp.period}
-              {exp.location ? ` · ${exp.location}` : ""}
-            </p>
-            <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-text-secondary">
-              {exp.bullets.map((b, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <span aria-hidden="true" className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-cyan/60" />
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-          </li>
+      <h3 className="mt-12 text-[13px] font-semibold uppercase tracking-[0.08em] text-text">
+        Work and contracts
+      </h3>
+      <ol className="mt-4">
+        {work.map((exp, i) => (
+          <Row key={`${exp.company}-${i}`} exp={exp} />
         ))}
       </ol>
+
+      {independent.length > 0 && (
+        <>
+          <h3 className="mt-14 text-[13px] font-semibold uppercase tracking-[0.08em] text-text">
+            Independent research and engineering
+          </h3>
+          <ol className="mt-4">
+            {independent.map((exp, i) => (
+              <Row key={`${exp.company}-${i}`} exp={exp} />
+            ))}
+          </ol>
+        </>
+      )}
     </section>
   );
 }

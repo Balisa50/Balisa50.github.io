@@ -9,7 +9,7 @@ import { SectionReveal } from "@/components/SectionReveal";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Data science student in The Gambia, reading toward actuarial exams. Background, the stack I build with, experience, education and certifications."
+    "Statistics student at KNUST and Mastercard Foundation Scholar. How I work, what I want to study next, the stack, experience, education and certifications."
 };
 
 /**

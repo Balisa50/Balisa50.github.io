@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Github, Linkedin } from "lucide-react";
+import { ArrowRight, Download, Github, Linkedin } from "lucide-react";
 import { PROFILE } from "@/lib/projects";
 
 /**
@@ -27,7 +27,7 @@ export function Hero() {
               className="inline-block h-1.5 w-1.5 rounded-full bg-status-live"
               aria-hidden="true"
             />
-            Open to internships · {PROFILE.location}
+            Open to internships &amp; graduate study · {PROFILE.location}
           </p>
 
           <p
@@ -55,10 +55,20 @@ export function Hero() {
             className="hero-item measure mt-8 text-[1.0625rem] leading-[1.7] text-text"
             style={{ animationDelay: "0.18s" }}
           >
-            I mostly work on retrieval and forecasting systems, and on the
-            checks around them. A lot of what I have learned came from getting
-            those checks wrong first: answers that cited sections which did not
-            exist, and validation splits that flattered the model.
+            I work on statistical models for places where the data is thin,
+            mostly West Africa, and on the checks that say whether to trust
+            them. A lot of what I know came from getting those checks wrong
+            first: answers that cited sections which did not exist, and
+            validation splits that flattered the model.
+          </p>
+
+          <p
+            className="hero-item measure mt-4 text-[1.0625rem] leading-[1.7] text-text-secondary"
+            style={{ animationDelay: "0.21s" }}
+          >
+            Three working papers, eleven projects built end to end, and
+            a final year at KNUST. Looking for internships and a funded
+            master&apos;s place in statistics or data science.
           </p>
 
           <nav
@@ -76,6 +86,20 @@ export function Hero() {
                 aria-hidden="true"
               />
             </Link>
+            <Link
+              href="/papers"
+              className="inline-flex min-h-11 items-center gap-2 text-text-secondary transition-colors hover:text-ink"
+            >
+              Read the research
+            </Link>
+            <a
+              href={PROFILE.cv}
+              download
+              className="inline-flex min-h-11 items-center gap-2 text-text-secondary transition-colors hover:text-ink"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              CV (PDF)
+            </a>
             <a
               href={PROFILE.github}
               target="_blank"

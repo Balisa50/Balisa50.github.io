@@ -11,17 +11,12 @@ import { PROFILE } from "@/lib/projects";
  */
 export function MobileWordmark() {
   return (
-    <div className="fixed left-6 top-5 z-40 md:hidden">
+    <div className="fixed left-3 top-4 z-40 md:hidden">
       <Link
         href="/"
-        className="inline-flex items-center gap-2 font-mono text-sm font-semibold tracking-tight text-ink"
+        className="inline-flex items-center rounded-full bg-background/95 px-3 py-1 font-serif text-[17px] tracking-tight text-ink"
       >
-        <span className="relative inline-flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan/40" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan" />
-        </span>
-        {PROFILE.name.toLowerCase()}
-        <span className="text-cyan">_</span>
+        {PROFILE.fullName}
       </Link>
     </div>
   );

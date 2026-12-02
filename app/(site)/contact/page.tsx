@@ -4,7 +4,7 @@ import { Contact } from "@/components/Contact";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Open to internships and early-career roles in data analytics, statistics, or actuarial science. Send a note."
+    "Open to internships, research assistantships and funded graduate study in statistics and data science. Email, CV download, GitHub and LinkedIn."
 };
 
 export default function ContactPage() {

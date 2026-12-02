@@ -1,79 +1,99 @@
-import { Github, Linkedin, MapPin, Send } from "lucide-react";
+import { Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { PROFILE } from "@/lib/projects";
 import { ContactForm } from "./ContactForm";
-import { SectionReveal } from "./SectionReveal";
+import { CONTACT_CONFIGURED } from "@/lib/contact";
 
 /**
- * Contact, without publishing anything worth harvesting.
+ * Contact.
  *
- * This section used to carry a mailto link, a phone number, and a button that
- * copied the address to the clipboard. On a static public page that is three
- * gifts to a scraper, and a personal number cannot be taken back once it has
- * been indexed. What is left is a form, and the two profiles that are already
- * public and are meant to be.
+ * The copy used to ask people to request the CV through a form, while the PDF
+ * sat on the server unlinked. A reader deciding whether to shortlist someone
+ * should not have to start a conversation to get the document they need to
+ * decide. The CV is a download, and the address is printed in full.
+ *
+ * The phone number stays off the page itself: it is in the CV for the people
+ * who download it, not in the HTML for every scraper that passes.
  */
 export function Contact() {
   return (
     <section
       id="contact"
-      className="relative mx-auto w-full max-w-shell scroll-mt-20 px-6 py-20 sm:px-10 md:py-28"
+      className="mx-auto w-full max-w-shell scroll-mt-20 px-6 pb-20 pt-28 sm:px-10 sm:pt-36"
       aria-labelledby="contact-heading"
     >
-      <div className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-cyan/20 blur-3xl"
-        />
+      <div className="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <p className="label">Contact</p>
+          <h1 id="contact-heading" className="display mt-6 text-[clamp(2.25rem,5vw,3.75rem)]">
+            Write to me.
+          </h1>
+          <p className="measure mt-6 text-[1.0625rem] leading-[1.75] text-text">
+            I am looking for internships and research assistant roles in
+            statistics, data science and actuarial work, and for a funded
+            master&apos;s place in statistics or data science. If you are
+            reviewing an application, the CV has everything in one place.
+          </p>
 
-        <span className="relative inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-cyan">
-          <Send className="h-3.5 w-3.5" aria-hidden="true" />
-          Contact
-        </span>
+          <div className="mt-10 flex flex-col items-start gap-4 text-[15px]">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="inline-flex min-h-11 items-center gap-3 font-medium text-ink link-underline"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              {PROFILE.email}
+            </a>
+            <a
+              href={PROFILE.cv}
+              download
+              className="inline-flex min-h-11 items-center gap-3 text-ink link-underline"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Download the CV (PDF)
+            </a>
+          </div>
 
-        <h2
-          id="contact-heading"
-          className="relative mt-3 text-balance text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-tight tracking-tight"
-        >
-          Open to internships and early-career roles.
-        </h2>
-
-        <p className="relative mt-4 max-w-xl text-text-secondary">
-          Tell me what you are working on, or what the role is. If you want the
-          CV, ask here and I will send it across.
-        </p>
-
-        <SectionReveal>
-        <ContactForm />
-        </SectionReveal>
-
-        <div className="relative mt-10 flex flex-wrap items-center gap-5 text-sm text-text-secondary">
-          <a
-            href={PROFILE.github}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="group inline-flex items-center gap-2 transition hover:text-ink focus-visible:text-ink focus-visible:outline-none"
-          >
-            <span className="energy-icon grid place-items-center">
-              <Github className="h-4 w-4" aria-hidden="true" />
-            </span>
-            github.com/{PROFILE.githubHandle}
-          </a>
-          <a
-            href={PROFILE.linkedin}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="group inline-flex items-center gap-2 transition hover:text-ink focus-visible:text-ink focus-visible:outline-none"
-          >
-            <span className="energy-icon grid place-items-center">
-              <Linkedin className="h-4 w-4" aria-hidden="true" />
-            </span>
-            linkedin.com/in/{PROFILE.linkedinHandle}
-          </a>
-          <span className="inline-flex items-center gap-2">
-            <MapPin className="h-4 w-4" aria-hidden="true" />
-            {PROFILE.location}
-          </span>
+          {CONTACT_CONFIGURED && <ContactForm />}
         </div>
+
+        <aside className="lg:col-span-4 lg:col-start-9">
+          <dl className="space-y-5 border-t border-rule pt-6 text-[14px] lg:border-t-0 lg:pt-2">
+            <div>
+              <dt className="label">GitHub</dt>
+              <dd className="mt-1">
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="inline-flex items-center gap-2 text-text transition-colors hover:text-accent"
+                >
+                  <Github className="h-4 w-4" aria-hidden="true" />
+                  github.com/{PROFILE.githubHandle}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="label">LinkedIn</dt>
+              <dd className="mt-1">
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="inline-flex items-center gap-2 text-text transition-colors hover:text-accent"
+                >
+                  <Linkedin className="h-4 w-4" aria-hidden="true" />
+                  linkedin.com/in/{PROFILE.linkedinHandle}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="label">Based in</dt>
+              <dd className="mt-1 inline-flex items-center gap-2 text-text">
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+                Kumasi, Ghana · from The Gambia
+              </dd>
+            </div>
+          </dl>
+        </aside>
       </div>
     </section>
   );
