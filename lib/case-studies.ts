@@ -31,6 +31,75 @@ export interface CaseStudy {
 }
 
 export const CASE_STUDIES: Record<string, CaseStudy> = {
+  "election-night": {
+    slug: "election-night",
+    problem:
+      "On election night in The Gambia, results arrive as spoken announcements, social-media posts and photographs of tally sheets. The electoral commission publishes no machine-readable results, and for 2026 it has suspended its digital results system. Afterwards, even the record is unreliable: the two public transcriptions of the 2021 constituency results disagree in 24 places, and neither adds up to the official national totals. I wanted a system that takes results as they are declared, checks each one before anyone sees it, keeps a reconciled record that matches the official totals to the vote, and then says plainly what the result means compared with the last election.",
+    research: [
+      "The IEC's counting procedures: polling-station counts are posted at the station, then collated per constituency and passed up to the regional officer. That fixed the unit of the system as the constituency declaration, never a station figure or a partial count.",
+      "The IEC's 2026 register by constituency (53 constituencies, 730 polling centres, 1,146,474 voters). It gives the hard ceiling every result is checked against.",
+      "The two transcriptions of 2021 (Premium Times and Gambiana) set cell by cell against the IEC's national totals. That showed which disagreements a correction could explain and which it could not.",
+      "Laakso & Taagepera (1979) on the effective number of parties, Pedersen (1979) on electoral volatility, and the uniform-swing reading from British election studies. These are standard, interpretable measures, so the verdict can be checked by hand.",
+      "GitHub's contents API: every write must name the version (sha) it was based on. That gave three independent writers a safe way to share one file without a server."
+    ],
+    constraints: [
+      "No budget and no server: the site is a static export on GitHub Pages, so the live feed had to be a file the site serves.",
+      "No official data feed. On the night the sources are news websites, and the IEC's Facebook page cannot be read without signing in.",
+      "One person operating it, on a night when results land minutes apart and a wrong figure is worse than a late one.",
+      "It is not my place to call an election. Everything had to be labelled unofficial, and the page could not speak of a winner before the IEC declares one.",
+      "Per-constituency registers exist for 2026 but not for 2021, so turnout can only be compared nationally."
+    ],
+    decisions: [
+      {
+        call: "Reconcile the two 2021 transcriptions by exhaustive search, not by trusting either.",
+        reason:
+          "For each candidate, the cells where the sources disagree form a small set. I searched every subset of switches for the smallest one that closes the gap to the IEC's national total. Five candidates have exactly one solution. Barrow has two, and the smaller (2 cells rather than 4) is taken; the difference is 50 votes in two constituencies and changes no winner. Six corrections bring all 53 constituencies to the official totals exactly."
+      },
+      {
+        call: "One set of checks, run before writing and again after reading.",
+        reason:
+          "The same function validates a result in the entry tool, on the phone page and in the browser that displays it. A result must name a real constituency, give a whole-number count for all seven candidates, and stay within that constituency's register. A repeat is dropped and a correction must carry a higher version. A figure edited by hand in the file is caught as well."
+      },
+      {
+        call: "A result is published only when two outlets report identical figures.",
+        reason:
+          "On the night, an automated watcher reads the news sites and records each outlet's figures. One outlet is pending; two matching outlets publish; any disagreement, or any difference from what is already published, is held for a person. Corrections are never automatic."
+      },
+      {
+        call: "Three writers, one file, no overwrites.",
+        reason:
+          "The watcher, the phone page and the command line all write through GitHub's contents API with the sha they read. If someone wrote in between, the write is refused, so the writer rereads the fresh file and checks the result again before retrying. I tested it with three writes fired at the same instant; all three landed."
+      },
+      {
+        call: "The verdict is arithmetic, and it waits for the IEC.",
+        reason:
+          "The reading compares like with like: only constituencies declared in both elections. It reports the vote-weighted swing, a regression of this election's share on the last (slope 1 is a uniform swing, below 1 means strongholds narrowed), the seats that changed hands, the effective number of candidates and the Pedersen index. Until the national declaration it says 'leads', never 'won'."
+      }
+    ],
+    pivots: [
+      "The first live design committed results with git from my laptop. That would have collided the moment a second writer existed, so every writer moved to the contents API with sha checks instead.",
+      "A full rehearsal with invented results showed that a repeated result arriving in the same poll as its original slipped past the duplicate check, which looked only at results already published. Validation now also checks results still in flight.",
+      "The same rehearsal showed the 'lead' figure comparing the lead with every registered voter not yet counted, even after all 53 constituencies had declared. The correct bound is the register of the constituencies still to declare, which is zero at the end.",
+      "I had planned to read results from the IEC. Its site has no results page, its Facebook page is closed to automated readers, and its digital results system is suspended for 2026. So the watcher reads five news sites and leans on the two-outlet rule.",
+      "The deploy workflow cancelled a running deploy whenever a new commit arrived. With results minutes apart, the site might not have updated for a long time. Deploys now queue, so the newest results always go out."
+    ],
+    weaknesses: [
+      "Optimistic concurrency was new to me in practice. I learned it by writing the retry loop and then trying to break it with simultaneous writes.",
+      "React's rules for an animation loop: the simulation state has to live in state rather than a ref for rendering to stay pure, with the ref kept only for the loop and event handlers.",
+      "Political measures were new territory. I chose ones that a reader can recompute from the published table, rather than anything model-based that would need trust."
+    ],
+    outcome: [
+      "2021: all 53 constituencies reconciled to the IEC's national totals to the vote, with 6 corrections, replayed in declaration order through the five-stage pipeline",
+      "2026: live from the night of 5 December, every result checked against the IEC's 2026 register before publication",
+      "An automated watcher that publishes only on agreement between two outlets, a phone page for results heard first, and a command-line tool, all sharing one set of checks",
+      "A verdict recomputed with every result: swing, the shape of the swing, seats changing hands, fragmentation and volatility, compared with 2021 constituency by constituency",
+      "Moves on by itself: once the IEC declares, 2026 joins 2021 as a past election and the next one is listed"
+    ],
+    regret:
+      "I'd want polling-station results, which would allow a proper check of turnout and vote distributions within constituencies. They are posted on paper at each station and never collected publicly. I would also like the 2021 register per constituency, so turnout could be compared seat by seat, and a reader for the IEC's own posts if it ever publishes them in a readable form. National Assembly elections need a different model (local candidates, party labels), so they are a separate project.",
+    takeaway:
+      "Most of the work on election night is checking the figures, not drawing them. Every number on this page has to survive the register, a second outlet and the national total before it appears."
+  },
   "nova": {
     slug: "nova",
     problem:

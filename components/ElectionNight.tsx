@@ -1,6 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
+import { analyse, type Analysis, type Round } from "@/lib/electionAnalysis";
+import { round2021 } from "@/lib/electionRounds";
+import { NEXT_ELECTION, phase2026, type Phase } from "@/lib/elections";
 import {
   CANDIDATES as CANDIDATES_2021,
   CONSTITUENCIES as SEATS_2021,
@@ -448,7 +451,8 @@ function ingest(s: State, feed: Feed, now: number, animate: boolean): boolean {
 
 /* ================================================================ component */
 
-export function ElectionNight() {
+/** `embedded`: inside the home page's folding card, which carries the heading. */
+export function ElectionNight({ embedded = false }: { embedded?: boolean } = {}) {
   const [year, setYear] = useState<2021 | 2026>(2021);
   const [sim, setSim] = useState<State>(() => fresh(E21));
   const st = useRef<State>(sim);
@@ -457,6 +461,7 @@ export function ElectionNight() {
   const [touched, setTouched] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [feedState, setFeedState] = useState<"loading" | "ok" | "error">("loading");
+  const [phase, setPhase] = useState<Phase>("upcoming");
   const reduced = useSyncExternalStore(subscribeReduced, () => window.matchMedia(REDUCED_QUERY).matches, () => false);
   const playing = wantPlay && (!reduced || touched);
   const [focus, setFocus] = useState<number | null>(null);
@@ -507,6 +512,7 @@ export function ElectionNight() {
         if (stop) return;
         feedRef.current = feed;
         setFeedState("ok");
+        setPhase(phase2026(feed));
         const s = st.current;
         if (!pickedRef.current && feed.sheets.length) {
           pickedRef.current = true;
@@ -718,11 +724,12 @@ export function ElectionNight() {
   return (
     <section
       ref={rootRef}
-      id="election"
-      aria-labelledby="election-heading"
-      className="relative mx-auto w-full max-w-[1320px] border-t border-border px-4 py-20 sm:px-8"
+      id={embedded ? undefined : "election"}
+      aria-labelledby={embedded ? undefined : "election-heading"}
+      className={embedded ? "relative w-full pt-2" : "relative mx-auto w-full max-w-[1320px] border-t border-border px-4 py-20 sm:px-8"}
       onMouseLeave={offTip}
     >
+      {!embedded && (
       <div className="grid grid-cols-1 gap-x-12 gap-y-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="label">{live ? "Live system · election night" : "Live system · real data"}</p>
@@ -736,9 +743,11 @@ export function ElectionNight() {
             : "The presidential election, replayed. All 53 constituency results arrive in the order the electoral commission declared them, and each passes through the pipeline below before the dashboard changes. Two news transcriptions of that night disagree in 24 places. The pipeline flags each one, and when the national result arrives it works out which version was right."}
         </p>
       </div>
+      )}
 
       {/* Election switch */}
-      <div role="tablist" aria-label="Election" className="mt-8 inline-flex rounded-[8px] border border-rule-strong bg-white p-0.5 text-[13px]">
+      <div className={`${embedded ? "" : "mt-8 "}flex flex-wrap items-center gap-x-4 gap-y-2`}>
+      <div role="tablist" aria-label="Election" className="inline-flex rounded-[8px] border border-rule-strong bg-white p-0.5 text-[13px]">
         {([2026, 2021] as const).map((y) => (
           <button
             key={y}
@@ -751,10 +760,12 @@ export function ElectionNight() {
             }}
             className={`inline-flex items-center gap-2 rounded-[6px] px-3.5 py-1.5 ${year === y ? "bg-ink text-white" : "text-text-secondary hover:text-ink"}`}
           >
-            {y === 2026 && <span className={`h-1.5 w-1.5 rounded-full ${year === y ? "bg-[#F87171]" : "bg-[#DC2626]"}`} aria-hidden="true" />}
-            {y === 2026 ? "2026 · live" : "2021 · replay"}
+            {y === 2026 && phase !== "declared" && <span className={`h-1.5 w-1.5 rounded-full ${year === y ? "bg-[#F87171]" : "bg-[#DC2626]"}`} aria-hidden="true" />}
+            {y === 2026 ? (phase === "declared" ? "2026 · declared" : "2026 · live") : "2021 · replay"}
           </button>
         ))}
+      </div>
+      {phase === "declared" && <span className="text-[12px] text-text-secondary">{NEXT_ELECTION.label}</span>}
       </div>
 
       {/* Controls */}
@@ -956,6 +967,9 @@ export function ElectionNight() {
           </p>
         </Kpi>
       </div>
+
+      {/* The reading: what the declared results say, recomputed with each one */}
+      <Verdict s={s} />
 
       {/* Row A: columns + trajectory */}
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
@@ -1488,6 +1502,176 @@ function MarginChart({ s, onTip, offTip }: { s: State; onTip: (key: string) => (
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+/* ============================================================ the reading */
+
+function roundOf(s: State): Round {
+  const { E } = s;
+  return {
+    year: E.year,
+    cands: E.cands.map((c) => ({ key: c.key, short: c.short, name: c.name })),
+    seats: E.seats.map((seat) => ({ name: seat.name, region: seat.region, votes: s.accepted.get(seat.id) ?? null })),
+    regions: E.regions,
+    registered: E.registered
+  };
+}
+
+function Verdict({ s }: { s: State }) {
+  const { E } = s;
+  const n = s.accepted.size;
+  const version = s.version;
+  const final = s.final;
+  // Recomputed once per published result, not per animation frame. The state
+  // object is mutated in place, so its count and version are the real inputs.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const a = useMemo(() => analyse(roundOf(s), E.live ? round2021() : null, final), [s, E, n, version, final]);
+  return (
+    <div className="mt-4 rounded-[12px] border border-rule bg-white p-4 sm:p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <p className="text-[14px] font-medium text-ink">{final ? "The verdict" : "The reading so far"}</p>
+        <p className="text-[12px] text-text-secondary">
+          {E.live ? "Compared with 2021 in the same constituencies. " : ""}Arithmetic on declared totals, recomputed with every result; not a forecast.
+        </p>
+      </div>
+      <p className="display mt-3 max-w-4xl text-[clamp(1.35rem,2.6vw,1.9rem)] leading-snug text-ink">{a.headline}</p>
+      {a.findings.length > 0 && (
+        <dl className="mt-5 grid grid-cols-1 gap-x-8 gap-y-5 border-t border-rule pt-5 sm:grid-cols-2 lg:grid-cols-3">
+          {a.findings.map((f) => (
+            <div key={f.label} className="min-w-0">
+              <dt className="text-[11.5px] text-text-secondary">{f.label}</dt>
+              <dd className="numeral mt-1 text-[20px] leading-none text-ink">{f.value}</dd>
+              <dd className="mt-2 text-[13px] leading-relaxed text-text-secondary">{f.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {a.compare && a.compare.swings.length >= 3 && (
+        <div className="mt-6 grid grid-cols-1 gap-6 border-t border-rule pt-5 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <SwingScatter a={a} color={E.cands[E.cands.findIndex((c) => c.key === a.compare!.key)].color} />
+          </div>
+          <div className="lg:col-span-5">
+            <RegionSwing a={a} color={E.cands[E.cands.findIndex((c) => c.key === a.compare!.key)].color} />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SwingScatter({ a, color }: { a: Analysis; color: string }) {
+  const c = a.compare!;
+  const [box, width] = useWidth<HTMLDivElement>(620);
+  const [hover, setHover] = useState<number | null>(null);
+  const W = Math.max(280, width);
+  const H = Math.min(340, Math.max(240, W * 0.55));
+  const L = 38;
+  const R = 10;
+  const T = 10;
+  const B = 30;
+  const vals = c.swings.flatMap((x) => [x.prev, x.cur]);
+  const lo = Math.max(0, Math.floor(Math.min(...vals) * 10) / 10);
+  const hi = Math.min(1, Math.ceil(Math.max(...vals) * 10) / 10);
+  const x = (v: number) => L + ((v - lo) / (hi - lo)) * (W - L - R);
+  const y = (v: number) => T + ((hi - v) / (hi - lo)) * (H - T - B);
+  const ticks: number[] = [];
+  for (let t = lo; t <= hi + 1e-9; t += W < 420 ? 0.2 : 0.1) ticks.push(Math.round(t * 10) / 10);
+  const h = hover !== null ? c.swings[hover] : null;
+  const fitOk = Number.isFinite(c.slope);
+  return (
+    <div ref={box}>
+      <p className="text-[13px] font-medium text-ink">
+        {c.short}&apos;s share, {c.year} against now
+      </p>
+      <p className="mt-0.5 text-[12px] text-text-secondary">
+        One dot per constituency. Above the dashed line {c.short} gained; below it, lost. The solid line is the fitted trend.
+      </p>
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="mt-3 block max-w-full" role="img" aria-label={`Each constituency's ${c.short} share in ${c.year} against now`} onMouseLeave={() => setHover(null)}>
+        {ticks.map((t) => (
+          <g key={t}>
+            <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#EEECE9" />
+            <line x1={x(t)} x2={x(t)} y1={T} y2={H - B} stroke="#F5F4F2" />
+            <text x={L - 6} y={y(t) + 3.5} textAnchor="end" fontSize="10" fill="#A8A29E">
+              {Math.round(t * 100)}%
+            </text>
+            <text x={x(t)} y={H - B + 14} textAnchor="middle" fontSize="10" fill="#A8A29E">
+              {Math.round(t * 100)}%
+            </text>
+          </g>
+        ))}
+        <text x={W - R} y={H - 3} textAnchor="end" fontSize="10" fill="#78716C">
+          {c.year} share →
+        </text>
+        <line x1={x(lo)} y1={y(lo)} x2={x(hi)} y2={y(hi)} stroke="#A8A29E" strokeDasharray="4 4" />
+        {fitOk && (
+          <line
+            x1={x(lo)}
+            y1={y(Math.min(hi, Math.max(lo, c.intercept + c.slope * lo)))}
+            x2={x(hi)}
+            y2={y(Math.min(hi, Math.max(lo, c.intercept + c.slope * hi)))}
+            stroke="#1C1917"
+            strokeWidth="2"
+          />
+        )}
+        {c.swings.map((d, i) => (
+          <g key={d.name} onMouseEnter={() => setHover(i)}>
+            <circle cx={x(d.prev)} cy={y(d.cur)} r="11" fill="transparent" />
+            <circle cx={x(d.prev)} cy={y(d.cur)} r={hover === i ? 6 : 4.5} fill={color} fillOpacity={hover === null || hover === i ? 0.9 : 0.35} stroke="#fff" strokeWidth="1.5" />
+          </g>
+        ))}
+      </svg>
+      <p className="numeral mt-2 min-h-[1.4em] text-[12px] text-ink">
+        {h
+          ? `${h.name} (${h.region}): ${(h.prev * 100).toFixed(1)}% → ${(h.cur * 100).toFixed(1)}%, ${h.swing >= 0 ? "+" : "−"}${Math.abs(h.swing * 100).toFixed(1)} pts`
+          : fitOk
+            ? `trend: now = ${c.intercept.toFixed(2)} + ${c.slope.toFixed(2)} × ${c.year} share · R² ${c.r2.toFixed(2)} · n ${c.swings.length}`
+            : ""}
+      </p>
+    </div>
+  );
+}
+
+function RegionSwing({ a, color }: { a: Analysis; color: string }) {
+  const c = a.compare!;
+  const rows = [...c.regionSwing].sort((p, q) => q.swing - p.swing);
+  const m = Math.max(0.02, ...rows.map((r) => Math.abs(r.swing)));
+  return (
+    <div>
+      <p className="text-[13px] font-medium text-ink">Swing by region</p>
+      <p className="mt-0.5 text-[12px] text-text-secondary">
+        Change in {c.short}&apos;s share since {c.year}, points, in the constituencies declared in both.
+      </p>
+      <div className="mt-4 space-y-2.5">
+        {rows.map((r) => {
+          const w = (Math.abs(r.swing) / m) * 50;
+          return (
+            <div key={r.region} className="grid grid-cols-[6.5rem_1fr_3.2rem] items-center gap-2 text-[12px]">
+              <span className="truncate text-text-secondary">
+                {r.region} <span className="text-text-faint">{r.seats}</span>
+              </span>
+              <span className="relative h-3.5">
+                <span className="absolute inset-y-0 left-1/2 w-px bg-[#A8A29E]" aria-hidden="true" />
+                <span
+                  className="absolute inset-y-0.5 rounded-[3px]"
+                  style={{
+                    background: r.swing >= 0 ? color : "#A8A29E",
+                    left: r.swing >= 0 ? "50%" : `${50 - w}%`,
+                    width: `${Math.max(0.5, w)}%`
+                  }}
+                />
+              </span>
+              <span className="numeral text-right text-ink">
+                {r.swing >= 0 ? "+" : "−"}
+                {Math.abs(r.swing * 100).toFixed(1)}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+      <p className="mt-3 text-[11.5px] text-text-faint">Grey: {c.short} lost ground. Small numbers: constituencies compared.</p>
     </div>
   );
 }

@@ -27,6 +27,22 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "election-night",
+    figure: { src: "/figures/election-night.png", alt: "The 2021 presidential election replayed: every constituency result checked, reconciled exactly to the IEC's national totals, and read against the previous election." },
+    title: "The Gambia Votes",
+    tagline: "A live results and analysis system for the Gambian presidential election",
+    description:
+      "The Gambia publishes no machine-readable election results, and the two public transcriptions of the 2021 constituency results disagree in 24 places. This system reconciles them to the IEC's national totals exactly, with 6 corrections found by an exhaustive search. Every constituency declaration is checked against the register before publication. A result is published only once two outlets report identical figures. Each result is then compared with the last election: swing, whether it was uniform, seats that changed hands, fragmentation and volatility. It replays 2021 and runs live on the 5 December 2026 election.",
+    tech: ["TypeScript", "Next.js 16", "React", "SVG", "Node", "GitHub API"],
+    github: "https://github.com/Balisa50/Balisa50.github.io",
+    githubRepo: "Balisa50/Balisa50.github.io",
+    demo: "https://balisa50.github.io/#election",
+    status: "live",
+    metric: "53 of 53 constituencies reconciled to the IEC's totals exactly · two-outlet rule for every live result",
+    accent: "cyan",
+    fallbackStars: 0
+  },
+  {
     slug: "gambia-population-projection",
     figure: { src: "/figures/gambia-2074-projection.png", alt: "This projection reaches 4.66 million by 2074, about 0.7 million under the UN medium variant. It is based on the 2024 census; the UN's was finalised before it." },
     title: "The Gambia 2074",

@@ -17,8 +17,9 @@ const CATEGORIES: Category[] = [
     id: "statistical",
     title: "Statistical modelling and forecasting",
     blurb:
-      "Population projections, credit scoring, and life insurance risk. Mostly for places where data is thin.",
+      "Election results, population projections, credit scoring, and life insurance risk. Mostly for places where data is thin.",
     slugs: [
+      "election-night",
       "gambia-population-projection",
       "credit-risk-scorecard",
       "life-insurance-risk",
