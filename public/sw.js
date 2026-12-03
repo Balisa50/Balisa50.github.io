@@ -3,7 +3,7 @@
 /* Bumping this name is what evicts the previous cache on activate. Bump it
    whenever the strategy below changes, so returning visitors are not left
    being served by the old worker's rules. */
-const CACHE = "portfolio-v4";
+const CACHE = "portfolio-v5";
 const ASSETS = [
   "/favicon.svg",
   "/manifest.webmanifest"
@@ -34,6 +34,9 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/_next/")) return;
   if (url.pathname.startsWith("/api/")) return;
+  // Live data (the election feed) is polled with a cache-busting query; caching
+  // each poll would grow the cache without limit and could serve a stale result.
+  if (url.pathname.startsWith("/data/")) return;
 
   // Network first, for documents and for assets alike.
   //
