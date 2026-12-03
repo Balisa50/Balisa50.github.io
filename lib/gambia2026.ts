@@ -209,3 +209,53 @@ export function checkSheet(sheet: Sheet, accepted: Map<string, Sheet>): Check {
   if (!prev && sheet.version > 1) warnings.push("correction for a constituency with no earlier result");
   return { errors, warnings };
 }
+
+/* ------------------------------------------------------------- writing */
+
+/** Where the feed lives. Every writer (entry tool, phone page, night watcher)
+ * commits to this file through GitHub's API, which refuses a write made from a
+ * stale copy, so two writers can never overwrite each other. */
+export const FEED_REPO = "Balisa50/Balisa50.github.io";
+export const FEED_BRANCH = "main";
+export const FEED_FILE = "public/data/gambia-2026.json";
+
+/** The latest accepted version of each constituency, as the website sees it. */
+export function acceptedSheets(feed: Feed): Map<string, Sheet> {
+  const m = new Map<string, Sheet>();
+  for (const s of feed.sheets) if (!checkSheet(s, m).errors.length) m.set(s.seat, s);
+  return m;
+}
+
+export const sameVotes = (a: Record<string, number>, b: Record<string, number>) =>
+  CANDIDATES_2026.every((c) => a[c.key] === b[c.key]);
+
+/**
+ * Build the next sheet for a constituency against the feed as it stands.
+ * "add" needs no earlier result, "fix" needs one, and "auto" picks whichever
+ * applies (and reports `same` when the published figures already match).
+ */
+export function prepareSheet(
+  feed: Feed,
+  seat: Seat2026,
+  votes: Record<string, number>,
+  mode: "add" | "fix" | "auto",
+  source: string,
+  note?: string
+): { sheet: Sheet | null; prev: Sheet | undefined; same: boolean; errors: string[]; warnings: string[] } {
+  const acc = acceptedSheets(feed);
+  const prev = acc.get(seat.slug);
+  if (mode === "add" && prev)
+    return { sheet: null, prev, same: false, errors: [`${seat.name} is already in (version ${prev.version}); this would be a correction`], warnings: [] };
+  if (mode === "fix" && !prev) return { sheet: null, prev, same: false, errors: [`${seat.name} has no result yet to correct`], warnings: [] };
+  if (prev && sameVotes(prev.votes, votes)) return { sheet: null, prev, same: true, errors: [], warnings: [] };
+  const sheet: Sheet = {
+    seat: seat.slug,
+    votes: Object.fromEntries(CANDIDATES_2026.map((c) => [c.key, votes[c.key]])),
+    at: new Date().toISOString(),
+    version: prev ? prev.version + 1 : 1,
+    source,
+    ...(note ? { note } : {})
+  };
+  const { errors, warnings } = checkSheet(sheet, acc);
+  return { sheet, prev, same: false, errors, warnings };
+}

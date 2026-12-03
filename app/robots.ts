@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/print/"]
+      disallow: ["/api/", "/print/", "/results-entry/"]
     },
     sitemap: "https://balisa50.github.io/sitemap.xml",
     host: "https://balisa50.github.io"

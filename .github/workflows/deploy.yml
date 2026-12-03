@@ -12,7 +12,10 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Queue rather than cancel: on election night results land minutes apart, and
+  # cancelling would keep restarting the deploy. GitHub keeps one run going and
+  # only the newest waiting, so the latest results always go out.
+  cancel-in-progress: false
 
 jobs:
   build:

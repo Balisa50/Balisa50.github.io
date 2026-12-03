@@ -40,3 +40,6 @@ next-env.d.ts.bak
 cv/*.aux
 cv/*.log
 cv/*.out
+
+# election night: the watcher's local log of sightings
+.election/
