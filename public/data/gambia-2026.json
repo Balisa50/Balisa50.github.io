@@ -1,6 +1,6 @@
 {
   "election": "gambia-2026",
-  "updated": "2026-12-05T21:41:21.943Z",
+  "updated": "2026-12-05T21:47:31.744Z",
   "sheets": [
     {
       "seat": "janjanbureh",
@@ -16,6 +16,22 @@
       "at": "2026-12-05T21:37:37.442Z",
       "version": 1,
       "source": "IEC declaration"
+    },
+    {
+      "seat": "janjanbureh",
+      "votes": {
+        "NPP": 379,
+        "UDP": 550,
+        "UNITE": 110,
+        "TOURAY": 0,
+        "PAP": 2,
+        "DARBO": 11,
+        "GIBBA": 135
+      },
+      "at": "2026-12-05T21:47:31.744Z",
+      "version": 2,
+      "source": "IEC declaration",
+      "note": "Error."
     }
   ],
   "national": null
