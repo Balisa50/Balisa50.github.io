@@ -1,6 +1,22 @@
 {
   "election": "gambia-2026",
-  "updated": null,
-  "sheets": [],
+  "updated": "2026-12-05T18:09:11.276Z",
+  "sheets": [
+    {
+      "seat": "kiang-east",
+      "votes": {
+        "NPP": 35,
+        "UDP": 309,
+        "UNITE": 4,
+        "TOURAY": 1,
+        "PAP": 0,
+        "DARBO": 0,
+        "GIBBA": 0
+      },
+      "at": "2026-12-05T18:09:11.275Z",
+      "version": 1,
+      "source": "IEC declaration"
+    }
+  ],
   "national": null
 }
