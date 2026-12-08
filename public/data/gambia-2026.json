@@ -1,6 +1,6 @@
 {
   "election": "gambia-2026",
-  "updated": "2026-12-08T16:00:16.963Z",
+  "updated": "2026-12-08T16:00:26.418Z",
   "sheets": [
     {
       "seat": "janjanbureh",
@@ -109,6 +109,22 @@
         "GIBBA": 325
       },
       "at": "2026-12-08T16:00:16.963Z",
+      "version": 1,
+      "source": "The Standard + The Alkamba Times",
+      "note": "https://standard.gm/election-results https://elections2026.alkambatimes.com/"
+    },
+    {
+      "seat": "brikama-north",
+      "votes": {
+        "NPP": 8300,
+        "UDP": 17273,
+        "UNITE": 3435,
+        "TOURAY": 35,
+        "PAP": 71,
+        "DARBO": 191,
+        "GIBBA": 4514
+      },
+      "at": "2026-12-08T16:00:26.418Z",
       "version": 1,
       "source": "The Standard + The Alkamba Times",
       "note": "https://standard.gm/election-results https://elections2026.alkambatimes.com/"
