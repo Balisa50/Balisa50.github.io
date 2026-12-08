@@ -1,6 +1,6 @@
 {
   "election": "gambia-2026",
-  "updated": "2026-12-08T16:06:32.249Z",
+  "updated": "2026-12-08T16:06:40.156Z",
   "sheets": [
     {
       "seat": "janjanbureh",
@@ -781,6 +781,22 @@
         "GIBBA": 130
       },
       "at": "2026-12-08T16:06:32.249Z",
+      "version": 1,
+      "source": "The Standard + The Alkamba Times",
+      "note": "https://standard.gm/election-results https://elections2026.alkambatimes.com/"
+    },
+    {
+      "seat": "upper-fulladu-west",
+      "votes": {
+        "NPP": 9562,
+        "UDP": 3990,
+        "UNITE": 2376,
+        "TOURAY": 54,
+        "PAP": 113,
+        "DARBO": 300,
+        "GIBBA": 303
+      },
+      "at": "2026-12-08T16:06:40.156Z",
       "version": 1,
       "source": "The Standard + The Alkamba Times",
       "note": "https://standard.gm/election-results https://elections2026.alkambatimes.com/"
