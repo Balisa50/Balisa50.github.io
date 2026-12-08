@@ -1,6 +1,6 @@
 {
   "election": "gambia-2026",
-  "updated": "2026-12-08T16:06:16.123Z",
+  "updated": "2026-12-08T16:06:24.256Z",
   "sheets": [
     {
       "seat": "janjanbureh",
@@ -749,6 +749,22 @@
         "GIBBA": 5357
       },
       "at": "2026-12-08T16:06:16.123Z",
+      "version": 1,
+      "source": "The Standard + The Alkamba Times",
+      "note": "https://standard.gm/election-results https://elections2026.alkambatimes.com/"
+    },
+    {
+      "seat": "tallinding-kunjang",
+      "votes": {
+        "NPP": 4809,
+        "UDP": 7393,
+        "UNITE": 2496,
+        "TOURAY": 21,
+        "PAP": 24,
+        "DARBO": 93,
+        "GIBBA": 3369
+      },
+      "at": "2026-12-08T16:06:24.256Z",
       "version": 1,
       "source": "The Standard + The Alkamba Times",
       "note": "https://standard.gm/election-results https://elections2026.alkambatimes.com/"
