@@ -1,6 +1,6 @@
 {
   "election": "gambia-2026",
-  "updated": "2026-12-08T16:07:11.936Z",
+  "updated": "2026-12-08T16:07:41.639Z",
   "sheets": [
     {
       "seat": "janjanbureh",
@@ -866,5 +866,17 @@
       "note": "https://standard.gm/election-results https://elections2026.alkambatimes.com/"
     }
   ],
-  "national": null
+  "national": {
+    "votes": {
+      "NPP": 309774,
+      "UDP": 272222,
+      "UNITE": 104499,
+      "TOURAY": 1567,
+      "PAP": 3193,
+      "DARBO": 8312,
+      "GIBBA": 89594
+    },
+    "at": "2026-12-08T16:07:41.639Z",
+    "source": "The Standard + The Alkamba Times"
+  }
 }
