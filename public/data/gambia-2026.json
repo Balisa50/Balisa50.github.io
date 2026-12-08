@@ -1,6 +1,6 @@
 {
   "election": "gambia-2026",
-  "updated": "2026-12-08T16:03:51.878Z",
+  "updated": "2026-12-08T16:03:59.365Z",
   "sheets": [
     {
       "seat": "janjanbureh",
@@ -445,6 +445,22 @@
         "GIBBA": 170
       },
       "at": "2026-12-08T16:03:51.878Z",
+      "version": 1,
+      "source": "The Standard + The Alkamba Times",
+      "note": "https://standard.gm/election-results https://elections2026.alkambatimes.com/"
+    },
+    {
+      "seat": "kombo-east",
+      "votes": {
+        "NPP": 7841,
+        "UDP": 9721,
+        "UNITE": 1517,
+        "TOURAY": 29,
+        "PAP": 73,
+        "DARBO": 124,
+        "GIBBA": 4828
+      },
+      "at": "2026-12-08T16:03:59.365Z",
       "version": 1,
       "source": "The Standard + The Alkamba Times",
       "note": "https://standard.gm/election-results https://elections2026.alkambatimes.com/"
