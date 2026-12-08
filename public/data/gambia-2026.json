@@ -1,6 +1,6 @@
 {
   "election": "gambia-2026",
-  "updated": "2026-12-08T16:01:47.624Z",
+  "updated": "2026-12-08T16:01:57.123Z",
   "sheets": [
     {
       "seat": "janjanbureh",
@@ -221,6 +221,22 @@
         "GIBBA": 1532
       },
       "at": "2026-12-08T16:01:47.624Z",
+      "version": 1,
+      "source": "The Standard + The Alkamba Times",
+      "note": "https://standard.gm/election-results https://elections2026.alkambatimes.com/"
+    },
+    {
+      "seat": "foni-brefet",
+      "votes": {
+        "NPP": 2113,
+        "UDP": 1637,
+        "UNITE": 526,
+        "TOURAY": 13,
+        "PAP": 41,
+        "DARBO": 49,
+        "GIBBA": 3966
+      },
+      "at": "2026-12-08T16:01:57.122Z",
       "version": 1,
       "source": "The Standard + The Alkamba Times",
       "note": "https://standard.gm/election-results https://elections2026.alkambatimes.com/"
