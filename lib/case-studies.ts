@@ -174,7 +174,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   "balisa": {
     slug: "balisa",
     problem:
-      "I wanted to run my laptop by talking to it, and I had no budget for a paid assistant. The free models I could use were good, but they were also confident when they were wrong. One told me a file did not exist while it was on my screen. One said the music had stopped while I could hear it. One made up a verse of the Quran. So the question became less about the model and more about everything around it: how much of a good assistant can come from the system, so that a small free model is enough and a wrong model cannot do damage?",
+      "I wanted to run my laptop by talking to it, and I had no budget for a paid assistant. The free models I could use were good, but they were also confident when they were wrong. One told me a file did not exist while it was on my screen. One said the music had stopped while I could hear it. One made up a verse of the Quran. So the project became a question: how much of a useful assistant can come from the program around the model, so that a small free model is enough and its mistakes are caught?",
     research: [
       "Looked at how open-source computer agents survive long tasks, OpenHands and browser-use above all. What I took were ideas, not code: notice when it repeats itself, make it write a new plan, and let a separate check decide whether it is finished.",
       "Compared ways of seeing a screen. Asking a vision model for pixel positions was off by 30 to 290 pixels. Windows already keeps a tree of every button and box for screen readers, and pressing through that tree needs no mouse and works while the window is behind others.",
@@ -185,13 +185,13 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "No budget. Every model is on a free tier, and one free plan dropped to 100 requests a day while I was using it.",
       "One ordinary laptop, so whatever runs locally has to be small enough for its processor.",
       "My room is not quiet. Friends talk and something is often playing, and it should not answer any of that.",
-      "It works on my real files, my real mail and my real browser, so a mistake is not a failed test, it is a lost file.",
+      "It works on my real files, my real mail and my real browser, so a mistake can cost me a file.",
     ],
     decisions: [
       {
         call: "Let the model propose and the program decide.",
         reason:
-          "A prompt that says 'always ask before deleting' is a request. Here the code holds the action and waits for my yes, and the yes has to be in the words I really said. A yes for one search does not count for the next one.",
+          "An instruction in a prompt can be ignored by the model. Here the code holds the action and waits for my yes, and the yes has to be in the words I really said. A yes for one search does not count for the next one.",
       },
       {
         call: "Make every claim come from something it read.",
@@ -206,19 +206,19 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         call: "Test on real pages, on a desktop nobody sees.",
         reason:
-          "My own test pages were too easy. The long jobs are tested in real browsers on real sites, on a second hidden Windows desktop, so a run does not take over my screen.",
+          "My own test pages were easier than real ones. The long jobs are tested in real browsers on real sites, on a second hidden Windows desktop, so a run does not take over my screen.",
       },
     ],
     pivots: [
       "The first score was 18 of 20 commands, and I was pleased with it too early. I had written the examples in the prompt after reading those 20 commands. On 24 new ones it got 12. I fixed general faults and wrote another 24, and I keep the three sets apart now.",
-      "It was fast on paper and felt deaf. The first version cut my speech up, turned it into text and passed it along a chain. I moved to one open connection to a live voice model and kept the chain for when that connection fails.",
+      "The first version was slow to talk to and missed much of what I said. It cut my speech up, turned it into text and passed it along a chain. I moved to one open connection to a live voice model and kept the chain for when that connection fails.",
       "It woke for other people. The wake recogniser made my word out of 'play some music'. A second listen, with all English words allowed, brought false wakes from 6 to 0 on 84 of my ordinary sentences, and it still heard 454 of 456 calls made from recordings of my voice.",
       "I had to shout over a recitation. Balisa knows what it is playing, so it now subtracts that. In a simulation with my own recordings it went from 1 of 6 calls heard to 6 of 6. On the real laptop the microphone's own filter had already removed most of the sound, so the gain there was much smaller than the simulation said.",
     ],
     weaknesses: [
       "I thought a long job needed a stronger model. Mostly it needed bookkeeping: its steps on disk, what is proven, what was already tried, and a limit on going in circles.",
       "I did not know how much of an interface has no name. The tick boxes it kept missing were in the tree all along, without a label, and my own code threw them away.",
-      "I learned to distrust the word 'done'. Half of the reliability work is a second look at the screen after an action.",
+      "Models report success too easily. Much of the reliability work is a second look at the screen after an action.",
     ],
     outcome: [
       "In a test, one order sent it to 30 Wikipedia pages, one per country, for the capital and the population. It worked for about eleven minutes. The run was cut off after the last page, and it went on from its saved file instead of starting again. I checked the list against the pages: 30 of 30 capitals were right, and 29 of 30 populations agreed with the fact box. For Togo it had taken an older figure from the text",
@@ -230,7 +230,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     regret:
       "The parts I have not proven are the parts that touch other people. Clearing a mailbox has passed on a simulated one with 1,200 messages, not on my real one, and phone access has not been used from a real phone. The evaluation sets are small. It is also tied to Windows, and it depends on a free voice model that could change its limits tomorrow. I would build the evaluation first next time, before the features.",
     takeaway:
-      "Most of what made this usable was quite plain: ask before doing harm, look again before saying done, and say so when it does not know. I still have a lot to learn here, but I would start from those three next time.",
+      "Most of what made this usable was plain: ask before doing harm, look again before saying it is finished, and say so when it does not know. I still have a lot to learn here.",
   },
   "gambia-population-projection": {
     slug: "gambia-population-projection",

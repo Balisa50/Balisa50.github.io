@@ -31,7 +31,7 @@ const CATEGORIES: Category[] = [
     title: "AI systems",
     blurb:
       "Retrieval, generative, and search systems, with the validation layer around them.",
-    slugs: ["nova", "gambia-legal-aid", "ayat", "hireiq"],
+    slugs: ["balisa", "nova", "gambia-legal-aid", "ayat", "hireiq"],
   },
   {
     id: "shipped",
