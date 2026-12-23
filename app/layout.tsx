@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SkipLink } from "@/components/SkipLink";
 import { PROFILE } from "@/lib/projects";
@@ -10,12 +10,16 @@ import { PROFILE } from "@/lib/projects";
 // for, and Newsreader holds up at large sizes without the fussiness Playfair
 // (what the generator suggested) brings to a screen. Body stays on Geist Sans:
 // a display serif at paragraph length is a readability problem, not a style.
-const serif = Newsreader({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
+// Kept in the repository (SIL Open Font License, app/fonts/OFL.txt). Fetching it
+// from Google during the build broke a deploy when Google changed its answer.
+const newsreader = localFont({
+  src: [
+    { path: "./fonts/newsreader-latin.woff2", weight: "400 500", style: "normal" },
+    { path: "./fonts/newsreader-latin-italic.woff2", weight: "400 500", style: "italic" }
+  ],
   variable: "--font-serif",
   display: "swap",
+  adjustFontFallback: "Times New Roman"
 });
 
 const description =
@@ -83,7 +87,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable}`}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${newsreader.variable}`}>
       <body className="bg-background font-sans text-text antialiased">
         {/* The animated background, scanline sweep, warp navigation, console
             easter egg and floating CTA were removed rather than restyled.
