@@ -95,6 +95,22 @@ export const PROJECTS: Project[] = [
     featured: true
   },
   {
+    slug: "balisa",
+    title: "Balisa",
+    tagline: "A voice agent that runs my Windows laptop while I talk to it",
+    description:
+      "I say its name and then what I want, and it does it on my own PC: it finds a file, reads a page, plays a named reciter or a podcast, or works through a long job by itself in a window of its own. A language model chooses the steps, but the program around it decides what is allowed and what is true. Nothing is deleted, sent or bought before I say yes, a job is only finished when a check of the page agrees, and a number is only noted if a page it read contains it. It runs on free model tiers, with the wake word and my recordings kept on the laptop.",
+    tech: ["Python", "Gemini Live API", "Windows UI Automation", "Vosk", "PyQt6", "SQLite", "LoRA"],
+    github: "https://github.com/Balisa50/balisa",
+    githubRepo: "Balisa50/balisa",
+    codePrivate: true,
+    status: "in-progress",
+    metric: "30 pages from one order · 21 of 24 unseen commands · asks before it deletes, sends or buys",
+    accent: "cyan",
+    fallbackStars: 0,
+    featured: true
+  },
+  {
     slug: "credit-risk-scorecard",
     figure: { src: "/figures/credit-discrimination.png", alt: "The scorecard dashboard: portfolio summary with Gini and KS reported on the test book, above the Information Value table that drives feature selection." },
     title: "Credit Risk Scorecard",

@@ -52,13 +52,13 @@ function caseStudyHref(p: Project): string | null {
   return null;
 }
 
-/** Where the title links to: live demo > repo > article. A private repo is
+/** Where the title links to: live demo > repo > article > case study. A private repo is
  *  skipped, since sending a reader to a 404 is worse than not linking. */
 function primaryHref(p: Project): string {
   if (p.demo) return p.demo;
   if (p.github && !p.codePrivate) return p.github;
   if (p.articleUrl) return p.articleUrl;
-  return "#";
+  return caseStudyHref(p) ?? "#";
 }
 
 const STATUS_STYLES: Record<

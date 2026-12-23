@@ -171,6 +171,67 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     takeaway:
       "The GAN took three weeks. Proving the data was worth trusting took longer, and it meant replacing two metrics that flattered the model with two that did not.",
   },
+  "balisa": {
+    slug: "balisa",
+    problem:
+      "I wanted to run my laptop by talking to it, and I had no budget for a paid assistant. The free models I could use were good, but they were also confident when they were wrong. One told me a file did not exist while it was on my screen. One said the music had stopped while I could hear it. One made up a verse of the Quran. So the question became less about the model and more about everything around it: how much of a good assistant can come from the system, so that a small free model is enough and a wrong model cannot do damage?",
+    research: [
+      "Looked at how open-source computer agents survive long tasks, OpenHands and browser-use above all. What I took were ideas, not code: notice when it repeats itself, make it write a new plan, and let a separate check decide whether it is finished.",
+      "Compared ways of seeing a screen. Asking a vision model for pixel positions was off by 30 to 290 pixels. Windows already keeps a tree of every button and box for screen readers, and pressing through that tree needs no mouse and works while the window is behind others.",
+      "Read how echo cancellation works, because a microphone beside a loudspeaker hears the loudspeaker first and me second.",
+      "Checked the licences of everything it plays or depends on. Videos run in YouTube's own player, podcasts come from their own feeds, and the icons are open source.",
+    ],
+    constraints: [
+      "No budget. Every model is on a free tier, and one free plan dropped to 100 requests a day while I was using it.",
+      "One ordinary laptop, so whatever runs locally has to be small enough for its processor.",
+      "My room is not quiet. Friends talk and something is often playing, and it should not answer any of that.",
+      "It works on my real files, my real mail and my real browser, so a mistake is not a failed test, it is a lost file.",
+    ],
+    decisions: [
+      {
+        call: "Let the model propose and the program decide.",
+        reason:
+          "A prompt that says 'always ask before deleting' is a request. Here the code holds the action and waits for my yes, and the yes has to be in the words I really said. A yes for one search does not count for the next one.",
+      },
+      {
+        call: "Make every claim come from something it read.",
+        reason:
+          "Quran text comes from the text of the Quran, emergency numbers from a table I checked by hand, and a number in a long job is refused until a page it opened contains it. In an early run it filled in a population from memory, and it looked exactly like the real ones.",
+      },
+      {
+        call: "Tie a click to the thing it saw, not to its number in a list.",
+        reason:
+          "Pages renumber themselves after every click. In one run it meant to clear a test task and cleared 'Pray Asr' instead, because that task had moved into the old place. Now it holds on to the element itself, and if that is gone nothing is pressed.",
+      },
+      {
+        call: "Test on real pages, on a desktop nobody sees.",
+        reason:
+          "My own test pages were too easy. The long jobs are tested in real browsers on real sites, on a second hidden Windows desktop, so a run does not take over my screen.",
+      },
+    ],
+    pivots: [
+      "The first score was 18 of 20 commands, and I was pleased with it too early. I had written the examples in the prompt after reading those 20 commands. On 24 new ones it got 12. I fixed general faults and wrote another 24, and I keep the three sets apart now.",
+      "It was fast on paper and felt deaf. The first version cut my speech up, turned it into text and passed it along a chain. I moved to one open connection to a live voice model and kept the chain for when that connection fails.",
+      "It woke for other people. The wake recogniser made my word out of 'play some music'. A second listen, with all English words allowed, brought false wakes from 6 to 0 on 84 of my ordinary sentences, and it still heard 454 of 456 calls made from recordings of my voice.",
+      "I had to shout over a recitation. Balisa knows what it is playing, so it now subtracts that. In a simulation with my own recordings it went from 1 of 6 calls heard to 6 of 6. On the real laptop the microphone's own filter had already removed most of the sound, so the gain there was much smaller than the simulation said.",
+    ],
+    weaknesses: [
+      "I thought a long job needed a stronger model. Mostly it needed bookkeeping: its steps on disk, what is proven, what was already tried, and a limit on going in circles.",
+      "I did not know how much of an interface has no name. The tick boxes it kept missing were in the tree all along, without a label, and my own code threw them away.",
+      "I learned to distrust the word 'done'. Half of the reliability work is a second look at the screen after an action.",
+    ],
+    outcome: [
+      "In a test, one order sent it to 30 Wikipedia pages, one per country, for the capital and the population. It worked for about eleven minutes. The run was cut off after the last page, and it went on from its saved file instead of starting again. I checked the list against the pages: 30 of 30 capitals were right, and 29 of 30 populations agreed with the fact box. For Togo it had taken an older figure from the text",
+      "On 24 commands it had not been tuned on, the same 120B model got 21 right with 558 tokens per command when the system guided it, against 18 with 2,344 tokens in one large prompt. That is a small test, so I treat the gap as a hint",
+      "A 0.5B model fine-tuned with LoRA went from 7 to 29 of 40 on choosing the right tool with the right words, after four minutes on a free GPU",
+      "Plays 246 Quran reciters, live radio, podcasts and a library of story series without saving anything, and goes on days later at the same minute",
+      "Everything about one person sits in a config file and a local data folder, so it can be given to somebody else",
+    ],
+    regret:
+      "The parts I have not proven are the parts that touch other people. Clearing a mailbox has passed on a simulated one with 1,200 messages, not on my real one, and phone access has not been used from a real phone. The evaluation sets are small. It is also tied to Windows, and it depends on a free voice model that could change its limits tomorrow. I would build the evaluation first next time, before the features.",
+    takeaway:
+      "Most of what made this usable was quite plain: ask before doing harm, look again before saying done, and say so when it does not know. I still have a lot to learn here, but I would start from those three next time.",
+  },
   "gambia-population-projection": {
     slug: "gambia-population-projection",
     problem:
