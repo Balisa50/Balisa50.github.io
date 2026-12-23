@@ -69,7 +69,7 @@ export async function GET() {
         p.status === "live"
           ? "shipped"
           : p.status === "in-progress"
-          ? `in-progress (${p.progress ?? 0}%)`
+          ? p.progress == null ? "in-progress" : `in-progress (${p.progress}%)`
           : "planning"
     })),
     // JSON Resume has no field for unrefereed work, so `publications` is the

@@ -14,7 +14,8 @@ import { ArrowLeft, ArrowRight, Github, ExternalLink, Linkedin, BookOpen, Lock }
 import type { Project } from "@/lib/projects";
 import { PROFILE } from "@/lib/projects";
 import type { CaseStudy } from "@/lib/case-studies";
-import { architectureFor } from "@/lib/architecture";
+import { architectureFor, type Drawing } from "@/lib/architecture";
+import { Drawn } from "@/components/BalisaDrawings";
 import { Mermaid } from "@/components/Mermaid";
 
 
@@ -130,7 +131,27 @@ export function CaseStudyView({
 
             {arch && (
               <Section id="architecture" label="02" title="How it fits together">
-                <Mermaid chart={arch.chart} caption={arch.caption} />
+                <Picture drawing={arch} />
+                {arch.more?.map((d) => (
+                  <div key={d.title} className="mt-12">
+                    <h3 className="text-lg font-semibold leading-snug text-ink md:text-xl">{d.title}</h3>
+                    <Picture drawing={d} />
+                  </div>
+                ))}
+                {arch.log && (
+                  <div className="mt-12">
+                    <h3 className="text-lg font-semibold leading-snug text-ink md:text-xl">{arch.log.title}</h3>
+                    <figure className="my-6">
+                      <pre
+                        tabIndex={0}
+                        className="overflow-x-auto border-y border-rule bg-white px-4 py-5 font-mono text-[12.5px] leading-relaxed text-text-primary"
+                      >
+                        {arch.log.lines.join("\n")}
+                      </pre>
+                      <figcaption className="mt-3 text-[13px] leading-relaxed text-text-secondary">{arch.log.caption}</figcaption>
+                    </figure>
+                  </div>
+                )}
               </Section>
             )}
 
@@ -235,6 +256,11 @@ export function CaseStudyView({
       {standalone && <StandaloneCredit />}
     </main>
   );
+}
+
+function Picture({ drawing }: { drawing: Drawing }) {
+  if (drawing.drawn) return <Drawn name={drawing.drawn} caption={drawing.caption} />;
+  return drawing.chart ? <Mermaid chart={drawing.chart} caption={drawing.caption} /> : null;
 }
 
 function Section({

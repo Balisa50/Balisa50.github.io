@@ -43,7 +43,18 @@ export function Mermaid({ chart, caption }: { chart: string; caption?: string })
             secondaryColor: "#EFF4FF",
             tertiaryColor: "#FAFAF9",
             fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
-            fontSize: "14px"
+            fontSize: "14px",
+            clusterBkg: "#FAFAF9",
+            clusterBorder: "#D6D3D1",
+            actorBkg: "#F4F4F2",
+            actorBorder: "#D6D3D1",
+            actorTextColor: "#1C1917",
+            actorLineColor: "#D6D3D1",
+            signalColor: "#78716C",
+            signalTextColor: "#1C1917",
+            labelBoxBkgColor: "#EFF4FF",
+            labelBoxBorderColor: "#D6D3D1",
+            sequenceNumberColor: "#FAFAF9"
           },
           flowchart: { curve: "basis", nodeSpacing: 40, rankSpacing: 55, padding: 12 },
           // The charts are ours, but strict is the right default and costs
@@ -81,7 +92,11 @@ export function Mermaid({ chart, caption }: { chart: string; caption?: string })
         <div
           ref={ref}
           className="min-w-max"
-          style={{ minHeight: state === "pending" ? "120px" : undefined }}
+          style={{
+            minHeight: state === "pending" ? "120px" : undefined,
+            // A sequence diagram shrinks to the column, which on a phone is too small to read.
+            minWidth: chart.startsWith("sequenceDiagram") ? "560px" : undefined
+          }}
         />
       </div>
       {caption && (

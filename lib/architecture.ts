@@ -14,11 +14,22 @@
  * brackets and full stops, and the failure is a blank box rather than an error.
  */
 
-export interface Architecture {
+import type { DrawnName } from "@/components/BalisaDrawings";
+
+export interface Drawing {
   /** What the reader should take from the picture. */
   caption: string;
   /** Mermaid source. */
-  chart: string;
+  chart?: string;
+  /** Or a drawing placed by hand, from components/BalisaDrawings.tsx. */
+  drawn?: DrawnName;
+}
+
+export interface Architecture extends Drawing {
+  /** Further drawings under a heading of their own, for a system where the order of events matters as much as the parts. */
+  more?: Array<Drawing & { title: string }>;
+  /** Lines from a real run, copied from the log and only shortened. */
+  log?: { title: string; caption: string; lines: string[] };
 }
 
 export const ARCHITECTURE: Record<string, Architecture> = {
@@ -33,6 +44,63 @@ export const ARCHITECTURE: Record<string, Architecture> = {
   criteria --> checks
   checks --> api["FastAPI, CPU-only torch"]
   api --> studio["Next.js studio"]`
+  },
+
+  balisa: {
+    caption:
+      "The parts, and where each one runs. The models can only suggest an action. The parts in blue are ordinary code I can test, and they have the last word.",
+    drawn: "balisa-architecture",
+    more: [
+      {
+        title: "One order, from start to end",
+        caption:
+          "How the parts take turns on a long job. After the first sentence I am not needed again, unless something would be deleted, sent or bought.",
+        chart: `sequenceDiagram
+  autonumber
+  participant Me
+  participant Voice as Voice model
+  participant Gate as Gate
+  participant Job as Long job
+  participant Win as Real window
+  Me->>Voice: One order, in my own words
+  Voice->>Gate: Asks to start a long job
+  Gate->>Job: Allowed, start in a new window
+  Job-->>Me: It has started
+  loop Every turn, until each step has proof
+    Job->>Win: Open, press, type or read
+    Win-->>Job: What is there now
+    Job->>Job: Note what was proven, save to disk
+  end
+  opt It would delete, send or buy
+    Job-->>Me: May I press this?
+    Me->>Gate: Yes, spoken by me
+    Gate->>Job: Yes, for this page only
+  end
+  Job->>Win: Look once more
+  Job-->>Me: Finished, with the result`
+      },
+      {
+        title: "Inside one turn of a long job",
+        caption:
+          "Most of the work went into the blue boxes. A step without proof is tried another way, and after going in circles it has to write a new plan, twice at most, before it stops and tells me.",
+        drawn: "balisa-turn"
+      }
+    ],
+    log: {
+      title: "A few lines from a real run",
+      caption:
+        "The order was to add ten tasks to a public to-do page, clear those with Gemini in the name and leave the rest. At turn 6 it looked for one that was already gone, and pressed nothing. An earlier version pressed its neighbour.",
+      lines: [
+        "turn 4   click  -> pressed (checkbox beside) Gemini news",
+        "turn 4   click  -> pressed (checkbox beside) Gemini offer",
+        "turn 5   click  -> pressed Clear completed",
+        "turn 6   click  -> failed: Gemini offer is not here. Nothing was pressed.",
+        "turn 8   click  -> pressed (checkbox beside) Gemini sale",
+        "turn 8   click  -> pressed Clear completed",
+        "FINISHED after 118 s, 9 turns. Left: Buy rice, Call mother, Pray Asr,",
+        "Read chapter 4, Wash clothes"
+      ]
+    }
   },
 
   "gambia-population-projection": {
