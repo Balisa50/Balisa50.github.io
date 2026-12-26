@@ -17,7 +17,7 @@ const CATEGORIES: Category[] = [
     id: "statistical",
     title: "Statistical modelling and forecasting",
     blurb:
-      "Election results, population projections, credit scoring, and life insurance risk. Mostly for places where data is thin.",
+      "Election results, population projection, and life insurance risk.",
     slugs: [
       "election-night",
       "gambia-population-projection",
@@ -30,7 +30,7 @@ const CATEGORIES: Category[] = [
     id: "ai",
     title: "AI systems",
     blurb:
-      "Retrieval, generative, and search systems, with the validation layer around them.",
+      "Synthetic data, retrieval, and search by meaning.",
     slugs: ["balisa", "nova", "gambia-legal-aid", "ayat", "hireiq"],
   },
   {
@@ -77,8 +77,8 @@ export function ProjectsGrid() {
           Projects
         </h2>
         <p className="measure text-[15px] leading-relaxed text-text-secondary">
-          {PROJECTS.length} projects across statistics, AI systems, and client
-          delivery. {liveCount} live, {wipCount} in development.
+          {PROJECTS.length} projects across statistics and AI systems. {liveCount}{" "}
+          live, {wipCount} in development.
         </p>
       </div>
 
@@ -99,7 +99,7 @@ export function ProjectsGrid() {
                   key={project.slug}
                   project={project}
                   index={index}
-                  variant={project.featured ? "featured" : "compact"}
+                  variant="featured"
                 />
               ))}
             </div>

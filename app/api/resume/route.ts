@@ -91,10 +91,9 @@ export async function GET() {
         summary:
           "Building production AI products end-to-end: ingestion, modelling, orchestration, and the UIs on top.",
         highlights: [
-          "Shipped VANTAGE, a global tech intelligence feed with AI synthesis and signal scoring",
-          "Shipped Gambia Legal Aid, a RAG chatbot on Gambian law with a hallucination-guard pipeline",
-          "Shipped Dalasi Pulse, FX and remittance forecasting on CBG and World Bank data (Python + Next.js)",
-          "Shipped FORGE (accountability OS), ColdPilot (cold-outreach agent), and AYAT (Qur'anic verse galaxy)"
+          "The Gambia 2074, a population projection based on the 2024 census",
+          "NOVA, synthetic financial data with a conditional GAN written in PyTorch",
+          "AYAT, a searchable map of the Qur'an that runs in the browser"
         ]
       }
     ],

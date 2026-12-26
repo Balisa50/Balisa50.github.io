@@ -54,11 +54,21 @@ function caseStudyHref(p: Project): string | null {
 
 /** Where the title links to: live demo > repo > article > case study. A private repo is
  *  skipped, since sending a reader to a 404 is worse than not linking. */
-function primaryHref(p: Project): string {
+function primaryHref(p: Project): string | null {
   if (p.demo) return p.demo;
   if (p.github && !p.codePrivate) return p.github;
   if (p.articleUrl) return p.articleUrl;
-  return caseStudyHref(p) ?? "#";
+  return caseStudyHref(p);
+}
+
+/** The title as a link, or plain text when the project has nowhere to send a reader yet. */
+function TitleLink({ href, label, children }: { href: string | null; label: string; children: React.ReactNode }) {
+  if (!href) return <div>{children}</div>;
+  return (
+    <a href={href} target="_blank" rel="noreferrer noopener" className="focus-visible:outline-none" aria-label={label}>
+      {children}
+    </a>
+  );
 }
 
 const STATUS_STYLES: Record<
@@ -201,13 +211,7 @@ export function ProjectRow({ project, index, variant }: Props) {
               <StatusTag project={project} />
             </div>
 
-            <a
-              href={href}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="focus-visible:outline-none"
-              aria-label={`${project.title}, open`}
-            >
+            <TitleLink href={href} label={`${project.title}, open`}>
               <h3 className="display mt-4 flex items-start gap-2 text-[clamp(1.9rem,3.2vw,2.75rem)] transition-colors group-hover:text-accent">
                 <span>{project.title}</span>
                 <ArrowUpRight
@@ -215,7 +219,7 @@ export function ProjectRow({ project, index, variant }: Props) {
                   aria-hidden="true"
                 />
               </h3>
-            </a>
+            </TitleLink>
 
             <p className="mt-3 text-[16px] italic leading-relaxed text-text-secondary">
               {project.tagline}
@@ -262,13 +266,7 @@ export function ProjectRow({ project, index, variant }: Props) {
 
         <div className="col-span-10 min-w-0 sm:col-span-7">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <a
-              href={href}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="focus-visible:outline-none"
-              aria-label={`${project.title}, open`}
-            >
+            <TitleLink href={href} label={`${project.title}, open`}>
               <h3 className="inline-flex items-center gap-1.5 text-[19px] font-semibold tracking-tight text-ink transition-colors group-hover:text-accent">
                 {project.title}
                 <ArrowUpRight
@@ -276,7 +274,7 @@ export function ProjectRow({ project, index, variant }: Props) {
                   aria-hidden="true"
                 />
               </h3>
-            </a>
+            </TitleLink>
             <StatusTag project={project} />
           </div>
           <p className="mt-2 text-[15px] leading-relaxed text-text-secondary">

@@ -66,7 +66,7 @@ export function Hero() {
             country held out, and I report the result even when it goes against
             me. Where a method does hold up, I turn it into a working tool. So
             far that has produced three research papers, written up as working
-            drafts, and eleven projects, most of which you can try online.
+            drafts, and the projects below, most of which you can try online.
           </p>
 
           <nav

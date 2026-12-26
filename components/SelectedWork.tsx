@@ -23,8 +23,8 @@ export function SelectedWork() {
         </h2>
         <p className="measure text-[15px] leading-relaxed text-text-secondary">
           A population projection, a synthetic-data system for finance, and a
-          legal question-answering system. Each links to the working version,
-          the code where it is public, and a written case study.
+          legal question-answering system I am still building. The finished ones
+          link to the code and a written case study.
         </p>
       </div>
 

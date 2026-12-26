@@ -23,12 +23,12 @@ const PRINCIPLES: {
         href: "/case-studies/gambia-population-projection/"
       },
       {
-        text: "Thirteen Acts of Parliament made searchable, with the section cited in every answer",
-        href: "/case-studies/gambia-legal-aid/"
+        text: "A legal assistant that answers from the Acts themselves, now being rebuilt",
+        href: "/work/"
       },
       {
-        text: "Mortality assumptions calibrated on US and UK data, rebuilt for Sub-Saharan Africa (on synthetic data)",
-        href: "/case-studies/life-insurance-risk/"
+        text: "Mortality assumptions usually set on US and UK data, reworked for Sub-Saharan Africa (on synthetic data)",
+        href: "https://github.com/Balisa50/life-insurance-risk"
       }
     ]
   },
@@ -46,8 +46,8 @@ const PRINCIPLES: {
         href: "/research/gambia-2074/"
       },
       {
-        text: "Credit model moved from a random split to a later group of loans, which lowered its score and exposed a blind spot in the stability check",
-        href: "/case-studies/credit-risk-scorecard/"
+        text: "Survival model scored on 30% of policies held out, with the one variable that broke an assumption reported",
+        href: "https://github.com/Balisa50/life-insurance-risk"
       },
       {
         text: "Two of three papers report hypotheses that were not supported",
@@ -61,16 +61,16 @@ const PRINCIPLES: {
       "A result is only useful if someone can act on it. The methods that hold up become tools with a working version, uncertainty shown alongside the estimates, and a plain-language summary where it helps.",
     evidence: [
       {
-        text: "Nine projects running online, with the code public where data and clients allow",
+        text: "Projects you can open and try, with the code public where the data allows",
         href: "/work/"
       },
       {
-        text: "A legal assistant that checks every citation before it is shown, or declines to answer",
-        href: "/case-studies/gambia-legal-aid/"
+        text: "Election results checked against the voter register before they appear",
+        href: "/case-studies/election-night/"
       },
       {
-        text: "Six-month exchange-rate forecasts with intervals and a plain-language summary",
-        href: "/work/"
+        text: "A map of the Qur'an you can search in plain language, in the browser",
+        href: "/case-studies/ayat/"
       }
     ]
   }

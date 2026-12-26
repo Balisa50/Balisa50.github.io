@@ -8,7 +8,7 @@ import {
   CERTIFICATES
 } from "@/lib/projects";
 import { CASE_STUDIES } from "@/lib/case-studies";
-import { PRINT_ENTRIES, ALSO_BUILT, NOT_INCLUDED, READING } from "@/lib/print-data";
+import { PRINT_ENTRIES as ALL_ENTRIES, NOT_INCLUDED, READING } from "@/lib/print-data";
 import { PRINT_CSS } from "./print-css";
 
 /**
@@ -34,6 +34,9 @@ export const metadata: Metadata = {
   title: `${PROFILE.fullName} · Selected work`,
   robots: { index: false, follow: false }
 };
+
+/** Only projects the site still shows, so the document cannot drift from it. */
+const PRINT_ENTRIES = ALL_ENTRIES.filter((e) => CASE_STUDIES[e.slug]);
 
 const bySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 
@@ -94,8 +97,7 @@ export default function PrintPage() {
           <Running left="Contents" right="August 2026" />
           <h2 className="h-page">What is in here</h2>
           <p className="lede">
-            Four projects get two pages each because there is enough in them to
-            be worth reading. Three get a page. Two are listed at the end.
+            The projects with more to say get two pages each. The rest get one.
           </p>
           <ol className="toc">
             {PRINT_ENTRIES.map((e, i) => (
@@ -105,11 +107,6 @@ export default function PrintPage() {
                 <span className="toc-kicker">{e.kicker}</span>
               </li>
             ))}
-            <li>
-              <span className="toc-no">·</span>
-              <span className="toc-title">Also built</span>
-              <span className="toc-kicker">HireIQ and VANTAGE, in short</span>
-            </li>
             <li>
               <span className="toc-no">·</span>
               <span className="toc-title">Experience</span>
@@ -253,36 +250,9 @@ export default function PrintPage() {
           );
         })}
 
-        {/* ── Also built ────────────────────────────────────────────────── */}
+        {/* ── Not included ── */}
         <section className="page">
-          <Running left="Also built" right="Listed" />
-          <h2 className="h-page">Two more, in short</h2>
-          <p className="lede">
-            Both are live. I have left them short here because the projects
-            above show the modelling work better.
-          </p>
-
-          {ALSO_BUILT.map((a) => {
-            const p = bySlug(a.slug);
-            if (!p) return null;
-            const repo = repoLine(a.slug);
-            return (
-              <div key={a.slug} className="also">
-                <img src={a.figure} alt="" className="also-shot" />
-                <div>
-                  <h3 className="h-item">{p.title}</h3>
-                  <p className="kicker-inline">{a.kicker}</p>
-                  <p className="body">{p.tagline}</p>
-                  <p className="meta">
-                    {p.tech.join(" · ")}
-                    {repo ? ` | ${repo}` : ""}
-                    {p.demo ? ` | ${p.demo.replace(/^https?:\/\//, "")}` : ""}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-
+          <Running left="Not included" right="Listed" />
           <h3 className="h-section">Not included here</h3>
           <p className="body">{NOT_INCLUDED}</p>
         </section>
@@ -448,7 +418,7 @@ const HABITS: { title: string; body: string }[] = [
   {
     title: "I implement the method once before reaching for the library.",
     body:
-      "CTGAN came from the paper rather than from a package, Weight of Evidence from the scorecard literature, and Gompertz-Makeham from maximum likelihood rather than a standard table. It is slower the first time. It is also the only reason I can explain any of it afterwards."
+      "CTGAN came from the paper rather than from a package. It is slower the first time. It is also the only reason I can explain any of it afterwards."
   },
   {
     title: "I read the domain before choosing the method.",
@@ -463,6 +433,6 @@ const HABITS: { title: string; body: string }[] = [
   {
     title: "I report the number even when it is not flattering.",
     body:
-      "The credit scorecard comes in under the industry threshold on discrimination, and the privacy check flags 1.1 percent of rows. Both are in the write-ups, with the reason."
+      "The privacy check on the synthetic data flags 1.1 percent of rows. It is in the write-up, with the reason."
   }
 ];

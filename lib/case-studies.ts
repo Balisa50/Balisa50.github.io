@@ -12,6 +12,8 @@
  * I think before they decide to talk to me.
  */
 
+import { PROJECTS } from "./projects";
+
 export interface Decision {
   call: string;       // headline of the decision
   reason: string;     // why this over the alternative
@@ -30,7 +32,7 @@ export interface CaseStudy {
   takeaway: string;
 }
 
-export const CASE_STUDIES: Record<string, CaseStudy> = {
+const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
   "election-night": {
     slug: "election-night",
     problem:
@@ -980,6 +982,21 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "Reading about Gompertz-Makeham explained the formula. Fitting it myself showed me why the second term matters.",
   }
 };
+
+/**
+ * Studies that no longer match their code, held back until rewritten.
+ * gambia-legal-aid describes the first version, before the rebuild.
+ * life-insurance-risk claims fitted mortality, an interaction term and no
+ * proportional-hazards breach; the repository has none of these.
+ */
+const OUT_OF_DATE = new Set(["gambia-legal-aid", "life-insurance-risk"]);
+
+/** Only studies for projects the site shows. */
+export const CASE_STUDIES: Record<string, CaseStudy> = Object.fromEntries(
+  Object.entries(ALL_CASE_STUDIES).filter(
+    ([slug]) => !OUT_OF_DATE.has(slug) && PROJECTS.some((p) => p.slug === slug)
+  )
+);
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return CASE_STUDIES[slug];

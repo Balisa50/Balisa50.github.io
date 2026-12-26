@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Background",
   robots: { index: false, follow: false },
   description:
-    "Statistics undergraduate at KNUST, three working papers, and data science and machine learning projects across forecasting, credit risk, and retrieval."
+    "Statistics undergraduate at KNUST, three working papers, and data science and machine learning projects across forecasting, survival analysis, and retrieval."
 };
 
 const PAPERS = [
@@ -103,20 +103,20 @@ const PROJECTS = [
     linkLabel: "Case study"
   },
   {
-    name: "Credit Risk Scorecard",
-    tech: "Python, scikit-learn, pandas",
+    name: "Life Insurance Risk Model",
+    tech: "Python, lifelines, NumPy",
     bullets: [
-      "Built a Basel II compliant scorecard with Weight of Evidence and Information Value feature selection, logistic regression and points conversion.",
-      "Ran a full validation gauntlet (Gini, KS, ROC, PSI) on a time-based holdout after finding that a random split understated population drift.",
-      "Added multi-scenario stress testing for drought, currency crisis and pandemic."
+      "Built an actuarial risk model on 10,000 synthetic policies, from the mortality table up to premium pricing.",
+      "Fitted Kaplan-Meier curves and a Cox proportional hazards model, with a concordance of 0.765 on a held-out 30 percent.",
+      "Simulated claims over 5,000 scenarios to estimate value at risk under a mortality shock."
     ],
-    link: "/case-studies/credit-risk-scorecard",
-    linkLabel: "Case study"
+    link: "https://github.com/Balisa50/life-insurance-risk",
+    linkLabel: "Code"
   }
 ];
 
 const ADDITIONAL =
-  "Life Insurance Risk Model (Gompertz-Makeham mortality, Cox proportional hazards, Monte Carlo value at risk); AYAT (sentence embeddings, browser-side semantic search over 6,236 texts); Gambia Legal Aid (retrieval-augmented generation over statute with citation validation); DalasiPulse (Prophet and SARIMA ensemble).";
+  "The Gambia Votes (constituency results reconciled to the official national totals); AYAT (sentence embeddings, browser-side semantic search over 6,236 texts); Gambia Legal Aid (retrieval over Gambian law, in progress).";
 
 const CERTS = [
   "Associate Data Scientist, DataCamp (2024)",

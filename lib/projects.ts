@@ -22,10 +22,12 @@ export interface Project {
   accent: "cyan" | "pink" | "violet";
   fallbackStars: number;
   featured?: boolean;
+  /** Kept here but left off the site. Delete the line to bring a project back. */
+  hidden?: boolean;
   figure?: { src: string; alt: string };
 }
 
-export const PROJECTS: Project[] = [
+const ALL_PROJECTS: Project[] = [
   {
     slug: "election-night",
     figure: { src: "/figures/election-night.png", alt: "The 2021 presidential election replayed: every constituency result checked, reconciled exactly to the IEC's national totals, and read against the previous election." },
@@ -78,24 +80,22 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "gambia-legal-aid",
-    figure: { src: "/figures/legal-aid.png", alt: "Ask in plain English and the answer names the Act and section it came from." },
+    figure: { src: "/figures/legal-aid.png", alt: "The first version, before the rebuild. An answer names the Act and section it came from." },
     title: "Gambia Legal Aid",
     tagline: "Answers to legal questions, grounded in the text of Gambian law",
     description:
-      "Legal advice in The Gambia is costly, the statutes are spread across separate PDF files, and an invented answer to a legal question can cause real harm. This system answers questions from 13 Acts of Parliament. Every answer names the section it relies on, or states that the Acts do not cover the question. Before an answer is shown, a validator checks each citation against the retrieved text: section numbers that do not exist are removed, quotation marks are allowed only around the exact wording of the Act, and a claim attached to the wrong section is caught.",
-    tech: ["Python", "RAG", "Vector search", "FastAPI", "Next.js"],
-    github: "https://github.com/Balisa50/gamba-legal-aid",
-    githubRepo: "Balisa50/gamba-legal-aid",
+      "Legal advice in The Gambia is costly, and the Acts are spread across separate PDF files. I am building an assistant that answers questions from the Acts themselves and names the section it used, or says when they do not cover the question. The first version was not reliable enough, so I am rebuilding it before putting it back online.",
+    tech: ["RAG", "TypeScript", "Next.js"],
     codePrivate: true,
-    demo: "https://gambia-legal-aid-ab.vercel.app/",
-    status: "live",
-    metric: "Cites the section or declines to answer · 13 Acts · every citation checked before it is shown",
+    status: "in-progress",
+    metric: "Being rebuilt · the demo returns when it is reliable",
     accent: "cyan",
     fallbackStars: 0,
     featured: true
   },
   {
     slug: "balisa",
+    hidden: true,
     title: "Balisa",
     tagline: "A voice agent that runs my Windows laptop while I talk to it",
     description:
@@ -112,6 +112,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "credit-risk-scorecard",
+    hidden: true,
     figure: { src: "/figures/credit-discrimination.png", alt: "The scorecard dashboard: portfolio summary with Gini and KS reported on the test book, above the Information Value table that drives feature selection." },
     title: "Credit Risk Scorecard",
     tagline: "A credit scorecard for West African microfinance, following Basel II",
@@ -129,6 +130,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "forge",
+    hidden: true,
     figure: { src: "/figures/forge.png", alt: "The FORGE landing page: commit to a schedule, then prove the work with real commits and a deployed URL." },
     title: "FORGE",
     tagline: "A mentored learning platform where progress has to be demonstrated",
@@ -146,6 +148,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "hireiq",
+    hidden: true,
     figure: { src: "/figures/hireiq.png", alt: "The hiring dashboard with ranked, scored candidates." },
     title: "HireIQ",
     tagline: "Adaptive interviews in place of application forms",
@@ -180,6 +183,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "vantage",
+    hidden: true,
     figure: { src: "/figures/vantage.png", alt: "The daily technology brief the pipeline produces unattended." },
     title: "VANTAGE",
     tagline: "A daily technology briefing, produced automatically",
@@ -196,6 +200,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "dalasi-pulse",
+    hidden: true,
     figure: { src: "/figures/dalasi-forecast.png", alt: "Dalasi exchange-rate forecast with the confidence band around it." },
     title: "Dalasi Pulse",
     tagline: "Exchange-rate and remittance forecasting for The Gambia",
@@ -213,6 +218,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "bs-real-estate",
+    hidden: true,
     title: "BS Real Estate",
     tagline: "Website and listings system for a Gambian property firm",
     description:
@@ -246,6 +252,8 @@ export const PROJECTS: Project[] = [
   }
 ];
 
+/** What the site shows. */
+export const PROJECTS: Project[] = ALL_PROJECTS.filter((p) => !p.hidden);
 
 export const PROFILE = {
   name: "Balisa",
@@ -410,7 +418,7 @@ export const EXPERIENCE: Experience[] = [
     location: "Alongside the degree",
     bullets: [
       "Three working papers asking whether a model, or the uncertainty it reports, survives being moved to a country it was not fitted on. Unrefereed, with code.",
-      "Eleven projects built end to end, from data pipeline to model to deployed interface: nine live, two in progress. Most are open source; client and data-licensed work stays private.",
+      "Projects built end to end, from data pipeline to model to working interface. Most are open source; client and data-licensed work stays private.",
       "Corrected my own published results more than once, including a projection re-based after the 2024 census and a model whose apparent accuracy was an artefact of the train-test split."
     ]
   },
