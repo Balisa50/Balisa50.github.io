@@ -24,4 +24,4 @@ rm -f cv.aux cv.log cv.out
 
 pages=$(python -c "from pypdf import PdfReader; print(len(PdfReader('cv.pdf').pages))" 2>/dev/null || echo "?")
 echo "built cv.pdf (${pages} pages) -> public/Abdoulie-Balisa-CV.pdf"
-[ "$pages" = "2" ] || echo "WARNING: expected 2 pages, got ${pages}"
+[ "$pages" = "1" ] || echo "WARNING: expected 1 page, got ${pages}"
