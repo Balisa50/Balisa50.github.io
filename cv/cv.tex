@@ -18,7 +18,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[hmargin=17mm,vmargin=15mm]{geometry}
+\usepackage[hmargin=17mm,vmargin=13mm]{geometry}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{hyperref}
@@ -43,9 +43,9 @@
 % Section headings: small caps rule, tight above and below.
 \titleformat{\section}
   {\normalsize\bfseries\uppercase}{}{0em}{}[\vspace{-0.6em}\rule{\textwidth}{0.4pt}]
-\titlespacing*{\section}{0pt}{1em}{0.4em}
+\titlespacing*{\section}{0pt}{0.85em}{0.35em}
 
-\setlist[itemize]{leftmargin=1.1em, itemsep=0.15em, topsep=0.25em, parsep=0pt}
+\setlist[itemize]{leftmargin=1.1em, itemsep=0.08em, topsep=0.18em, parsep=0pt}
 
 % An entry with a right-aligned date, then a second line of organisation and
 % place. Two rows rather than a tabular so long titles wrap instead of
@@ -65,29 +65,43 @@
 \begin{center}
   {\fontsize{17.2}{20}\selectfont\bfseries ABDOULIE BALISA}\\[0.35em]
   {\normalsize Statistics Student}\\[0.45em]
-  {\small +220 6526901 \textbar{} \href{mailto:abdouliebalisa904@gmail.com}{abdouliebalisa904@gmail.com} \textbar{} Kumasi, Ghana}\\[0.2em]
+  {\small +220 6526901 \textbar{} \href{mailto:abdouliebalisa904@gmail.com}{abdouliebalisa904@gmail.com} \textbar{} Kumasi, Ghana \textbar{} Gambian}\\[0.2em]
   {\small \href{https://github.com/Balisa50}{github.com/Balisa50} \textbar{} \href{https://linkedin.com/in/abalisa}{linkedin.com/in/abalisa} \textbar{} \href{https://balisa50.github.io}{balisa50.github.io}}
 \end{center}
 
 \vspace{0.4em}
 
-% ── summary ─────────────────────────────────────────────────────────────────
-\section{Summary}
+% ── profile ─────────────────────────────────────────────────────────────────
+\section{Profile}
 
-Final-year statistics student and Mastercard Foundation Scholar, working across
-statistics, data science and AI. I like building the whole system, not just the
-model: the data going in, the statistics in the middle, and the tool someone
-uses at the end. The part I enjoy most is working out how much a result can be
-trusted, and saying so clearly.
+Final-year statistics student and Mastercard Foundation Scholar. My research asks
+when a statistical model can be trusted, and I have studied this in disease
+screening from cough audio, mortality forecasting and credit risk. I work in
+Python and R, mainly with Bayesian and machine learning methods.
 
 % ── education ───────────────────────────────────────────────────────────────
 \section{Education}
 
 \entry{BSc Statistics}{2023 -- Present}{Kwame Nkrumah University of Science and Technology (KNUST)}{Kumasi, Ghana}
 \begin{itemize}
-  \item Final-year project (in progress, technical lead): a system that checks
-    whether a credit-risk model can be trusted, by testing it on loans from a
-    later period than the ones it learned from
+  \item Final-year project (technical lead): testing whether credit-risk models
+    hold up on loans from a later period, across five model families
+  \item Relevant courses: Statistical Inference, Regression Analysis, Stochastic
+    Processes, Linear Algebra, R Programming
+\end{itemize}
+
+% ── research ────────────────────────────────────────────────────────────────
+% Two papers only, both marked as unreviewed.
+\section{Research}
+
+\textit{Working papers, 2026, not yet peer reviewed}
+\begin{itemize}
+  \item \textbf{Site-invariant representations for cough-audio screening: removing
+    the confound does not recover disease signal.} Removed the recording-site
+    effect in eight of nine countries; disease detection did not improve
+  \item \textbf{Reconstructed mortality series understate forecast uncertainty:
+    evidence from The Gambia and thirty countries.} Found that forecasts built on
+    incomplete death records look more certain than they should
 \end{itemize}
 
 % ── projects ────────────────────────────────────────────────────────────────
@@ -95,27 +109,27 @@ trusted, and saying so clearly.
 
 \project{The Gambia 2074}{\href{https://balisa50.github.io/research/gambia-2074}{balisa50.github.io/research/gambia-2074}}
 \begin{itemize}
-  \item Projected The Gambia's population to 2074 from the 2024 census, using
-    Bayesian models in Python
+  \item Developed a Bayesian mortality model and population projection in PyMC,
+    based on the 2024 census
   \item Reproduced the United Nations projection to within 1\% from the same
-    inputs, and predicted 13 held-out years of life expectancy with an average
-    error of 0.65 years
+    inputs, with a mean error of 0.65 years of life expectancy over 13 held-out
+    years
 \end{itemize}
 
-\vspace{0.45em}
-\project{NOVA}{\href{https://nova-fin.vercel.app}{nova-fin.vercel.app}}
+\vspace{0.3em}
+\project{NOVA: synthetic financial data}{\href{https://nova-fin.vercel.app}{nova-fin.vercel.app}}
 \begin{itemize}
-  \item Built a tool that generates realistic financial data where real records are
-    private or missing
-  \item Wrote the generative model (CTGAN) from the original paper in PyTorch,
-    and tested its quality and privacy
+  \item Implemented a conditional tabular GAN from the original paper in PyTorch,
+    without an existing library, and deployed it as a web tool
+  \item Evaluated the output for similarity to real data (0.94), usefulness for
+    training models (0.92) and privacy
 \end{itemize}
 
-\vspace{0.45em}
-\project{Gambia Legal Aid}{In progress}
+\vspace{0.3em}
+\project{Gambia Legal Aid}{}
 \begin{itemize}
-  \item Building a retrieval (RAG) system that answers questions from ten Gambian
-    Acts, and drops any point it cannot back with an exact quote
+  \item Developed a retrieval (RAG) system over 1,514 sections of ten Gambian
+    Acts, which drops any point it cannot support with an exact quote
 \end{itemize}
 
 % ── experience ──────────────────────────────────────────────────────────────
@@ -123,11 +137,11 @@ trusted, and saying so clearly.
 
 \entry{Freelance Web Developer}{Jun 2026 -- Present}{BS Real Estate \& Transport Services Ltd, The Gambia}{\upshape\small \href{https://bs-real-estate-fawn.vercel.app}{bs-real-estate-fawn.vercel.app}}
 \begin{itemize}
-  \item Built the company's property website, with a private dashboard where the
-    team manages its own listings
+  \item Built the company's property website and a private dashboard where the team
+    manages its own listings
 \end{itemize}
 
-\vspace{0.45em}
+\vspace{0.3em}
 \entry{Peer Tutor, Data Science and AI}{2024}{TechUp Africa}{Remote}
 \begin{itemize}
   \item Taught Python, statistics and machine learning to student groups, and
@@ -137,29 +151,16 @@ trusted, and saying so clearly.
 % ── leadership ──────────────────────────────────────────────────────────────
 \section{Leadership}
 
-\entry{Vice President}{2026 -- Present}{GAMTECH, Gambian Students Association at KNUST}{Kumasi, Ghana}
+\entry{Vice President (Organising Secretary, 2025)}{2026 -- Present}{GAMTECH, Gambian Students Association at KNUST}{Kumasi, Ghana}
 \begin{itemize}
   \item Help lead the executive committee and plan the year's events, including
-    orientation for new Gambian students. Organising Secretary in 2025
-\end{itemize}
-
-% ── research ────────────────────────────────────────────────────────────────
-% Two papers only, both marked as unreviewed.
-\section{Research}
-
-\textit{Working papers, 2026, not yet peer reviewed}
-\begin{itemize}
-  \item Site-invariant representations for cough-audio screening: removing the
-    confound does not recover disease signal
-  \item Reconstructed mortality series understate forecast uncertainty: evidence
-    from The Gambia and thirty countries
+    orientation for new Gambian students
 \end{itemize}
 
 % ── skills ──────────────────────────────────────────────────────────────────
 \section{Skills}
 
-\textbf{Tools:} Python, R, SQL, PyTorch, scikit-learn, Next.js\\[0.2em]
-\textbf{Methods:} Bayesian modelling, forecasting, survival analysis, machine learning\\[0.2em]
+\textbf{Tools:} Python, R, SQL, PyTorch, scikit-learn, PyMC\\[0.15em]
 \textbf{Certificates:} Associate Data Scientist, DataCamp (2025); Data Science, Axia Africa (2025)
 
 \end{document}
