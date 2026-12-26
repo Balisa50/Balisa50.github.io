@@ -40,7 +40,7 @@ jobs:
             "https://ayat-ab.vercel.app|200|AYAT"
             "https://life-insurance-ab.vercel.app|200|Life Insurance Risk"
             "https://nova-fin.vercel.app|200|NOVA frontend"
-            "https://nova-backend.fly.dev/|200|NOVA backend"
+            "https://balisa12-nova-backend.hf.space/api/health|200|NOVA backend"
             "https://balisa50.github.io|200|Portfolio"
           )
 
@@ -53,7 +53,7 @@ jobs:
             want="${rest%%|*}"
             label="${rest#*|}"
 
-            # Render and Fly free tiers sleep, so a cold start can take most of
+            # Render and Hugging Face free tiers sleep, so a cold start can take most of
             # a minute. Try twice with a generous ceiling before calling it down.
             got=""
             for attempt in 1 2; do
