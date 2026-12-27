@@ -364,18 +364,6 @@ export const CERTIFICATES: Certificate[] = [
     credentialUrl: "/certs/DATA SCIENCE - AXIA AFRICA.pdf",
     category: "data"
   },
-  {
-    name: "Frontend Engineering Bootcamp",
-    issuer: "Techy Jaunt",
-    date: "2023",
-    category: "software"
-  },
-  {
-    name: "Peer Tutor Certification",
-    issuer: "TechUp Africa",
-    date: "2024",
-    category: "other"
-  }
 ];
 
 /* ----------------------------------------------------------------- */
