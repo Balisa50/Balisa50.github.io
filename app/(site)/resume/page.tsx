@@ -121,8 +121,8 @@ const ADDITIONAL =
 const CERTS = [
   "Data Science Career Track, DataCamp (2024)",
   "AI Ethics, DataCamp (2024)",
-  "Data Science Bootcamp, Axia Africa (2024)",
-  "Software Engineering, PLP Academy (2025)",
+  "Data Science Bootcamp, Axia Africa (2025)",
+  "Software Engineering, PLP Academy (2026)",
   "AI Engineering, Udemy (2026)"
 ];
 

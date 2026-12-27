@@ -353,14 +353,14 @@ export const CERTIFICATES: Certificate[] = [
   {
     name: "Prompt Engineering",
     issuer: "DataCamp",
-    date: "2024",
+    date: "2025",
     credentialUrl: "/certs/Prompt Engineering-Datacamp.pdf",
     category: "ai"
   },
   {
     name: "Data Science Bootcamp",
     issuer: "Axia Africa",
-    date: "2024",
+    date: "2025",
     credentialUrl: "/certs/DATA SCIENCE - AXIA AFRICA.pdf",
     category: "data"
   },
