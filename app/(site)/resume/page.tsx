@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Background",
   robots: { index: false, follow: false },
   description:
-    "Statistics undergraduate at KNUST, three working papers, and data science and machine learning projects across forecasting, survival analysis, and retrieval."
+    "Statistics undergraduate at KNUST, two working papers, and data science and machine learning projects across forecasting, survival analysis, and retrieval."
 };
 
 const PAPERS = [
@@ -14,11 +14,6 @@ const PAPERS = [
     year: "2026",
     title: "Site-invariant representations for cough-audio screening: removing the confound does not recover disease signal",
     summary: "Adversarial domain-invariance removed recording site from cough representations in eight of nine held-out countries (p = 0.012), but a null model using country prevalence alone beat the classifier (0.741 against 0.489). Reported as a negative result."
-  },
-  {
-    year: "2026",
-    title: "Do prediction intervals for satellite-based poverty estimates survive a national border? A pre-registered evaluation in West Africa",
-    summary: "Twelve DHS surveys, 6,706 clusters, 155,796 households, with The Gambia withheld from every stage and evaluated once. Conformal coverage transfers on average, but disperses 2.8 to 4.7 times more than sampling permits for an individual country."
   },
   {
     year: "2026",
@@ -47,16 +42,6 @@ const EXPERIENCE = [
       "Built and deployed data science and machine learning projects end to end. Most are open-sourced; some stay private because of client work or training data.",
       "Work spans Bayesian forecasting, generative models for tabular data, credit scoring, survival analysis and domain adaptation.",
       "Found and corrected errors in my own published results, including a projection re-based after the 2024 census and a model whose apparent accuracy came from the train-test split."
-    ]
-  },
-  {
-    role: "AI Automation Developer",
-    period: "Mar 2024, 3-week contract",
-    org: "Lujo Heights Real Estate",
-    place: "Remote, Nigeria",
-    bullets: [
-      "Built a lead-classification system from CRM engagement data that tagged prospects as hot, warm or cold, replacing manual sorting by the sales team.",
-      "Wired up n8n workflows so leads were routed to the sales team automatically, and handed over a working system with a short guide."
     ]
   },
   {
@@ -185,7 +170,7 @@ export default function ResumePage() {
         Work in data science, machine learning and statistical modelling, mainly
         in Python, R and SQL. Projects run end to end, from data pipeline to
         working interface, with validation documented as carefully as results.
-        Three working papers test whether a model, or the uncertainty it
+        Two working papers test whether a model, or the uncertainty it
         reports, holds up when moved to a country it was never fitted on.
       </p>
 

@@ -53,7 +53,7 @@ export function Hero() {
           >
             Many of the models used to make decisions in West Africa were built
             on data from somewhere else: mortality tables, credit scores,
-            poverty maps. I am a final-year statistics student from The Gambia,
+            screening tools. I am a final-year statistics student from The Gambia,
             and my work asks a simple question about them: do they still hold
             here?
           </p>
@@ -62,10 +62,10 @@ export function Hero() {
             className="hero-item measure mt-4 text-[1.0625rem] leading-[1.7] text-text-secondary"
             style={{ animationDelay: "0.21s" }}
           >
-            I test that on data the model has never seen, usually a whole
+            I test that on data the model has never seen, such as a whole
             country held out, and I report the result even when it goes against
             me. Where a method does hold up, I turn it into a working tool. So
-            far that has produced three research papers, written up as working
+            far that has produced two research papers, written up as working
             drafts, and the projects below, most of which you can try online.
           </p>
 

@@ -34,13 +34,13 @@ export function ResearchPreview() {
             id="research-heading"
             className="display mt-4 text-[clamp(2rem,4.5vw,3.25rem)]"
           >
-            One question, three datasets
+            One question, two datasets
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-text-secondary">
             Does a model, or the uncertainty it reports, survive being moved to
-            a country it was not fitted on? Three working papers test that on
-            mortality, satellite poverty estimates and cough audio. Two of the
-            three did not find what they set out to find, and say so.
+            a country it was not fitted on? Two working papers test that on
+            mortality and cough audio. One of them did not find what it set out
+            to find, and says so.
           </p>
           <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.11em] text-text-secondary">
             Working papers · unrefereed · not yet submitted

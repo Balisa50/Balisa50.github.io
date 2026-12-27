@@ -60,8 +60,8 @@ export function About() {
               I care more about whether a number can be trusted than about how
               good it looks. In practice that means a held-out test the model
               never saw, an interval next to every forecast, and a written note
-              when a result does not hold. Two of my three working papers report
-              hypotheses that were not supported, and I would rather publish
+              when a result does not hold. One of my two working papers reports
+              a negative result, and I would rather publish
               that than tune until something is significant.
             </p>
             <p>
@@ -76,7 +76,7 @@ export function About() {
           </h2>
           <div className="measure mt-4 space-y-5 text-[1.0625rem] leading-[1.75] text-text">
             <p>
-              One question runs through all three of my papers: does a model,
+              One question runs through both of my papers: does a model,
               and the uncertainty it reports, still hold when it is used in a
               country it was not built for? It matters most in places like The
               Gambia, where models are often borrowed from elsewhere. I intend

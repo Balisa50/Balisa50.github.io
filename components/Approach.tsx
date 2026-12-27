@@ -38,7 +38,7 @@ const PRINCIPLES: {
       "The test that counts is on data the model never saw, chosen so that it could fail. When a result does not hold, it is reported as it is.",
     evidence: [
       {
-        text: "The Gambia withheld from every stage of the poverty study, evaluated once against a threshold registered in advance",
+        text: "Cough screening model tested on nine countries, each one held out in turn",
         href: "/papers/"
       },
       {
@@ -50,7 +50,7 @@ const PRINCIPLES: {
         href: "https://github.com/Balisa50/life-insurance-risk"
       },
       {
-        text: "Two of three papers report hypotheses that were not supported",
+        text: "One of the two papers reports a negative result",
         href: "/papers/"
       }
     ]

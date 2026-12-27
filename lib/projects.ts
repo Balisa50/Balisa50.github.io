@@ -388,7 +388,7 @@ export const EXPERIENCE: Experience[] = [
     period: "2024 - present",
     location: "Alongside the degree",
     bullets: [
-      "Three working papers asking whether a model, or the uncertainty it reports, survives being moved to a country it was not fitted on. Unrefereed, with code.",
+      "Two working papers asking whether a model, or the uncertainty it reports, survives being moved to a country it was not fitted on. Unrefereed, with code.",
       "Projects built end to end, from data pipeline to model to working interface. Most are open source; client and data-licensed work stays private.",
       "Corrected my own published results more than once, including a projection re-based after the 2024 census and a model whose apparent accuracy was an artefact of the train-test split."
     ]
@@ -414,17 +414,6 @@ export const EXPERIENCE: Experience[] = [
       "Ran code-review sessions and helped unblock learners on ML fundamentals."
     ]
   },
-  {
-    company: "Lujo Heights Real Estate",
-    role: "AI Automation Developer",
-    period: "Mar 2024 · 3-week contract",
-    location: "Remote · Nigeria",
-    bullets: [
-      "Short-term engagement to automate their manual lead pipeline, built a Python script that pulled CRM data and tagged prospects as Hot, Warm, or Cold based on engagement signals.",
-      "Wired up n8n workflows to route leads automatically so the sales team stopped doing it by hand.",
-      "Handed over a working system with a short guide at the end of the three weeks."
-    ]
-  }
 ];
 
 /* ----------------------------------------------------------------- */

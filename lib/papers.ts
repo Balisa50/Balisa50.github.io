@@ -31,7 +31,7 @@ export interface Paper {
 }
 
 /**
- * Ordered newest first. All three ask the same question of different data:
+ * Ordered newest first. Both ask the same question of different data:
  * does a model, or the uncertainty it reports, survive being moved to a country
  * it was not fitted on.
  */
@@ -50,21 +50,6 @@ export const PAPERS: Paper[] = [
     repo: "https://github.com/Balisa50/cough-tb-invariance",
     methods: ["PyTorch", "Domain adversarial training", "Gradient reversal", "Leave-one-country-out", "COUGHVID"],
     badges: ["Negative result", "Code available"]
-  },
-  {
-    slug: "poverty-interval-transfer",
-    title:
-      "Do prediction intervals for satellite-based poverty estimates survive a national border? A pre-registered evaluation in West Africa",
-    finding:
-      "Conformal intervals for satellite wealth models transfer on average and not for any individual country, dispersing 2.8 to 4.7 times more than sampling permits.",
-    summary:
-      "Satellite models of household wealth are trained on survey clusters from one set of countries and applied to countries with no survey at all, so their reported accuracy is measured under conditions that do not match how they are used. Twelve West African DHS surveys (6,706 clusters, 155,796 households) with The Gambia withheld from every stage and evaluated once against a threshold registered in advance. Four hypotheses were stated before analysis and none was supported: accuracy fell about three per cent across a border rather than the predicted third, and a nominal 90 per cent interval covered 89.3 per cent of Gambian clusters. The result that matters is the dispersion. Coverage for an individual country ranges from 0.821 to 0.979 at nominal 90 per cent, and nothing observable in advance separates the cases.",
-    year: 2026,
-    pdf: "/papers/poverty-interval-transfer.pdf",
-    pages: 17,
-    repo: "https://github.com/Balisa50/gambia-poverty-transfer",
-    methods: ["Conformal prediction", "Spatial blocking", "Pre-registration", "DHS", "Geospatial covariates"],
-    badges: ["Pre-registered", "Hypotheses not supported"]
   },
   {
     slug: "reconstructed-mortality-uncertainty",

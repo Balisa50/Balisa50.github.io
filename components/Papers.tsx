@@ -13,8 +13,8 @@ import { SectionReveal } from "./SectionReveal";
  * where to get it.
  *
  * The heading says "Working Papers" and the note under it says unrefereed. Both
- * are load-bearing. Two of the three report results that did not support their
- * own hypotheses, which is worth showing rather than hiding, but only if the
+ * are load-bearing. One of the two reports a negative
+ * result, which is worth showing rather than hiding, but only if the
  * status of the work is stated plainly in the same breath.
  */
 export function Papers() {
@@ -46,8 +46,7 @@ export function Papers() {
             <p>
               Countries with little data of their own often rely on models
               fitted somewhere else: life tables reconstructed from neighbours,
-              poverty maps trained on other countries&apos; surveys, screening
-              tools validated in other clinics. The numbers those models report,
+              screening tools validated in other clinics. The numbers those models report,
               including how uncertain they are, are rarely checked in the place
               they are used. My research checks them.
             </p>
@@ -55,13 +54,11 @@ export function Papers() {
               What I have found so far
             </h2>
             <p>
-              In three studies the answer has been &ldquo;not as well as
+              In both studies the answer has been &ldquo;not as well as
               reported&rdquo;. Mortality forecasts for countries with incomplete
               death registration give intervals three to five years wide where the UN
               gives twenty, because reconstruction smooths away the variation
-              the model learns its uncertainty from. Prediction intervals for
-              satellite poverty estimates hold on average across West Africa
-              but not for any single country. And removing a recording-site
+              the model learns its uncertainty from. And removing a recording-site
               bias from cough audio did not reveal a disease signal underneath.
             </p>
           </div>
@@ -70,9 +67,8 @@ export function Papers() {
               How the studies are run
             </h2>
             <p>
-              Each study holds out data the model never saw, usually an entire
-              country. Where possible the hypotheses and pass thresholds are
-              written down before the analysis, and the code is published.
+              Each study holds out data the model never saw, such as an entire
+              country or a run of recent years. The code is published.
               Results that go against the hypothesis are reported in full.
             </p>
             <h2 className="pt-4 text-[13px] font-semibold uppercase tracking-[0.08em] text-text">
@@ -89,7 +85,7 @@ export function Papers() {
         </div>
 
         <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.11em] text-text-secondary">
-          Three working papers · unrefereed · not yet submitted
+          Two working papers · unrefereed · not yet submitted
         </p>
       </div>
 
