@@ -407,7 +407,7 @@ export const EXPERIENCE: Experience[] = [
   {
     company: "TechUp Africa",
     role: "Peer Tutor",
-    period: "2024",
+    period: "2025",
     location: "Remote",
     bullets: [
       "Mentored learners through the data science curriculum: Python, pandas, statistics, and project reviews.",

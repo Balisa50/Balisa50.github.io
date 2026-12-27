@@ -61,7 +61,7 @@ const EXPERIENCE = [
   },
   {
     role: "Peer Tutor, Data Science and AI",
-    period: "2024",
+    period: "2025",
     org: "TechUp Africa",
     place: "Remote",
     bullets: [
