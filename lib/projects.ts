@@ -365,12 +365,6 @@ export const CERTIFICATES: Certificate[] = [
     category: "data"
   },
   {
-    name: "Associate Data Scientist",
-    issuer: "DataCamp",
-    date: "2024",
-    category: "data"
-  },
-  {
     name: "Data Science Career Track",
     issuer: "DataCamp",
     date: "2024",
