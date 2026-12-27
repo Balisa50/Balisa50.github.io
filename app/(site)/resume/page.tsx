@@ -116,7 +116,7 @@ const PROJECTS = [
 ];
 
 const ADDITIONAL =
-  "The Gambia Votes (constituency results reconciled to the official national totals); AYAT (sentence embeddings, browser-side semantic search over 6,236 texts); Gambia Legal Aid (retrieval over Gambian law, in progress).";
+  "The Gambia Votes (constituency results reconciled to the official national totals); AYAT (sentence embeddings, browser-side semantic search over 6,236 texts); Gambia Legal Aid (retrieval over Gambian law, with every quote checked against the Act).";
 
 const CERTS = [
   "Associate Data Scientist, DataCamp (2024)",

@@ -13,7 +13,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Github, ExternalLink, Linkedin, BookOpen, Lock } from "lucide-react";
 import type { Project } from "@/lib/projects";
 import { PROFILE } from "@/lib/projects";
-import type { CaseStudy } from "@/lib/case-studies";
+import type { CaseStudy, Decision, Why } from "@/lib/case-studies";
 import { architectureFor, type Drawing } from "@/lib/architecture";
 import { Drawn } from "@/components/BalisaDrawings";
 import { Mermaid } from "@/components/Mermaid";
@@ -35,23 +35,25 @@ export function CaseStudyView({
   // Contents rail: only list sections that actually render.
   const toc: Array<[string, string]> = [
     ["problem", "The problem"],
+    ...(study.why ? ([["why", "Why it matters"]] as Array<[string, string]>) : []),
+    ["outcome", "What it does today"],
     ...(arch ? ([["architecture", "Architecture"]] as Array<[string, string]>) : []),
-    ["research", "What this is built on"],
     ["constraints", "Constraints"],
     ["decisions", "Decisions"],
     ...(study.pivots.length ? ([["pivots", "What broke"]] as Array<[string, string]>) : []),
     ...(study.weaknesses.length ? ([["weaknesses", "What I didn't know"]] as Array<[string, string]>) : []),
-    ["outcome", "What shipped"],
     ["next", "What's next"],
     ["takeaway", "What I learned"],
   ];
+
+  const no = (id: string) => String(toc.findIndex(([x]) => x === id) + 1).padStart(2, "0");
 
   return (
     <main className="relative min-h-screen bg-background text-text-primary">
       {!standalone && (
         <Link
           href="/#projects"
-          className="fixed left-6 top-5 z-30 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-text-secondary transition hover:text-ink"
+          className="absolute left-6 top-5 z-30 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-text-secondary transition hover:text-ink"
         >
           <ArrowLeft className="h-3 w-3" />
           Back to work
@@ -123,14 +125,35 @@ export function CaseStudyView({
           </nav>
 
           <article className="min-w-0">
-            <Section id="problem" label="01" title="The problem">
+            <Section id="problem" label={no("problem")} title="The problem">
               <p className="max-w-[78ch] text-pretty text-[17px] leading-relaxed text-text-secondary md:text-[18.5px]">
                 {study.problem}
               </p>
             </Section>
 
+            {study.why && (
+              <Section id="why" label={no("why")} title="Why it matters, and what it does better">
+                <p className="max-w-[78ch] text-pretty text-[17px] leading-relaxed text-text-secondary md:text-[18.5px]">
+                  {study.why.need}
+                </p>
+                <Comparison {...study.why.compare} />
+                <p className="mt-4 max-w-[78ch] text-[14px] leading-relaxed text-text-secondary">{study.why.note}</p>
+              </Section>
+            )}
+
+            <Section id="outcome" label={no("outcome")} title="What it does today">
+              <ul className="max-w-[78ch] space-y-2">
+                {study.outcome.map((o, i) => (
+                  <li key={i} className="flex gap-3 text-base leading-relaxed text-text-secondary">
+                    <span className="mt-2 inline-block h-1 w-3 shrink-0 rounded-full bg-cyan/80" />
+                    <span>{o}</span>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+
             {arch && (
-              <Section id="architecture" label="02" title="How it fits together">
+              <Section id="architecture" label={no("architecture")} title="How it fits together">
                 <Picture drawing={arch} />
                 {arch.more?.map((d) => (
                   <div key={d.title} className="mt-12">
@@ -155,18 +178,7 @@ export function CaseStudyView({
               </Section>
             )}
 
-            <Section id="research" label="03" title="What this is built on">
-              <ul className="max-w-[78ch] space-y-3">
-                {study.research.map((r, i) => (
-                  <li key={i} className="flex gap-3 text-[15px] leading-relaxed text-text-secondary">
-                    <span className="mt-2 inline-block h-1 w-3 shrink-0 rounded-full bg-violet-400/60" />
-                    <span>{r}</span>
-                  </li>
-                ))}
-              </ul>
-            </Section>
-
-            <Section id="constraints" label="04" title="What I couldn't do">
+            <Section id="constraints" label={no("constraints")} title="What I couldn't do">
               <ul className="max-w-[78ch] space-y-2">
                 {study.constraints.map((c, i) => (
                   <li key={i} className="flex gap-3 text-base leading-relaxed text-text-secondary">
@@ -177,22 +189,22 @@ export function CaseStudyView({
               </ul>
             </Section>
 
-            <Section id="decisions" label="05" title="The decisions that shaped it">
-              <ol className="max-w-[78ch] space-y-7">
-                {study.decisions.map((d, i) => (
-                  <li key={i} className="border-l-2 border-cyan/25 pl-5 md:pl-6">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-cyan/85">
-                      Decision {String(i + 1).padStart(2, "0")}
-                    </p>
-                    <h3 className="mt-1.5 text-lg font-semibold leading-snug text-ink md:text-xl">{d.call}</h3>
-                    <p className="mt-3 text-[15px] leading-relaxed text-text-secondary">{d.reason}</p>
-                  </li>
-                ))}
-              </ol>
+            <Section id="decisions" label={no("decisions")} title="The decisions that shaped it">
+              <Decisions items={study.decisions.slice(0, SHOWN)} from={0} />
+              {study.decisions.length > SHOWN && (
+                <details className="mt-7 max-w-[78ch]">
+                  <summary className="cursor-pointer text-base font-semibold text-ink">
+                    {study.decisions.length - SHOWN} more {study.decisions.length - SHOWN === 1 ? "decision" : "decisions"}
+                  </summary>
+                  <div className="mt-7">
+                    <Decisions items={study.decisions.slice(SHOWN)} from={SHOWN} />
+                  </div>
+                </details>
+              )}
             </Section>
 
             {study.pivots.length > 0 && (
-              <Section id="pivots" label="06" title="What broke and how I changed course">
+              <Section id="pivots" label={no("pivots")} title="What broke and how I changed course">
                 <ul className="max-w-[78ch] space-y-4">
                   {study.pivots.map((p, i) => (
                     <li key={i} className="border-l-2 border-pink/40 py-1 pl-5 text-[15px] leading-relaxed text-text-secondary">
@@ -204,7 +216,7 @@ export function CaseStudyView({
             )}
 
             {study.weaknesses.length > 0 && (
-              <Section id="weaknesses" label="07" title="What I didn't know, and how I learned">
+              <Section id="weaknesses" label={no("weaknesses")} title="What I didn't know, and how I learned">
                 <ul className="max-w-[78ch] space-y-4">
                   {study.weaknesses.map((w, i) => (
                     <li key={i} className="border-l-2 border-violet-400/40 py-1 pl-5 text-[15px] leading-relaxed text-text-secondary">
@@ -215,22 +227,25 @@ export function CaseStudyView({
               </Section>
             )}
 
-            <Section id="outcome" label="08" title="What shipped">
-              <ul className="max-w-[78ch] space-y-2">
-                {study.outcome.map((o, i) => (
-                  <li key={i} className="flex gap-3 text-base leading-relaxed text-text-secondary">
-                    <span className="mt-2 inline-block h-1 w-3 shrink-0 rounded-full bg-cyan/80" />
-                    <span>{o}</span>
-                  </li>
-                ))}
-              </ul>
-            </Section>
-
-            <Section id="next" label="09" title="What's next">
+            <Section id="next" label={no("next")} title="What's next">
               <p className="max-w-[78ch] text-pretty text-[17px] leading-relaxed text-text-secondary md:text-[18.5px]">
                 {study.regret}
               </p>
             </Section>
+
+            <details id="research" className="mt-14 max-w-[78ch] scroll-mt-24 border-y border-rule py-4">
+              <summary className="cursor-pointer text-base font-semibold text-ink">Sources and background reading</summary>
+              <div className="mt-4">
+              <ul className="space-y-3">
+                {study.research.map((r, i) => (
+                  <li key={i} className="flex gap-3 text-[15px] leading-relaxed text-text-secondary">
+                    <span className="mt-2 inline-block h-1 w-3 shrink-0 rounded-full bg-violet-400/60" />
+                    <span>{r}</span>
+                  </li>
+                ))}
+              </ul>
+              </div>
+            </details>
 
             <section id="takeaway" className="mt-16 scroll-mt-24 border-l-2 border-cyan/40 pl-6 md:pl-8">
               <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-cyan/85">What I learned</p>
@@ -255,6 +270,55 @@ export function CaseStudyView({
 
       {standalone && <StandaloneCredit />}
     </main>
+  );
+}
+
+/** Long studies open with the main decisions; the rest are one click away. */
+const SHOWN = 4;
+
+function Decisions({ items, from }: { items: Decision[]; from: number }) {
+  return (
+    <ol className="max-w-[78ch] space-y-7">
+      {items.map((d, i) => (
+        <li key={i} className="border-l-2 border-cyan/25 pl-5 md:pl-6">
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-cyan/85">
+            Decision {String(from + i + 1).padStart(2, "0")}
+          </p>
+          <h3 className="mt-1.5 text-lg font-semibold leading-snug text-ink md:text-xl">{d.call}</h3>
+          <p className="mt-3 text-[15px] leading-relaxed text-text-secondary">{d.reason}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** A table on a wide screen; on a phone each row becomes a short labelled block. */
+function Comparison({ headers, rows }: Why["compare"]) {
+  return (
+    <table className="mt-8 block w-full text-left text-[15px] leading-relaxed md:table">
+      <thead className="hidden md:table-header-group">
+        <tr className="border-b border-ink">
+          {headers.map((h) => (
+            <th key={h} scope="col" className="w-1/3 py-3 pr-6 align-bottom font-semibold text-ink">{h}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody className="block md:table-row-group">
+        {rows.map(([what, before, now]) => (
+          <tr key={what} className="block border-b border-rule py-4 md:table-row md:py-0">
+            <th scope="row" className="block font-semibold text-ink md:table-cell md:py-4 md:pr-6 md:align-top">{what}</th>
+            <td className="mt-2 block text-text-secondary md:table-cell md:py-4 md:pr-6 md:align-top">
+              <span className="block text-[13px] font-semibold text-ink md:hidden">{headers[1]}</span>
+              {before}
+            </td>
+            <td className="mt-2 block text-ink md:table-cell md:py-4 md:align-top">
+              <span className="block text-[13px] font-semibold text-ink md:hidden">{headers[2]}</span>
+              {now}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 

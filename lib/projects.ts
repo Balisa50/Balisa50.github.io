@@ -80,15 +80,16 @@ const ALL_PROJECTS: Project[] = [
   },
   {
     slug: "gambia-legal-aid",
-    figure: { src: "/figures/legal-aid.png", alt: "The first version, before the rebuild. An answer names the Act and section it came from." },
+    figure: { src: "/figures/legal-aid.jpg", alt: "An answer about citizenship, with the exact words of the Constitution highlighted and what to do next." },
     title: "Gambia Legal Aid",
     tagline: "Answers to legal questions, grounded in the text of Gambian law",
     description:
-      "Legal advice in The Gambia is costly, and the Acts are spread across separate PDF files. I am building an assistant that answers questions from the Acts themselves and names the section it used, or says when they do not cover the question. The first version was not reliable enough, so I am rebuilding it before putting it back online.",
+      "Legal advice in The Gambia is costly, and the Acts are spread across separate PDF files. This assistant answers questions from the Acts themselves, shows the exact words it relied on, and says when they do not cover the question. The first version was not reliable enough, so I rebuilt it.",
     tech: ["RAG", "TypeScript", "Next.js"],
     codePrivate: true,
-    status: "in-progress",
-    metric: "Being rebuilt · the demo returns when it is reliable",
+    demo: "https://gambia-legal-aid-ab.vercel.app",
+    status: "live",
+    metric: "2,543 sections from 27 Gambian laws · every quote checked against the law · right section in the top three for 91% of 80 test questions",
     accent: "cyan",
     fallbackStars: 0,
     featured: true

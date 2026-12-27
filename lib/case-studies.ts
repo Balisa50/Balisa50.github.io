@@ -19,9 +19,17 @@ export interface Decision {
   reason: string;     // why this over the alternative
 }
 
+/** Why the project is needed, and how it does against what people use now. */
+export interface Why {
+  need: string;
+  compare: { headers: [string, string, string]; rows: Array<[string, string, string]> };
+  note: string;       // how the comparison was made, and where it falls short
+}
+
 export interface CaseStudy {
   slug: string;
   problem: string;
+  why?: Why;
   research: string[];        // what I read / studied before / during
   constraints: string[];
   decisions: Decision[];
@@ -37,6 +45,18 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
     slug: "election-night",
     problem:
       "On election night in The Gambia, results arrive as spoken announcements, social-media posts and photographs of tally sheets. The electoral commission publishes no machine-readable results, and for 2026 it has suspended its digital results system. Afterwards, even the record is unreliable: the two public transcriptions of the 2021 constituency results disagree in 24 places, and neither adds up to the official national totals. I wanted a system that takes results as they are declared, checks each one before anyone sees it, keeps a reconciled record that matches the official totals to the vote, and then says plainly what the result means compared with the last election.",
+    why: {
+      need: "On election night a wrong figure travels as fast as a right one. And for 2021, there was no constituency record that added up. People need results they can check.",
+      compare: {
+        headers: ["What you need", "What was available", "This system"],
+        rows: [
+          ["2021 results by constituency", "Two public transcriptions that disagree in 24 places; neither adds up to the national totals", "All 53 constituencies match the official totals to the vote, after 6 corrections"],
+          ["Results on the night", "Announcements, posts and photographs, with no file a program could read", "One live page, with every result checked against that constituency's register"],
+          ["Deciding what to trust", "Up to the reader", "The automatic watcher publishes only when two outlets agree; a disagreement waits for a person"],
+        ],
+      },
+      note: "This is not an official source, and it never calls a winner before the electoral commission does.",
+    },
     research: [
       "The IEC's counting procedures: polling-station counts are posted at the station, then collated per constituency and passed up to the regional officer. That fixed the unit of the system as the constituency declaration, never a station figure or a partial count.",
       "The IEC's 2026 register by constituency (53 constituencies, 730 polling centres, 1,146,474 voters). It gives the hard ceiling every result is checked against.",
@@ -106,6 +126,19 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
     slug: "nova",
     problem:
       "Banks in West Africa hold data that could support local research, but they cannot share it. Privacy law, customer trust, and competitive advantage keep loan books and transaction histories on bank servers. For rural borrowers, the informal economy, and most of the interior, though, the data does not exist anywhere to begin with. I did not want to build another model that copies a dataset somebody already has. I wanted two things. Learn a real dataset when one exists. Generate realistic data from domain knowledge when none does. Privacy-safe either way, with the validation numbers shown rather than claimed.",
+    why: {
+      need: "Banks cannot share their loan data, and for many rural borrowers it was never collected. Made-up data can help, but only if people can see how far to trust it.",
+      compare: {
+        headers: ["Question about the data", "The first measure I used", "What NOVA reports now"],
+        rows: [
+          ["Does it look like the real data?", "A test that failed almost everything, because large samples exaggerate tiny differences", "0.94 similarity, not affected by sample size"],
+          ["Is it private?", "A real-or-fake test, which a model that memorised people could pass", "Distance to the closest real record: ratio 1.10, with 1.1% near-duplicates"],
+          ["Is it useful?", "A score of 0.81, sampled the wrong way", "0.92 for a model trained on synthetic data and tested on the reference data"],
+          ["Can it be told apart?", "Not something the four main scores show", "Yes, 89% of the time, and the page says so"],
+        ],
+      },
+      note: "I have not tested NOVA against other tools, so I do not claim it beats them. Its reference data is simulated, not a real loan book.",
+    },
     research: [
       "The CTGAN paper (Xu et al., 2019) is the basis for the model. Two ideas make tabular GANs work: mode-specific normalisation for multimodal continuous columns, and conditional training-by-sampling for imbalanced categoricals. Neither is obvious, and both are implemented from the paper rather than inherited from a library.",
       "The synthetic-data survey (Jordon et al., 2022) and the SDMetrics scoring conventions set the evaluation. They are why the first validation run was measuring the wrong thing. A KS p-value is meaningless at n=10,000. The field scores the KS statistic, the effect size, instead.",
@@ -177,6 +210,17 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
     slug: "balisa",
     problem:
       "I wanted to run my laptop by talking to it, and I had no budget for a paid assistant. The free models I could use were good, but they were also confident when they were wrong. One told me a file did not exist while it was on my screen. One said the music had stopped while I could hear it. One made up a verse of the Quran. So the project became a question: how much of a useful assistant can come from the program around the model, so that a small free model is enough and its mistakes are caught?",
+    why: {
+      need: "Good voice assistants usually cost money. Free models make mistakes with confidence. If the program around a free model guides it and checks it, people who cannot pay can use one too.",
+      compare: {
+        headers: ["The same 120B model", "One large prompt", "Guided by the system"],
+        rows: [
+          ["Commands right, out of 24 it was not tuned on", "18", "21"],
+          ["Tokens used per command", "2,344", "558"],
+        ],
+      },
+      note: "24 commands is a small test, so this is a hint, not proof. I have not compared it with paid assistants.",
+    },
     research: [
       "Looked at how open-source computer agents survive long tasks, OpenHands and browser-use above all. What I took were ideas, not code: notice when it repeats itself, make it write a new plan, and let a separate check decide whether it is finished.",
       "Compared ways of seeing a screen. Asking a vision model for pixel positions was off by 30 to 290 pixels. Windows already keeps a tree of every button and box for screen readers, and pressing through that tree needs no mouse and works while the window is behind others.",
@@ -238,6 +282,18 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
     slug: "gambia-population-projection",
     problem:
       "Death registration in The Gambia is still incomplete, so there is no national time series of age-specific death rates, and the country is absent from the Human Mortality Database, the standard input for mortality forecasting. Every long-range public decision still runs on population projections: how many classrooms to build, how large the future labour force and pension bill will be, how many clinics to staff. The only figures available are the UN's. Those were finalised before The Gambia's first digital census in 2024. I wanted to build an independent projection, based on the 2024 census, with uncertainty quantified, that a Gambian could check and a planner could use.",
+    why: {
+      need: "Schools, clinics and pensions are planned on population figures. The UN's start from about 13% more people than the 2024 census counted, so plans built on them carry that error.",
+      compare: {
+        headers: ["What a planner needs", "The UN projection (WPP 2024)", "This projection"],
+        rows: [
+          ["Starting population", "2.73 million for 2023, finalised before the census came out", "The 2024 census count, about 2.42 million"],
+          ["Population in 2074", "About 0.7 million higher", "4.66 million, with a 95% range of 4.35 to 4.98 million"],
+          ["Method", "One standard method for every country", "Three mortality methods compared; they agree on life expectancy in 2074 to within about 0.8 years"],
+        ],
+      },
+      note: "My method is not better than the UN's. With the UN's own inputs I get the UN's answer, to within 1%. What changes the result is the starting point, and a census can miss people too.",
+    },
     research: [
       "Lee & Carter's 1992 paper is the basis for the model. The single-index log-bilinear structure (log m(x,t) = a_x + b_x k_t) is the backbone of every mortality forecast the UN publishes. The classical SVD version was the first implementation, as a transparent baseline.",
       "Brouhns, Denuit & Vermunt (2002) is the Poisson log-bilinear approach. The standard SVD assumes homoskedastic Gaussian errors on log-rates, which is wrong where death counts are small and noisy. Exactly The Gambia's case. Poisson-on-deaths is the principled fix and the basis for the Bayesian version.",
@@ -310,6 +366,18 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
     slug: "ayat",
     problem:
       "I had been reading the Qur'an my whole life through scrolling apps that treat the book as a list of 6,236 numbered cells. The apps I used all worked the same way: scroll, tap, scroll, tap. But the Qur'an often refers back to itself. Surah 2 borrows imagery from Surah 12. Surah 12 mirrors structures from Surah 7. Reading it as a list hides those links. I wanted to try making them visible.",
+    why: {
+      need: "The Qur'an often refers back to itself, but a list of 6,236 numbered verses hides those links. A reader who does not already know them has no easy way to find them.",
+      compare: {
+        headers: ["What a reader wants", "The apps I used", "AYAT"],
+        rows: [
+          ["Moving between related verses", "Scroll the list, or already know where to look", "Verses close in meaning sit near each other, across all 6,236"],
+          ["Asking a question", "Search for the words you typed", "Search by meaning, running inside the browser"],
+          ["When the text does not address it", "A list of the nearest matches", "It says so"],
+        ],
+      },
+      note: "This compares it with the apps I had used, not every app. Nearness is measured by a language model, so it is a way to explore, not a religious judgement. When I tested the grouping of verses, it found only two broad groups, so I do not claim it reveals themes.",
+    },
     research: [
       "The UMAP paper (McInnes, Healy 2018) is the reason for picking it over t-SNE. UMAP preserves global structure better, which is what the visualisation needs: themes have to land near each other across the whole corpus, not just locally.",
       "Two sentence-transformer candidates were tested: `all-mpnet-base-v2` (768-dim, slower) and `all-MiniLM-L6-v2` (384-dim, faster). MiniLM lost about 3% on cluster coherence over a 200-verse sample but ran 2.5x faster on CPU. MiniLM was picked because the corpus is fixed and the speed allows iterating on clustering parameters at no cost.",
@@ -488,96 +556,74 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
   },
   "gambia-legal-aid": {
     slug: "gambia-legal-aid",
-    problem:
-      "Legal information is hard to reach for many people in The Gambia. Lawyers are few and costly, and the laws themselves are spread across separate PDF files that are difficult to find and read. Hallucinated legal advice from a chatbot would be actively harmful: a person told they have rights they don't, or vice versa, in matters of arrest, dismissal, eviction, domestic violence. The requirement was a chatbot that refuses to invent an answer, even at the cost of being less useful.",
+    problem: "I started this because of someone I know. Legal trouble can come without warning: a landlord says leave by Friday, or a boss sacks you without a reason. The law often has a clear answer, but it sits in long PDFs written in legal English, with the changes in separate files. In a survey by Afrobarometer, only 34% of Gambians thought they could get legal advice, and 31% thought they could afford to go to court. I wanted people to be able to say what happened in their own words, on a phone, and see what the law says and where to go next.",
+    why: {
+      need: "Most people here cannot pay a lawyer, so they ask around or search the web. A search mixes news, other countries' laws and long PDFs. This app gives one short answer, shows the exact words of the law, and says when it does not know.",
+      compare: {
+        headers: ["Question", "A web search", "This app"],
+        rows: [
+          ["Six months' rent in advance", "Found the D7,000 rule in news reports, mixed with Ghana's law", "One month at most for homes at D7,000 a month or less, quoting the Act"],
+          ["Sacked with no reason", "Said six months to complain, but could not confirm it in the Act", "Six months, quoting the Act"],
+          ["How long police can hold you", "72 hours, correct", "72 hours, quoting the Constitution"],
+          ["Broken phone, no refund", "Could not find the refund rule", "Quoted the refund rule and named the office to complain to"],
+        ],
+      },
+      note: "A small test: four questions, on 26 December 2026, with an AI web search tool, not Google itself. The search was just as good on the police question, and it covers far more subjects.",
+    },
     research: [
-      "The full text of every Act ingested (Constitution, Criminal Code, Labour Act, Children's Act, Sexual Offences Act, Domestic Violence Act, Immigration Act, Rent Act 2014/2017/2024) set the system prompt. Grounding cannot be enforced without knowing what grounded actually means.",
-      "Westlaw and LexisNexis cite by section number, sub-section, and Act. The retrieval had to surface those exact metadata pieces or the citations would be unverifiable.",
-      "The pattern from the Constitutional AI paper and the provider's RAG literature is: validate the answer against the retrieved context BEFORE returning it. If the model hallucinated, reject and retry.",
-      "Curly-quote vs straight-quote behaviour differs across browsers and PDFs. The model would generate the curly version of \"section 14\" when the source text had the straight version, and the substring validator initially missed this and let hallucinations through.",
-      "Gambian legal cases on unfair dismissal, domestic violence prosecutions, and immigration appeals set the topic anchors, so the retrieval surfaces the sections that matter to real disputes.",
+      "27 Gambian laws, split into 2,543 sections.",
+      "The 2025 criminal laws, which replaced the 1933 code my first version was still quoting.",
+      "Afrobarometer's survey on access to justice in The Gambia.",
     ],
     constraints: [
-      "Hallucinated legal advice is worse than no legal advice, could literally harm people who acted on it.",
-      "No budget for managed vector DB. Had to build retrieval cheaply on Supabase pgvector + a TF-IDF layer.",
-      "Statute PDFs are messy: scanned text, inconsistent formatting, mixed heading styles, footnotes baked into body text.",
-      "Mobile-first UI, the audience is mostly phone users on slow connections. Streaming had to feel natural, not like a stuck page.",
-      "Gambian English has its own register; the system had to switch tones depending on whether the user asked a legal question or just chatted.",
+      "No budget: the free AI plan allows 15 requests a minute.",
+      "A wrong answer can cost someone their home, so it must say when it does not know.",
+      "Some law is still missing: court decisions, and the traffic, civil marriage and divorce Acts, which I could not find online.",
     ],
     decisions: [
       {
-        call: "Groq Llama 3.3 70B as the generation model, not the model or GPT-4.",
-        reason:
-          "Legal Q&A is high-volume (every Gambian who has the link uses it for free) and the cost math has to work. Groq's Llama 3.3 70B is fast (sub-second first token), generous on free tier, and quality is high enough for the format I need (one tight paragraph with citations). The strict system prompt + multi-layer hallucination guard does the heavy lifting; the model itself just needs to be coherent and follow instructions. Priced for a public-good product.",
+        call: "The AI writes, and a program checks it.",
+        reason: "An AI can invent a law and sound sure about it. So every point it makes must come with the section it used and the exact words that prove it. A program then looks for those words, and any numbers, in that section. If they are not there, the whole point is dropped. My first version removed the bad reference but left the claim standing, which was worse than showing nothing.",
       },
       {
-        call: "Multi-layer hallucination guard: section allowlist + verbatim quote validation + banned phrases.",
-        reason:
-          "Standard RAG guards against hallucination by retrieving good context. This pipeline adds a per-Act allowlist mapping section number to section title. The prompt instructs the model to cite ONLY numbers from this allowlist, AND to quote any direct text VERBATIM as a substring of the retrieved chunks. Post-generation validator: every cited section number is checked against the allowlist; every quoted span is checked as a substring of context. Anything that fails is hard-rejected, the system retries with explicit feedback ('you cited section 15 but only sections 14, 18, 22 are valid; quoted text was not in context'). If the retry also fails, the system refuses to answer rather than ship a bad citation.",
+        call: "Keep the law inside the app, not in a database.",
+        reason: "The first version depended on a free online database, and when that could not be reached, every question failed. 27 laws are small enough to ship with the app itself. So the text and the search now live together, and there is one less service that can go down.",
       },
       {
-        call: "Section title allowlist with claim-matching, not just number allowlist.",
-        reason:
-          "An early bug had the model citing the right number but for the wrong reason, 'Section 15 (Powers of tribunal) for a claim about notice periods' when notice was actually Section 14. Numbers matched, semantics didn't. Fixed by passing the full allowlist as `15. Powers of tribunal\\n14. Notice of termination\\n…` so the model could see WHY each number existed and match the claim to the right title (commit 2102d0e).",
+        call: "When the AI fails, still help.",
+        reason: "Free AI models run out or get busy, and that will happen while someone is worried. The app tries more than one model and remembers recent answers. The suggested questions are answered in advance. If all of that fails, the reader still gets the closest sections of the law and the right office.",
       },
       {
-        call: "TF-IDF ranking + topic anchors + low temperature, layered.",
-        reason:
-          "Pure semantic search returned the chunks closest in meaning to the query. But legal queries often involve specific terms that semantic search smooths over (e.g. 'section 130' as a phrase). I added TF-IDF ranking on top to surface chunks containing the rare terms, plus topic anchors (hand-curated keyword maps like `unfair dismissal, then [Sections 130, 132, 139, 140 of Labour Act]`) to force-include sections that had to be in scope. Low temperature (0.1-0.2) eliminated the model's tendency to creatively combine unrelated chunks. Three orthogonal lenses, layered (commit 88d0e72).",
+        call: "Ask before answering, when one fact changes the answer.",
+        reason: "\"I was sacked\" has different answers for someone on probation and someone who is not. The app now asks for the missing fact first, one short question at a time and two at most, and people can skip it. It never asks first when someone sounds in danger: they see the helpline straight away.",
       },
       {
-        call: "Multi-word anchor filtering when building the SQL OR clause.",
-        reason:
-          "The retrieval query was being built dynamically as `text ILIKE '%anchor1%' OR text ILIKE '%anchor2%'…`. Multi-word anchors like 'unfair dismissal' were getting passed in but Postgres ILIKE treated them as literal strings, fine. The problem: low-signal terms ('the', 'and') were polluting the OR clause and matching everything. Filtered to drop those when high-signal terms were present (commit 05a9f64).",
-      },
-      {
-        call: "Stream the answer word-by-word AFTER validation, not during generation.",
-        reason:
-          "Standard SSE streaming would write tokens as the model produces them. But if a hallucinated citation appears mid-stream, it cannot be pulled back, the user already read it. Instead I generate the full answer, validate it, then stream it word-by-word for the typewriter effect. Slightly slower start (the user waits ~3s for first token instead of ~1s), but every word that appears has already been validated (commit dc4ae3f).",
-      },
-      {
-        call: "Banned-phrase list: no 'consult a lawyer', no 'review your contract'.",
-        reason:
-          "The user is here because they do not have a lawyer, so 'consult a lawyer' is not useful advice. Banned at the prompt level and at the post-processing level. If the model slips them in, the post-processor strips them (commits 5f68053, 61a93b1).",
-      },
-      {
-        call: "Section number extraction via 'NUMBER. Title' inline regex, not block parsing.",
-        reason:
-          "Statute PDFs vary wildly in heading style. Some have section numbers as `Section 14.`, others as `14.`, others embed them mid-paragraph. Block-based parsing missed half of them. Switched to an inline regex pattern that matches `NUMBER. Title` wherever it appears in the text. Caught more sections, including ones that were headings inside paragraphs (commit f7133d7).",
-      },
-      {
-        call: "Diagnostic response headers in production, `X-Search-Error`, build IDs.",
-        reason:
-          "When something failed in production, I had no easy way to see why. Vercel logs were behind a paywall I couldn't afford. I added response headers: `X-Search-Error` for retrieval failures, `X-Build-Id` for caching debugging. Every response carries enough metadata that I can debug a user's issue from their browser dev tools alone (commits a361856, c13ecd9).",
+        call: "Keep offices in a separate, checked list.",
+        reason: "People also need to know where to go. A wrong phone number wastes a day and bus fare, so the AI may choose an office from my list but cannot write an address or a number itself. Each entry shows its source, and I left out what I could not confirm.",
       },
     ],
     pivots: [
-      "First version retrieved top-5 chunks unconditionally and let the model write whatever. Tested it on questions outside the corpus, it confabulated convincingly, citing fake section numbers with fake quotes. Built the citation-anchor and verbatim-quote check as the gate. Pass rate dropped sharply.",
-      "Initial chunking was naive 1000-char windows. A user asked about marriage law and got back chunks from a tax statute that happened to share a phrase. Switched to section-aware chunking: parse the statute's section markers, chunk on them, each chunk is a self-contained legal unit (commit 22f5c6f).",
-      "Curly quotes vs straight quotes broke the validator silently. the model would output the curly version of a quoted span and the substring check against straight-quote source text would fail to match. Tightened the regex to normalise both flavours and added 3-word span detection (commit 8cb717a). The bug was invisible in dev (where I copy-pasted source) and only appeared in production where the model's outputs differed from my inputs.",
-      "Added a hard-fail validation that REFUSES to ship the answer if the retry also produces hallucinated citations. Logging shows the user 'I couldn't find this in the statutes I have' instead of returning a confidently wrong answer. The metric I optimise is fabricated citations per million queries, and hard fail is the way to drive it to zero (commit 5d5a1e4).",
-      "Surfaced 400-status messages in the UI. Originally the client showed 'Something went wrong' for every failure. Legal-validation rejection now shows 'I couldn't ground this in the statutes I have' instead of 'Something went wrong' (commit 5f68053).",
+      "A true quote gave a wrong answer. Someone born abroad to a Gambian father asked if they were a citizen. The app said yes and quoted the Constitution correctly, but the quote stopped just before an exception: if the father is a citizen only because of his own parents, it does not pass on automatically. The words were real, so my checker let it through. It now reads the rest of the sentence and looks for words like 'unless' and 'otherwise than'.",
+      "The search did not understand how people talk. Someone types 'sacked', but the Act says 'termination'. Matching words put the right section in the top three for only half of my test questions. I added a search that compares meaning, and wrote everyday phrasings for the sections people need most. That raised it to 97% on those 30 questions.",
+      "One busy reply blocked everyone behind it. When a model was overloaded, the app stopped using it for a full minute. In one run, only 5 of 30 questions got an answer. Now a failed model goes to the back of the queue and gets another try, and 24 of the 25 that were left went through.",
+      "The search missed a crime nobody had named. I asked about a pregnant 15-year-old, and the app explained her right to stay in school but not that the man may have committed a crime, because the question never used the word. When a child may have been harmed, the right law is now always included and the child helpline comes first.",
+      "Some of the law was out of date. My first version quoted a 1933 criminal code that was replaced in 2025. The text of the Children's Act online also misses the 2016 change that made child marriage a crime. The old code is gone, and those sections now carry a warning instead of the old rule.",
     ],
     weaknesses: [
-      "I did not understand TF-IDF deeply enough at the start. Pure semantic retrieval was failing on rare-but-critical terms (specific section numbers, specific named provisions). Spent a weekend reading sklearn's TF-IDF implementation, then wrote my own minimal version that combined cosine similarity from embeddings with sparse TF-IDF scores. The hybrid retrieves better than either alone.",
-      "I had never written a hallucination guard before. First version was just 'check each cited section number against the source'. That caught 30% of bugs. Iteratively added: verbatim quote check, section title matching, banned phrase post-processing, hard-fail on retry, diagnostic headers. Each layer caught a class of failure the previous layers missed.",
-      "I didn't know how messy real statute PDFs would be. Footnotes inline in body text, OCR errors ('s.l4' instead of 's.14'), inconsistent section numbering across acts. Wrote a per-Act ingestion script that normalised each one's quirks before chunking. It is not generalisable. Every act needed its own preprocessing rules.",
-      "I underestimated how aggressively users would test the system. Within a week of deploying, someone asked 'what does the constitution say about [made up topic]?', the model used to confabulate. Adding the hard-fail was the response to that.",
+      "I wrote the test questions and the everyday phrasings myself, so 91% is probably too kind. Questions from other people will show the real figure.",
+      "A real quote does not prove the AI understood it. I checked the 30 prepared answers against the Acts and corrected eight. No lawyer has reviewed them yet, and answers to new questions are only checked by the program.",
     ],
     outcome: [
-      "Live RAG chatbot answering Gambian legal questions",
-      "12+ Acts ingested (Constitution, Criminal Code, Labour Act, Children's Act, Sexual Offences, Domestic Violence, Immigration, Rent 2014/2017/2024)",
-      "Multi-layer hallucination guard: section allowlist + verbatim quote validation + banned phrases + hard-fail on retry",
-      "TF-IDF ranking + topic anchors + low temperature, layered with semantic search",
-      "Streamed answers, validated before display",
-      "Diagnostic response headers in production for debugging without paid logs",
-      "Mobile-optimised, works on slow connections",
-      "Refuses to answer rather than hallucinate, measurable: zero shipped citations to non-existent sections",
+      "Answers from 2,543 sections of 27 laws, asked in everyday words",
+      "Finds the right section in the top three for 91% of 80 test questions I wrote",
+      "Shows the exact words of the law behind every point, what to do next and who can help",
+      "Asks for a missing detail first when the answer depends on it",
+      "Links sections that mention each other, and copies a citation in one tap",
+      "Tested with a fake AI that lies on purpose: none of its lies got through",
+      "Online and free to use, with no account needed",
     ],
-    regret:
-      "I'd add multilingual support, Wolof, Mandinka, Fula, Jola. Most of my target users speak those before English. The retrieval layer can stay English (the source statutes are English) but input/output translation around it would dramatically expand the audience. Especially for women in rural areas dealing with the Domestic Violence Act, who often don't have written English literacy.",
-    takeaway:
-      "Hallucination prevention is a stack: better retrieval, allowlists, verbatim validation, banned phrases, hard-fail on retry.",
+    regret: "Test it with other people's questions and have a lawyer read the answers. Then Wolof and Mandinka.",
+    takeaway: "A true quote that stops one line too early can mislead as badly as an invented one.",
   },
   "dalasi-pulse": {
     slug: "dalasi-pulse",
@@ -821,6 +867,17 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
     slug: "credit-risk-scorecard",
     problem:
       "Microfinance institutions in West Africa often make lending decisions with limited analytical support. Decisions can depend heavily on the individual loan officer's judgement. I wanted to build a credit scorecard following the Basel II approach myself, rather than through a library, to understand WoE, IV, points conversion, validation and stress testing properly. It gives the loan officer a quantified second opinion rather than taking the decision off them.",
+    why: {
+      need: "A lender can check a model, see that it looks stable, and still lose money. I wanted to see when the usual check misses trouble.",
+      compare: {
+        headers: ["Check", "What it said", "What happened"],
+        rows: [
+          ["Stability check (PSI), the usual warning sign", "0.002, which reads as stable", "Defaults rose from 12.3% to 15.9%"],
+          ["Testing on loans from the same months", "Looked slightly better, by about 0.02 Gini", "Testing on later loans gave 0.27, which is the figure I report"],
+        ],
+      },
+      note: "The loans are synthetic, and the model is weaker than a lender would accept (Gini 0.27, target 0.4). The useful part is what the checks missed.",
+    },
     research: [
       "Naeem Siddiqi's 'Credit Risk Scorecards' is the methodology reference. The WoE/IV chapter is the core of the pipeline.",
       "The Basel II framework (BCBS Pillar 1) sets the target. The Internal Ratings-Based Approach has three components: PD (probability of default), LGD (loss given default), EAD (exposure at default). The scorecard implements PD; the rest are placeholders for the next iteration.",
@@ -985,11 +1042,10 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
 
 /**
  * Studies that no longer match their code, held back until rewritten.
- * gambia-legal-aid describes the first version, before the rebuild.
  * life-insurance-risk claims fitted mortality, an interaction term and no
  * proportional-hazards breach; the repository has none of these.
  */
-const OUT_OF_DATE = new Set(["gambia-legal-aid", "life-insurance-risk"]);
+const OUT_OF_DATE = new Set(["life-insurance-risk"]);
 
 /** Only studies for projects the site shows. */
 export const CASE_STUDIES: Record<string, CaseStudy> = Object.fromEntries(

@@ -122,16 +122,15 @@ export const ARCHITECTURE: Record<string, Architecture> = {
 
   "gambia-legal-aid": {
     caption:
-      "The validator sits after the model, not before it. Nothing reaches the screen that has not been checked against the retrieved statute text.",
-    chart: `flowchart LR
-  acts["13 Acts of Parliament"] --> chunk["Chunk and embed by section"]
-  chunk --> vector[("Vector store")]
-  vector --> retrieve["Top-k retrieval"]
-  retrieve --> llm["LLM, with a fallback provider"]
-  llm --> cite["Citation validator"]
-  vector -.->|"store unreachable"| refuse["Refuse outright"]
-  cite -->|"cited, or nothing"| ui["Next.js chat"]
-  refuse --> ui`
+      "The checker sits after the model. A point whose quote or numbers are not in the section it names is dropped, and if the AI cannot answer, the reader gets the law itself.",
+    chart: `flowchart TB
+  acts["27 laws, 2,543 sections"] --> index["Search index, shipped with the app"]
+  q["Question in everyday words"] --> search["Search by words and meaning"]
+  index --> search
+  search --> llm["Free AI model, with backups"]
+  llm --> check["Checker: exact quote, right section, numbers"]
+  check -->|"proven"| ui["Answer, the law, where to go"]
+  check -.->|"not proven, or AI busy"| law["Closest sections and the right office"]`
   },
 
   ayat: {

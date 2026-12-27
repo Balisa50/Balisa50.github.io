@@ -184,19 +184,19 @@ export const PRINT_ENTRIES: PrintEntry[] = [
     slug: "gambia-legal-aid",
     kicker: "Retrieval-augmented generation",
     standfirst:
-      "A question-answering system over Gambian statute, built so that it refuses to answer rather than guess.",
+      "Say what happened, see what Gambian law says about it, word for word, and where to go.",
     spread: false,
     figures: [
       {
-        src: "/figures/legal-aid.png",
+        src: "/figures/legal-aid.jpg",
         caption:
           "Answers are drawn only from statute the system can quote back, with the section named so a reader can check it."
       }
     ],
     stats: [
-      { value: "2 layers", label: "Citation allowlist and quote validation" },
-      { value: "Refuses", label: "Rather than answer outside the corpus" },
-      { value: "pgvector", label: "Retrieval without a managed vector store" }
+      { value: "2,543", label: "Sections, from 27 laws" },
+      { value: "91%", label: "Right section in the top three, on 80 questions I wrote" },
+      { value: "Exact words", label: "Shown for every legal point" }
     ]
   },
   {
