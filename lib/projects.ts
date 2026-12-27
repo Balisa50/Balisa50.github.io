@@ -365,18 +365,6 @@ export const CERTIFICATES: Certificate[] = [
     category: "data"
   },
   {
-    name: "Data Science Career Track",
-    issuer: "DataCamp",
-    date: "2024",
-    category: "data"
-  },
-  {
-    name: "AI Ethics",
-    issuer: "DataCamp",
-    date: "2024",
-    category: "ai"
-  },
-  {
     name: "Frontend Engineering Bootcamp",
     issuer: "Techy Jaunt",
     date: "2023",
