@@ -10,6 +10,8 @@ interface Category {
   title: string;
   blurb: string;
   slugs: string[];
+  /** Small listings: no figure, no long text. */
+  compact?: boolean;
 }
 
 const CATEGORIES: Category[] = [
@@ -35,9 +37,10 @@ const CATEGORIES: Category[] = [
   },
   {
     id: "shipped",
-    title: "Other projects",
-    blurb: "Smaller builds and client work.",
+    title: "Client work",
+    blurb: "A website built for a client.",
     slugs: ["vantage", "forge", "bs-real-estate"],
+    compact: true,
   },
 ];
 
@@ -77,7 +80,7 @@ export function ProjectsGrid() {
           Projects
         </h2>
         <p className="measure text-[15px] leading-relaxed text-text-secondary">
-          {PROJECTS.length} projects across statistics and AI systems. {liveCount}{" "}
+          {PROJECTS.length} projects across statistics, AI systems and client work. {liveCount}{" "}
           live, {wipCount} in development.
         </p>
       </div>
@@ -99,7 +102,7 @@ export function ProjectsGrid() {
                   key={project.slug}
                   project={project}
                   index={index}
-                  variant="featured"
+                  variant={cat.compact ? "compact" : "featured"}
                 />
               ))}
             </div>

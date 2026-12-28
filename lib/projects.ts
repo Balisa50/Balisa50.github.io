@@ -219,18 +219,17 @@ const ALL_PROJECTS: Project[] = [
   },
   {
     slug: "bs-real-estate",
-    hidden: true,
     title: "BS Real Estate",
-    tagline: "Website and listings system for a Gambian property firm",
+    tagline: "A client website for a Gambian land and transport company",
     description:
-      "A client website for a property firm in The Gambia, built so that its staff can manage their own listings without a developer. It includes a private administration dashboard with restricted login, and the firm's real listings throughout. Built with Next.js 16 and Prisma 7.",
-    tech: ["Next.js 16", "Prisma 7", "TypeScript", "Tailwind"],
+      "People buying land in The Gambia, many of them abroad, need to know the price, what they must pay first, and whether they can see the plot. I built this site for a company that sells land and delivers sand, gravel and rock. It lists the company's plots with their prices, works out the payment plan, prices a delivery, and takes bookings for a visit, by video call for buyers abroad. The staff add plots and change prices themselves from a private dashboard, so they do not need a developer for everyday updates.",
+    tech: ["Next.js 16", "TypeScript", "Prisma 7", "PostgreSQL", "Tailwind"],
     github: "https://github.com/Balisa50/bs-real-estate",
     githubRepo: "Balisa50/bs-real-estate",
     codePrivate: true,
     demo: "https://bs-real-estate-fawn.vercel.app/",
     status: "live",
-    metric: "Client project with a self-managed listings system",
+    metric: "Client project, live · the company's staff run the listings themselves",
     accent: "cyan",
     fallbackStars: 0
   },
