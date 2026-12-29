@@ -76,17 +76,33 @@ export function Population() {
       </section>
 
       <section>
+        <h2>The easy version of this project</h2>
+        <p>
+          I could have fitted a standard model to the numbers available, drawn one line to 2074 and stopped. The trouble sits
+          underneath. Most deaths here are never registered, and The Gambia is not in the Human Mortality Database, where work like this
+          usually starts. A single line would have hidden that.
+        </p>
+        <p>
+          So I changed the question. How far can a projection be trusted when the deaths were never fully counted, and how
+          much does the answer move if I change the method or the starting count? Three mortality models, a run on the
+          UN&rsquo;s own inputs and 1,000 simulated futures all come from that question.
+        </p>
+      </section>
+
+      <section>
         <h2>The model that would not settle</h2>
         <p>
           I compared three versions of one idea. Lee and Carter (1992) split mortality into an age pattern and one trend.
-          The Bayesian version counts deaths, after Brouhns, Denuit and Vermunt (2002), and carries the doubt in every
-          parameter into the forecast. The third, from Li and Lee (2005), forecasts The Gambia together with seven
-          neighbours so that it cannot drift away from them.
+          It treats the error as the same size at every age, which is a poor fit for a small country where some ages have very few deaths. So the
+          second version counts deaths instead, after Brouhns, Denuit and Vermunt (2002), and being Bayesian it carries the
+          doubt in every parameter into the forecast. The third, from Li and Lee (2005), forecasts The Gambia together with
+          seven neighbours so that it cannot drift away from them.
         </p>
         <p>
           It was my first time fitting this in a fully Bayesian way, and the chains refused to mix. The age pattern and the
           trend were trading off against each other. Fixing the age pattern at the average of the observed rates, which is
-          how Lee and Carter define it, took r-hat from about 1.02 to 1.010. In 2074 the three models agree on life
+          how Lee and Carter define it, took r-hat from about 1.02 to 1.010. I had read about that rule. Watching the chains wander showed me what it is for. Each full run took about eight minutes
+          without a compiler, so I learned to try a short one first. In 2074 the three models agree on life
           expectancy to within about 0.8 years.
         </p>
         <div className="cs-wide"><SystemMap system={SYSTEMS[slug]} /></div>
@@ -102,7 +118,13 @@ export function Population() {
         <p>
           A census can miss people too. Migration follows one central path. And the death rates are themselves a
           reconstruction, so the true range is probably wider than the one I give. The Farafenni and Basse surveillance
-          sites have recorded real deaths for decades. Checking against their life tables is the next thing to do.
+          sites have recorded real deaths for decades. Checking against their life tables is the next thing to do. So far I
+          have only compared my work with the UN&rsquo;s reconstruction, and theirs would be a different kind of evidence.
+        </p>
+        <p>
+          Some choices are plainly approximate. Everyone over 100 is one group with a one-year survival rate, which I checked
+          does not move the national totals. The Bayesian model does not yet treat men and women separately in the
+          projection. And I would like to run bayesPop, the UN&rsquo;s own software, beside mine.
         </p>
       </section>
     </Frame>

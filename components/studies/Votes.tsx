@@ -17,6 +17,23 @@ export function Votes() {
 
       <div className="nights">
         <section>
+          <p className="when">Before any code</p>
+          <div>
+            <h2>What counts as one result?</h2>
+            <p>
+              I started with how a vote travels. It is counted at the polling station and the figures are posted there.
+              Then they are added up for the constituency and passed to the regional officer. A reporter could be reading out
+              one station, half a constituency or all of it. I decided the page would only ever hold one kind of figure: a
+              whole constituency, declared.
+            </p>
+            <p>
+              That gave me something to check against. The commission publishes its 2026 register: 53 constituencies, 730
+              centres, 1,146,474 voters. I had no budget and no server, so whatever I built had to be a file that a free website could serve.
+            </p>
+          </div>
+        </section>
+
+        <section>
           <p className="when">2021</p>
           <div>
             <h2>A record that did not add up</h2>
@@ -38,6 +55,12 @@ export function Votes() {
           <p className="when">Before the vote</p>
           <div>
             <h2>A full night with invented results</h2>
+            <p>
+              My first design saved each result with git, from my laptop. It worked, for exactly one person. The moment my phone wrote
+              something too, the two would have collided. I moved every writer to GitHub&rsquo;s own interface, which asks
+              you to name the version you read and refuses you if it has changed. I had only read about this way of
+              sharing a file. I learned it by writing the retry and then trying to break it.
+            </p>
             <p>
               I rehearsed the whole count, and it was worth it. A result that arrived twice in the same moment slipped past
               the duplicate check. The lead was compared with every registered voter not yet counted, even after everyone had
@@ -61,6 +84,11 @@ export function Votes() {
               the voters on its register.
             </p>
             <p>
+              The same check runs three times: when I type a result, when my phone sends it, and again in your browser before
+              it is drawn. If someone edits the file by hand, the page will still refuse a figure that cannot be true. A
+              correction has to say that it is one.
+            </p>
+            <p>
               Results can come from the watcher, from my phone or from the command line, all writing to one file. If someone
               has written since you last read it, your write is refused and checked again on the fresh copy. I tried three at
               the same instant and all three landed.
@@ -78,9 +106,17 @@ export function Votes() {
               changed hands.
             </p>
             <p>
+              Political measures were new to me. I could have built a model of the vote, and nobody could have checked it
+              that night. I chose three old measures instead. One is the uniform swing from British election studies. The others are the
+              effective number of parties (Laakso and Taagepera, 1979) and Pedersen&rsquo;s index of how much votes moved (also
+              1979). Only constituencies declared in both elections are compared, so an early lead in one region
+              does not look like a national swing. Turnout is compared for the country only, because I never found the 2021
+              register by constituency.
+            </p>
+            <p>
               The 2026 constituency figures come from press reports, so they are labelled unofficial. The results of each
               polling station are posted there on paper and never collected in public. Those are the figures I would most like
-              to have.
+              to have. With them I could look inside a constituency for a turnout that does not fit.
             </p>
           </div>
         </section>

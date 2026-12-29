@@ -26,6 +26,28 @@ export function Nova() {
       </div>
 
       <section>
+        <h2>First I needed borrowers worth copying</h2>
+        <div className="flow">
+        <p>
+          No bank gives a student its loan book. The public ones, like German Credit, describe people who borrow for other
+          reasons, in another economy, so a model trained on them would learn the wrong country. I had to make my own
+          reference data before I could test anything against it.
+        </p>
+        <p>
+          The architecture papers were no help there. I read about microfinance instead: loans of 50 to 2,000 dollars, yearly
+          rates of 8 to 30%, defaults of 20 to 30% and fewer where people borrow as a group, farming in the villages and
+          trading in the towns.
+        </p>
+        <p>
+          The quick way is to draw each column on its own and force the correlations in afterwards. The totals look right and
+          the people make no sense. So I built it from causes. Age and schooling move income, income moves the size of the loan, and
+          what makes someone risky moves default. That gave 10,000 borrowers with 29 columns. Each run checks ten
+          relationships and seven rules, such as nobody defaulting on more loans than they took, and stops if one breaks.
+        </p>
+        </div>
+      </section>
+
+      <section>
         <h2>The generator took three weeks. Knowing whether to believe it took longer.</h2>
         <div className="scores">
           <article>
@@ -49,19 +71,43 @@ export function Nova() {
             <p>I assumed it needed more training. It did not. I was drawing the samples wrongly. The same saved model reached 0.92 once I drew defaults at their real rate.</p>
           </article>
         </div>
+        <div className="flow">
         <p>
-          One number I cannot fix with a better metric. A classifier still spots the made-up rows 89% of the time, and the
+          I learned that the four checks are not repeats of each other by watching them disagree. Data can match every column
+          and lose the links between them. It can train a good model and still sit too close to a real person. That stopped
+          me from chasing one score.
+        </p>
+        <p>
+          One mistake was outside all four. The yearly and the daily interest rate came out unrelated, when one is
+          the other divided by 36,500. A network has no reason to respect a formula nobody told it about, so known
+          formulas are now put back after it has finished.
+        </p>
+        <p>
+          And one number I cannot fix with a better metric. A classifier still spots the made-up rows 89% of the time, and the
           app shows that beside the four checks that pass.
         </p>
+        </div>
       </section>
 
       <section>
         <h2>Written from the paper</h2>
+        <div className="flow">
         <p>
           There is a good library for this, called SDV. I wanted to understand every piece, so I wrote the model from the
-          CTGAN paper (Xu and others, 2019) in PyTorch, and then ran the two against each other on public datasets. Mine
+          CTGAN paper (Xu and others, 2019) in PyTorch. Two ideas make it work on tables. Incomes bunch around several
+          values, so each number is stored as which bunch it belongs to and how far it sits from the middle. And rare cases
+          are shown to the network more often, or it learns to ignore them. That second idea is what later gave me 41% defaults.
+        </p>
+        <p>
+          Two networks trained against each other are easy to upset, so I added the gradient penalty from Gulrajani and
+          others (2017), and let the critic judge records in small packs, so that repeating one good answer no longer
+          fools it. I had no graphics card, so all of it had to be small enough to train on a laptop.
+        </p>
+        <p>
+          Then I ran mine and the library against each other on public datasets. Mine
           follows the shape of the data more closely. Theirs keeps more distance from real people, and did better in the one test of training a model on the result.
         </p>
+        </div>
         <div className="pair">
           <Results
             title="Mine and SDV's"
@@ -76,6 +122,7 @@ export function Nova() {
 
       <section>
         <h2>When there is nothing to copy</h2>
+        <div className="flow">
         <p>
           I began thinking synthetic data meant copying. The more useful case is data that should exist and does not. For
           that, a neural network is the wrong tool. You describe the columns and the rules between them, and NOVA draws
@@ -83,14 +130,17 @@ export function Nova() {
           by a stranger cannot run code.
         </p>
         <p>
-          My own reference data was made this way: 10,000 microfinance borrowers and 29 columns, with income driving loan
-          size and risk driving default. No bank gives a student its loan book. That also means nothing here has been tested
-          on a real one.
+          The plan had been to train seven more networks, one for each domain. That was about a day of computing and seven
+          model files, for data that still had to be copied from somewhere. I dropped it. As sets of rules the seven are easy to read
+          and change, and someone can write an eighth, for student records say, without asking me.
         </p>
+        <p>None of this has been tested on a real loan book.</p>
+        </div>
       </section>
 
       <section>
         <h2>Fitting it in 512 MB</h2>
+        <div className="flow">
         <p>
           The first Docker image was heading for 2.5 GB, because PyTorch brings graphics-card files a free server never uses.
           Without them it is 367 MB. Then it crashed on starting, over a saved model written by a newer NumPy. The server
@@ -98,8 +148,10 @@ export function Nova() {
         </p>
         <p>
           Distance from real records is evidence of privacy. It is no guarantee. Training with differential privacy would
-          give one, and I would like to add it, then move on to transactions over time, where fraud actually shows.
+          give one, and I would like to add it. After that I want transactions over time, where fraud actually shows. I read
+          the TimeGAN paper for this and left it out, since everything here is a table with no order to it.
         </p>
+        </div>
       </section>
     </Frame>
   );

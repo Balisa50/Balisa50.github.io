@@ -59,14 +59,39 @@ export function Balisa() {
       </section>
 
       <section>
+        <h2>How should it see the screen?</h2>
+        <div className="trio">
+        <p>
+          I first asked a vision model where a button was. It was off by 30 to 290 pixels, which is enough to press the
+          wrong thing. Then I found that Windows already keeps a list of every button and box on the screen, for people who
+          use screen readers. Pressing through that list needs no mouse, and it works while the window is behind another one.
+        </p>
+        <p>
+          It still kept missing tick boxes. They had been in the list all along, without a name, and my own code was throwing nameless things away.
+        </p>
+        </div>
+      </section>
+
+      <section>
         <h2>The loop it goes round</h2>
-        <p>I used to think a long job needed a stronger model. Mostly it needed bookkeeping: its steps on disk, what is proven, what was already tried, and a limit on going in circles.</p>
+        <p>
+          I used to think a long job needed a stronger model. Then I read how OpenHands and browser-use, two open-source
+          agents, get through long tasks, and I took three ideas from them: notice when it is repeating itself, make it
+          write a new plan, and let something else decide whether it has finished. What was left was mostly bookkeeping. Its
+          steps are on disk, with what is proven, what was already tried, and a limit on going in circles.
+        </p>
         <div className="cs-wide"><SystemMap system={SYSTEMS.balisa} /></div>
         <div className="cs-wide"><Drawn name="balisa-architecture" caption="The parts, and where each one runs. The gold ones are ordinary code I can test, and they have the last word." /></div>
       </section>
 
       <section>
         <h2>My room is not quiet</h2>
+        <div className="trio">
+        <p>
+          The first version cut my speech into pieces, turned them into text and passed the text down a chain. It was slow,
+          and it missed much of what I said. I replaced the chain with one open line to a live voice model, and kept the
+          chain for when that line drops.
+        </p>
         <p>
           Friends talk, and something is often playing. The first wake word made its name out of “play some music”. Now a
           second listen, with every English word allowed, has to agree. On 84 of my ordinary sentences that took false
@@ -77,6 +102,7 @@ export function Balisa() {
           took it from one call heard in six to all six. On the real laptop the microphone&rsquo;s own filter was already
           doing most of that work, so the gain was much smaller than the simulation had promised.
         </p>
+        </div>
       </section>
 
       <section>
@@ -85,6 +111,10 @@ export function Balisa() {
           The first test said 18 of 20 commands right. But I had written the examples in the prompt after reading those 20
           commands. On 24 new ones it got 12. I fixed the general faults, wrote another 24, and have kept the three sets
           apart since.
+        </p>
+        <p>
+          My own test pages were too easy as well. The long jobs now run in real browsers on real sites, on a second Windows
+          desktop that stays hidden, so a test does not take over my screen.
         </p>
         <Results
           title="24 commands it had never been tuned on, same 120B model"
@@ -96,6 +126,11 @@ export function Balisa() {
           The longest test was one order: the capital and population of 30 countries, one Wikipedia page each. It worked for
           about eleven minutes, was cut off after the last page, and went on from its saved file. All 30 capitals were
           right and 29 of the 30 populations. For Togo it had taken an older figure from the text.
+        </p>
+        <p>
+          I also wanted to know if a very small model could learn the job, since one free plan dropped to 100 requests a day
+          while I was using it. I fine-tuned one of half a billion parameters with LoRA, for four minutes on a free graphics
+          card. It went from 7 to 29 out of 40 on choosing the right tool with the right words. That is not enough to rely on yet.
         </p>
       </section>
 

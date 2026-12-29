@@ -437,7 +437,6 @@ main { overflow-x: clip; }
 .cs-ayat { text-align: left; } .cs-ayat h1 { margin-inline: auto; } .cs-ayat .cs-lead { margin-inline: auto; } .cs-ayat .cs-go { justify-content: center; } .cs-ayat .win-view { max-width: 72rem; margin: clamp(2.5rem, 5vw, 5rem) auto 0; }
 .column { max-width: 41rem; margin: clamp(4rem, 7vw, 7rem) auto 0; } .column h2 { font-size: clamp(1.875rem, 2.8vw, 2.75rem); } .column p + h2 { margin-top: 4.5rem; } .cs-ayat > .src { max-width: 64rem; margin: clamp(3rem, 5vw, 5rem) auto 0; } .cs-ayat .cs-onward { margin-inline: auto; }
 
-@media (min-width: 1100px) { .cs-life > section:first-of-type { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: start; gap: 5vw; } .cs-life > section:first-of-type > p { margin-top: 0.5rem; } }
 @media (max-width: 1023px) { .cs { padding-inline: 1.25rem; } }
 
 /* Anything that scrolls sideways shows that it does. */
@@ -454,3 +453,8 @@ main { overflow-x: clip; }
 .paper-cols { display: grid; align-items: start; gap: 3.5rem 5vw; margin-top: 1rem; } @media (min-width: 1100px) { .paper-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .paper-cols .results { margin-top: 3rem; } }
 .tried { display: grid; gap: 2rem 4vw; margin-top: 3rem; } .tried li { padding-top: 1rem; border-top: 2px solid rgb(var(--rule-2)); font-size: 1.125rem; line-height: 1.5; color: rgb(var(--text-2)); } .tried b { display: block; margin-bottom: 0.5rem; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: #fff; } .tried li:last-child { border-color: var(--tone); }
 @media (min-width: 900px) { .tried { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Each page sets its longer text in its own way: columns on NOVA, side by side on Balisa, beside the heading on the insurance model. */
+.flow, .trio, .beside { margin-top: 1.375rem; font-size: 1.1875rem; line-height: 1.62; color: rgb(var(--text)); } .flow p, .trio p, .beside p { max-width: 41rem; } .flow p + p, .beside p + p { margin-top: 1.375rem; }
+.trio { display: grid; gap: 1.375rem 4vw; } .scores + .flow { margin-top: clamp(3rem, 5vw, 5rem); } .cs .flow + .pair { margin-top: clamp(2.5rem, 4vw, 4rem); }
+@media (min-width: 1100px) { .flow { columns: 2; column-gap: 5vw; margin-top: 2.5rem; max-width: 88rem; } .flow p { break-inside: avoid; } .trio { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 2.5rem; } .cs-life > section:has(> .beside) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 5vw; } .cs-life .beside { margin-top: 0.4rem; } }

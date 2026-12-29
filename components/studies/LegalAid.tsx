@@ -27,6 +27,11 @@ export function LegalAid() {
           was still the wrong answer. Switch between the two versions to see where the first one stopped reading.
         </p>
         <div className="cs-wide"><QuoteCheck /></div>
+        <p>
+          I had been guarding against invented law, and this was real law cut one line short. The checker now reads on to the
+          end of the sentence and looks for words like unless and otherwise than. It catches this kind of mistake. It
+          cannot tell me that the model understood what it quoted.
+        </p>
       </section>
 
       <section>
@@ -49,6 +54,11 @@ export function LegalAid() {
           It explained her right to stay in school and said nothing about the man, who may have committed a crime. The
           question had not used the word, so the search had not looked. Now, when a child may have been harmed, that law is
           always included and the child helpline comes first.
+        </p>
+        <p>
+          The same question led me to a gap in the law as published. The Children&rsquo;s Act I found online does not have the 2016 change
+          that made child marriage a crime. I could not correct the text of an Act myself, so those sections carry a
+          warning instead of the old rule.
         </p>
       </section>
 
@@ -80,16 +90,21 @@ export function LegalAid() {
         <div className="cs-wide"><SystemMap system={SYSTEMS[slug]} /></div>
         <p>
           The AI may choose an office from my list, but it cannot write an address or a phone number. A wrong number costs
-          someone a day and the bus fare.
+          someone a day and the bus fare. Each entry shows where I got it, and I left out the ones I could not confirm.
         </p>
       </section>
 
       <section>
         <h2>Free models get busy</h2>
         <p>
-          In one run, only 5 of 30 questions got an answer, because one overloaded model was holding up everyone behind it.
+          I had no budget, and the free plan allows 15 requests a minute. Someone who has just been told to leave their house
+          should not meet an error page because of that. So the questions people ask most are answered in advance, recent answers are
+          kept, and there is more than one model to try.
+        </p>
+        <p>
+          The queue still broke. In one run, only 5 of 30 questions got an answer, because one overloaded model was holding up everyone behind it.
           Now a model that fails goes to the back of the queue, and 24 of the 25 left over went through. The 27 laws travel
-          inside the app, since the first version needed an online database and failed completely whenever that was down. If
+          inside the app, since the first version needed an online database and failed completely whenever that was down. 2,543 sections are small enough to carry. If
           every model is busy you still get the closest sections and the right office.
         </p>
       </section>
