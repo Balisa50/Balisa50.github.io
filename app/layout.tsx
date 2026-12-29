@@ -1,29 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SkipLink } from "@/components/SkipLink";
 import { PROFILE } from "@/lib/projects";
 
-// Display face. A serif carries the editorial register the layout is going
-// for, and Newsreader holds up at large sizes without the fussiness Playfair
-// (what the generator suggested) brings to a screen. Body stays on Geist Sans:
-// a display serif at paragraph length is a readability problem, not a style.
-// Kept in the repository (SIL Open Font License, app/fonts/OFL.txt). Fetching it
-// from Google during the build broke a deploy when Google changed its answer.
-const newsreader = localFont({
-  src: [
-    { path: "./fonts/newsreader-latin.woff2", weight: "400 500", style: "normal" },
-    { path: "./fonts/newsreader-latin-italic.woff2", weight: "400 500", style: "italic" }
-  ],
-  variable: "--font-serif",
-  display: "swap",
-  adjustFontFallback: "Times New Roman"
+// One family, kept in the repository so a build never depends on a font server.
+const hanken = localFont({
+  src: "./fonts/hanken-latin.woff2",
+  weight: "100 900",
+  variable: "--font-display",
+  display: "swap"
 });
 
 const description =
-  "Data science student in The Gambia. I work on retrieval and forecasting systems, and on the checks around them: RAG pipelines, applied NLP, and statistical modelling.";
+  "Abdoulie Balisa, a Gambian statistics student at KNUST. Statistical models, the checks that say whether to trust them, and the software that puts them to use.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://balisa50.github.io"),
@@ -34,14 +24,12 @@ export const metadata: Metadata = {
   description,
   keywords: [
     "Abdoulie Balisa",
-    "AI Systems Developer",
-    "Data Science Student",
-    "Aspiring Actuary",
-    "LLM",
-    "TypeScript",
-    "Python",
-    "Next.js",
-    "Portfolio"
+    "statistics",
+    "Bayesian modelling",
+    "model validation",
+    "machine learning",
+    "The Gambia",
+    "KNUST"
   ],
   authors: [{ name: PROFILE.fullName, url: PROFILE.github }],
   creator: PROFILE.fullName,
@@ -51,12 +39,14 @@ export const metadata: Metadata = {
     url: "https://balisa50.github.io",
     siteName: `${PROFILE.fullName} · ${PROFILE.title}`,
     title: `${PROFILE.fullName} · ${PROFILE.title}`,
-    description
+    description,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Abdoulie Balisa. One thousand simulated futures for The Gambia, drawn from the 2024 census." }]
   },
   twitter: {
     card: "summary_large_image",
     title: `${PROFILE.fullName} · ${PROFILE.title}`,
     description,
+    images: ["/og.png"],
     creator: `@${PROFILE.githubHandle}`
   },
   icons: {
@@ -75,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fafaf9",
+  themeColor: "#09090a",
   width: "device-width",
   initialScale: 1,
   colorScheme: "light"
@@ -87,12 +77,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${newsreader.variable}`}>
-      <body className="bg-background font-sans text-text antialiased">
-        {/* The animated background, scanline sweep, warp navigation, console
-            easter egg and floating CTA were removed rather than restyled.
-            None of them carried information, they competed with the work for
-            attention, and they cost a Three.js bundle on first paint. */}
+    <html lang="en" className={hanken.variable}>
+      <body data-room="ink">
         <SkipLink />
         {children}
 

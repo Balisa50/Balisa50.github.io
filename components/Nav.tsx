@@ -1,159 +1,123 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { useEffect, useState, ViewTransition } from "react";
 import { PROFILE } from "@/lib/projects";
-import { cn } from "@/lib/utils";
 
-const LINKS: { href: string; label: string }[] = [
-  // The wordmark on the left has always linked home, which is the convention
-  // and which people who know the convention use. It is not discoverable if you
-  // do not, and on a one-page site it never had to be: there was nowhere to go
-  // back to. Now there is, so home is a labelled destination like the rest.
-  { href: "/", label: "Home" },
+export const LINKS = [
   { href: "/work", label: "Work" },
   { href: "/papers", label: "Research" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" }
 ];
 
-/**
- * These were fragment links into one long page, resolved by an
- * IntersectionObserver that watched five sections and underlined whichever was
- * most visible. Each section is its own route now, so the active link is simply
- * the current path and there is nothing to observe. The observer, the smooth
- * scroll handler and the scroll-position guessing all went with it.
- *
- * `trailingSlash: true` in next.config means usePathname returns "/work/", so
- * compare on a normalised copy rather than the raw value.
- */
 const normalise = (p: string) => (p !== "/" && p.endsWith("/") ? p.slice(0, -1) : p);
 
+/**
+ * One bar for every width. The line under the active link is a single shared
+ * element, so on a page change it slides from the old link to the new one.
+ * On a phone the links open as a full sheet with type large enough to hit.
+ */
 export function Nav() {
-  const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
+  const current = normalise(usePathname() || "/");
   const [open, setOpen] = useState(false);
 
-  const current = normalise(pathname || "/");
-
-  // Shadow / blur backdrop kicks in after a bit of scroll
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Lock scroll when mobile menu is open
   useEffect(() => {
     if (!open) return;
+    const close = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", close);
     document.body.style.overflow = "hidden";
     return () => {
+      document.removeEventListener("keydown", close);
       document.body.style.overflow = "";
     };
   }, [open]);
 
-  // A route change should never leave the panel covering the page it opened.
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 hidden md:block transition-all duration-300",
-        scrolled
-          ? "border-b border-rule bg-background/95 backdrop-blur"
-          : "border-b border-transparent bg-transparent"
-      )}
-    >
-      <nav
-        className="mx-auto flex h-14 w-full max-w-shell items-center justify-between px-6 sm:px-10"
-        aria-label="Primary"
-      >
+    <header data-room="ink" className="sticky top-0 z-50 !bg-background/90 backdrop-blur-xl">
+      <nav aria-label="Primary" className="mx-auto flex h-16 w-full max-w-shell items-center justify-between px-5 sm:px-10">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2 rounded-full px-2 py-1 font-serif text-[17px] tracking-tight text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
+          onClick={() => setOpen(false)}
+          aria-current={current === "/" ? "page" : undefined}
+          className="flex min-h-11 items-center text-[1.0625rem] font-medium tracking-[-0.02em] text-ink"
         >
           {PROFILE.fullName}
         </Link>
 
-        {/* Desktop links */}
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-9 md:flex">
           {LINKS.map((l) => {
             const active = current === l.href;
             return (
-              <li key={l.href}>
+              <li key={l.href} className="relative">
                 <Link
                   href={l.href}
                   aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "relative rounded-full px-3 py-1.5 text-sm text-text-secondary transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan",
-                    active && "text-ink"
-                  )}
+                  className={`ui flex min-h-11 items-center text-[1rem] font-medium transition-colors hover:text-ink ${
+                    active ? "text-ink" : "text-text-secondary"
+                  }`}
                 >
                   {l.label}
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-3 -bottom-px h-px bg-gradient-to-r from-transparent via-cyan to-transparent"
-                    />
-                  )}
                 </Link>
+                {active && (
+                  <ViewTransition name="nav-mark" share="morph" default="none">
+                    <span className="absolute inset-x-0 bottom-1.5 h-px bg-ink" />
+                  </ViewTransition>
+                )}
               </li>
             );
           })}
+          <li>
+            <a
+              href={PROFILE.cv}
+              download
+              className="ui flex min-h-11 items-center text-[1rem] font-medium text-text-secondary transition-colors hover:text-ink"
+            >
+              CV
+            </a>
+          </li>
         </ul>
 
-        {/* Mobile toggle */}
         <button
           type="button"
           aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-controls="menu"
           onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-rule bg-surface text-ink transition hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan md:hidden"
+          className="ui min-h-11 px-1 text-[1.0625rem] font-medium text-ink md:hidden"
         >
-          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          {open ? "Close" : "Menu"}
         </button>
       </nav>
 
-      {/* Mobile panel */}
-      {open && (
-        <div
-          id="mobile-nav"
-          className="md:hidden"
-          onClick={() => setOpen(false)}
-        >
-          <div
-            className="border-t border-rule bg-background/95 backdrop-blur-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <ul className="mx-auto flex w-full max-w-shell flex-col gap-1 px-6 py-4 sm:px-10">
-              {LINKS.map((l) => {
-                const active = current === l.href;
-                return (
-                  <li key={l.href}>
-                    <Link
-                      href={l.href}
-                      aria-current={active ? "page" : undefined}
-                      onClick={() => setOpen(false)}
-                      className={cn(
-                        "block rounded-lg px-3 py-3 text-base text-text-secondary transition hover:bg-surface hover:text-ink",
-                        active && "text-ink"
-                      )}
-                    >
-                      {l.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+      <div
+        id="menu"
+        data-room="ink"
+        inert={!open}
+        className={`absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto transition-[clip-path] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] md:hidden ${
+          open ? "[clip-path:inset(0_0_0_0)]" : "[clip-path:inset(0_0_100%_0)]"
+        }`}
+      >
+        <ul className="flex flex-col px-5 pt-6">
+          {LINKS.map((l) => (
+            <li key={l.href} className="border-b border-rule">
+              <Link
+                href={l.href}
+                onClick={() => setOpen(false)}
+                aria-current={current === l.href ? "page" : undefined}
+                className="display flex items-center justify-between py-5 text-[2.5rem]"
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap gap-x-7 px-5 py-6">
+          <a href={PROFILE.cv} download className="link">Download the CV</a>
+          <a href={PROFILE.github} target="_blank" rel="noreferrer noopener" className="link">GitHub</a>
+          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer noopener" className="link">LinkedIn</a>
         </div>
-      )}
+      </div>
     </header>
   );
 }

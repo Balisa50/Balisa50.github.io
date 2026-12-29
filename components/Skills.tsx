@@ -1,99 +1,36 @@
-"use client";
-
+import Link from "next/link";
 
 /**
- * Stack, rebuilt around what the projects on this page actually demonstrate.
- *
- * The previous list claimed LangChain, Pinecone, ChromaDB and TensorFlow. None
- * of them appear in any project here, and they are the first four things an
- * interviewer probes when a CV says "AI engineer", so they were the riskiest
- * possible entries: a single follow-up question turns the whole list into a
- * liability. They are removed rather than kept as aspiration.
- *
- * What replaced them is stronger anyway, because it is specific and provable.
- * "Retrieval over pgvector with a citation validator" is a harder thing to have
- * built than "LangChain", and it is on this site with the code to back it.
+ * What I can do, said as what I did with it. Each line names the tool, the job
+ * it had and the project where that can be checked. No tool is listed that
+ * does not appear in one of them.
  */
-const STACK: { label: string; note: string; items: string[] }[] = [
-  {
-    label: "Statistics & machine learning",
-    note: "Modelling, in Python and R",
-    items: [
-      "Bayesian inference (PyMC, MCMC)",
-      "Lee-Carter mortality models",
-      "Survival analysis (lifelines)",
-      "Conformal prediction",
-      "scikit-learn",
-      "PyTorch",
-      "UMAP, HDBSCAN",
-      "Pandas, NumPy",
-      "R",
-      "SQL"
-    ]
-  },
-  {
-    label: "Language models",
-    note: "Used in several projects",
-    items: [
-      "Retrieval (RAG)",
-      "pgvector",
-      "sentence-transformers",
-      "Output validation",
-      "NVIDIA NIM",
-      "Groq"
-    ]
-  },
-  {
-    label: "Systems & delivery",
-    note: "Building and deploying",
-    items: [
-      "Python",
-      "TypeScript",
-      "Next.js",
-      "FastAPI",
-      "PostgreSQL",
-      "Prisma",
-      "Supabase",
-      "Vercel",
-      "Docker"
-    ]
-  }
+const ROWS: [string, string, string, string][] = [
+  ["Bayesian modelling", "PyMC, to fit a Lee-Carter mortality model and carry its uncertainty into the forecast.", "The Gambia 2074", "/case-studies/gambia-population-projection/"],
+  ["Statistical computing", "Python and R. NumPy and Pandas for a cohort engine that runs 1,000 futures at once.", "The Gambia 2074", "/research/gambia-2074/"],
+  ["Survival and risk", "lifelines for the Cox model, my own code for the life table, the pricing and the simulation.", "Life Insurance Risk Model", "/work/"],
+  ["Machine learning", "PyTorch, to write a conditional tabular GAN from its paper and train it on a CPU.", "NOVA", "/case-studies/nova/"],
+  ["Model validation", "Time-based splits, calibration, bootstrap intervals, and tests with faults planted on purpose.", "Final-year project", "/work/#validation-engine"],
+  ["Research design", "Leaving out one country at a time, and a separate probe to measure what the network still knows.", "Cough-audio paper", "/papers/#site-invariant-cough-screening"],
+  ["Language models", "Retrieval, and a checker written in ordinary code that drops any claim it cannot find in the source.", "Gambia Legal Aid", "/case-studies/gambia-legal-aid/"],
+  ["Data engineering", "Reconciling two conflicting transcriptions to an official total, then publishing through a two-source rule.", "The Gambia Votes", "/case-studies/election-night/"],
+  ["Services and interfaces", "FastAPI behind the model; TypeScript, Next.js and WebGL in front of it, including this site.", "AYAT", "/case-studies/ayat/"]
 ];
 
 export function Skills() {
   return (
-    <section
-      id="skills"
-      className="relative mx-auto w-full max-w-shell px-6 sm:px-10 scroll-mt-20 border-t border-border py-16"
-      aria-labelledby="skills-heading"
-    >
-      <div
-        className="flex flex-col gap-8"
-      >
-        <h2
-          id="skills-heading"
-          className="text-sm font-semibold uppercase tracking-[0.16em] text-text-secondary"
-        >
-          Stack
-        </h2>
-
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
-          {STACK.map((group) => (
-            <div key={group.label} className="flex flex-col gap-3">
-              <h3 className="text-base font-semibold text-text">
-                {group.label}
-              </h3>
-              <p className="text-sm text-text-secondary">{group.note}</p>
-              <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1.5">
-                {group.items.map((t) => (
-                  <li key={t} className="text-sm text-text-secondary">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
+    <section id="skills" data-room="ink" aria-labelledby="skills-heading" className="scroll-mt-16">
+      <div className="mx-auto w-full max-w-shell px-5 py-20 sm:px-10 sm:py-28">
+        <h2 id="skills-heading" className="display text-[clamp(2.25rem,5vw,4.5rem)]">What I have used, and for what</h2>
+        <ul className="mt-12 border-t border-ink">
+          {ROWS.map(([name, use, where, href]) => (
+            <li key={name} className="grid grid-cols-1 gap-x-10 gap-y-1 border-b border-rule py-5 md:grid-cols-[15rem_1fr_15rem]">
+              <h3 className="ui text-[1.1875rem] font-medium text-ink">{name}</h3>
+              <p className="max-w-[58ch] text-[1.0625rem] leading-[1.5] text-text-secondary">{use}</p>
+              <p className="md:text-right"><Link href={href} className="ui text-[1rem] font-medium text-ink underline decoration-1 underline-offset-4 hover:text-ink">{where}</Link></p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

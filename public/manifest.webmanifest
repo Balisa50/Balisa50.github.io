@@ -1,11 +1,11 @@
 {
-  "name": "Abdoulie Balisa · AI Systems Developer · Data Science Student",
+  "name": "Abdoulie Balisa",
   "short_name": "Balisa",
-  "description": "AI Systems Developer portfolio. Building intelligent systems that ship.",
+  "description": "Statistical AI, applied research and the systems around them.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050505",
-  "theme_color": "#050505",
+  "background_color": "#0a1620",
+  "theme_color": "#0a1620",
   "icons": [
     {
       "src": "/favicon.svg",

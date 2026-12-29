@@ -3,149 +3,337 @@
 @tailwind utilities;
 
 /* ---------------------------------------------------------------------------
-   Light editorial base.
+   Black, white and photographs.
 
-   This file was 444 lines, most of it effects for a layer that no longer
-   exists: a holographic row sheen, a glitching index number, a lens flare,
-   quantum dots, a rack-focus entrance, a scanline sweep. Those are gone with
-   the components that used them. What is left is type, rhythm and rules.
+   The page itself has no accent colour. Two muted tones appear only inside the
+   charts, where they mean something: `elsewhere` (sand) is anything borrowed,
+   assumed or fitted on other data; `here` (steel) is what was measured or
+   tested in the place itself.
+
+   A section is either dark or light. Components name tokens, never colours.
 --------------------------------------------------------------------------- */
 
-:root {
-  color-scheme: light;
-  --bg: #fafaf9;
-  --ink: #0c0a09;
-  --accent: #1d4ed8;
-  --rule: #e7e5e4;
-  --surface: #F4F4F2;
-  --card: #F4F4F2;
-  --border: #E7E5E4;
-  --rule-strong: #D6D3D1;
+:root,
+[data-room="ink"] {
+  --bg: 9 9 10;
+  --surface: 20 20 22;
+  --ink: 250 250 249;
+  --text: 222 222 224;
+  --text-2: 164 164 170;
+  --text-3: 140 140 146;
+  --rule: 38 38 41;
+  --rule-2: 82 82 88;
+  --here: 138 186 238;
+  --elsewhere: 224 172 98;
+}
+[data-room="light"] {
+  --bg: 245 245 243;
+  --surface: 233 233 230;
+  --ink: 12 12 13;
+  --text: 36 36 38;
+  --text-2: 86 86 90;
+  --text-3: 102 102 106;
+  --rule: 217 217 213;
+  --rule-2: 160 160 158;
+  --here: 32 88 160;
+  --elsewhere: 146 84 10;
+}
 
-  /* One vertical rhythm unit. Section padding is a multiple of it, which is
-     what stops the page reading as a pile of unrelated blocks. */
-  --step: 8px;
+[data-room] {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--text));
 }
 
 html {
-  background-color: var(--bg);
-  color: #1c1917;
+  background-color: rgb(9 9 10);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+body {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.011em;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  min-height: 100svh;
+}
+
+/* ---------- type ---------- */
+
+/* One family throughout. Size and space do the work, not weight. */
+.display {
+  font-weight: 500;
+  letter-spacing: -0.042em;
+  line-height: 1;
+  color: rgb(var(--ink));
+  text-wrap: balance;
+}
+.ui {
+  letter-spacing: -0.011em;
+}
+.label {
+  font-size: 0.9375rem;
+  font-weight: 450;
+  line-height: 1.4;
+  color: rgb(var(--text-2));
+}
+.numeral,
+.data {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+/* Figures large enough to be read as words keep the display face. */
+.num {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.measure {
+  max-width: 62ch;
+}
+.prose-body {
+  font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.here {
+  color: rgb(var(--here));
+}
+.elsewhere {
+  color: rgb(var(--elsewhere));
+}
+
+/* ---------- links ---------- */
+
+.link {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: rgb(var(--ink));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 calc(50% + 0.75em);
+  background-size: 100% 1px;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.link:hover {
+  background-size: 0% 1px;
+  background-position: 100% calc(50% + 0.75em);
+}
+.link-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* ---------- motion ----------
+   One rule: motion shows where something came from. Sections settle as they
+   arrive, tied to the scroll itself, so there is no script to wait for and
+   nothing is hidden where the browser does not support it. */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .settle {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .draw-x {
+      transform-origin: left;
+      animation: draw-x linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0.001;
+    transform: translateY(3.5rem);
+  }
+}
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+.arrive {
+  animation: arrive 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+/* The lines draw themselves in the order they happened: past, then futures. */
+.futures {
+  animation: unfold 2.6s 0.2s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+}
+@keyframes unfold {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* Kept for the pages that still use the older names. */
+.section-reveal.revealed,
+.hero-item {
+  animation: arrive 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Page changes: the old page leaves quickly, the new one settles in, and a
+   project's title travels from the list to its case study. */
+::view-transition-group(.morph) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-old(.page) {
+  animation: page-out 0.16s ease-in both;
+}
+::view-transition-new(.page) {
+  animation: page-in 0.4s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.001s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001s !important;
+  }
 }
 
-html,
-body {
-  font-family: -apple-system, BlinkMacSystemFont, var(--font-inter), system-ui, sans-serif;
-  min-height: 100%;
-  min-height: 100svh;
+/* ---------- controls ---------- */
+
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: ew-resize;
+}
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgb(var(--rule-2));
+}
+.range::-moz-range-track {
+  height: 2px;
+  background: rgb(var(--rule-2));
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: -0.625rem;
+  border-radius: 50%;
+  background: rgb(var(--ink));
+  border: 5px solid rgb(var(--bg));
+  box-shadow: 0 0 0 2px rgb(var(--ink));
+}
+.range::-moz-range-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: rgb(var(--ink));
+  border: 5px solid rgb(var(--bg));
+  box-shadow: 0 0 0 2px rgb(var(--ink));
+}
+.seg {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid rgb(var(--rule-2));
+  color: rgb(var(--ink));
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.seg + .seg {
+  margin-left: -1px;
+}
+.seg:hover {
+  border-color: rgb(var(--ink));
+  position: relative;
+}
+.seg[aria-pressed="true"] {
+  background: rgb(var(--ink));
+  border-color: rgb(var(--ink));
+  color: rgb(var(--bg));
 }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, var(--font-inter), system-ui, sans-serif;
-  background-color: var(--bg);
+/* ---------- covers ----------
+   A photograph, or my own code shot like one, with the title set over it. The
+   picture moves a little slower than the page. */
+.cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
 }
-
-/* ---------- type ---------- */
-
-/* Display face, used for the name and section openers only. Optical sizing and
-   a tight measure are what make a serif read as editorial rather than as a
-   word processor default. */
-.display {
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.021em;
-  line-height: 1.04;
-  color: var(--ink);
+.cover-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(9 9 10) 2%, rgb(9 9 10 / 0.72) 28%, rgb(9 9 10 / 0.05) 70%, rgb(9 9 10 / 0.35) 100%);
 }
-
-/* Small caps label. The tracking is modest on purpose: past about 0.14em the
-   eye stops reading a word and starts reading separate letters. */
-.label {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.11em;
-  color: #57534e;
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cover-img {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
 }
-
-.numeral {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Body measure. Anything longer than this is measurably harder to read, and
-   it is the single most common failure on a wide light layout. */
-.measure {
-  max-width: 68ch;
-}
-
-/* ---------- links ---------- */
-
-.link-underline {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  text-decoration-color: #d6d3d1;
-  transition: text-decoration-color 0.15s ease;
-}
-.link-underline:hover {
-  text-decoration-color: var(--accent);
-}
-
-/* ---------- entrance ---------- */
-
-.hero-item {
-  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes fade-up {
+@keyframes drift {
   from {
-    opacity: 0;
-    transform: translateY(12px);
+    transform: scale(1.16) translateY(-4%);
   }
   to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Additive: the section is visible on its own, and `.revealed` only plays the
-   entrance. Hiding content in CSS and un-hiding it from JavaScript means a
-   blocked script, a crawler, or a jump straight to an anchor gets a blank
-   page, which is what happened here. */
-.section-reveal.revealed {
-  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-item,
-  .section-reveal {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+    transform: scale(1.02) translateY(4%);
   }
 }
 
 /* ---------- figures ---------- */
 
-/* Project charts are matplotlib PNGs on white. On an off-white page a raw
-   white rectangle reads as a hole, so each figure gets a hairline and a matching
-   inset rather than sitting directly on the background. */
 .figure {
-  border-radius: 16px;
   overflow: hidden;
   background: #fff;
-  border: 1px solid var(--rule);
+  border: 1px solid rgb(var(--rule));
   padding: 10px;
 }
 .figure img {
@@ -154,46 +342,19 @@ body {
   height: auto;
 }
 
-/* ---------- focus ---------- */
+/* ---------- focus and selection ---------- */
 
 *:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2.5px solid rgb(var(--here));
   outline-offset: 3px;
-  border-radius: 3px;
 }
-
-/* ---------- selection ---------- */
-
 ::selection {
-  background: #dbe6ff;
-  color: var(--ink);
+  background: rgb(var(--elsewhere));
+  color: rgb(var(--bg));
 }
-
-/* ---------- print ---------- */
 
 @media print {
   .no-print {
     display: none !important;
   }
 }
-
-/* ---------- scrollbars ---------- */
-
-/* Abdoulie does not want scrollbars drawn anywhere. The page still scrolls
-   normally with wheel, trackpad, keyboard and touch; only the bar itself is
-   hidden, on the standard property and on the WebKit pseudo-element. */
-html {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-*,
-*::before,
-*::after {
-  scrollbar-width: none;
-}
-::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-  display: none;
-}
-

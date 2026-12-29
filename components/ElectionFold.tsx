@@ -1,29 +1,26 @@
 "use client";
 
 /**
- * The election system on the home page, folded: a heading, one line on what
- * it is, and its live status. Opening it loads the dashboard (a separate
- * chunk, so the home page stays light) and unfolds it. A link to #election
- * opens it directly.
+ * Opens the election dashboard inside its room on the home page. The dashboard
+ * is a separate chunk, so the page stays light until someone asks for it.
+ * A link to #election opens it directly.
  */
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { FEED_PATH, type Feed } from "@/lib/gambia2026";
-import { NEXT_ELECTION, phase2026, type Phase } from "@/lib/elections";
-import { acceptedSheets } from "@/lib/gambia2026";
+import { FEED_PATH, acceptedSheets, type Feed } from "@/lib/gambia2026";
+import { phase2026, type Phase } from "@/lib/elections";
 
 const ElectionNight = dynamic(() => import("./ElectionNight").then((m) => m.ElectionNight), {
   ssr: false,
-  loading: () => <div className="h-[60vh] animate-pulse rounded-[12px] bg-surface" aria-label="Loading the dashboard" />
+  loading: () => <div className="h-[60vh] animate-pulse bg-surface" aria-label="Loading the dashboard" />
 });
 
 export function ElectionFold() {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [settled, setSettled] = useState(false);
-  const [phase, setPhase] = useState<Phase>("upcoming");
+  const [phase, setPhase] = useState<Phase>("declared");
   const [declared, setDeclared] = useState(0);
   const panel = useRef<HTMLDivElement>(null);
 
@@ -42,80 +39,37 @@ export function ElectionFold() {
     }
   }, []);
 
-  // The status line reads the same feed as the dashboard, lightly.
+  // The button's wording follows the same feed as the dashboard.
   useEffect(() => {
     let stop = false;
-    const poll = async () => {
-      try {
-        const r = await fetch(`${FEED_PATH}?t=${Date.now()}`, { cache: "no-store" });
-        if (!r.ok) return;
-        const feed = (await r.json()) as Feed;
+    fetch(FEED_PATH)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((feed: Feed) => {
         if (stop) return;
         setPhase(phase2026(feed));
         setDeclared(acceptedSheets(feed).size);
-      } catch {
-        /* the status line just keeps its last value */
-      }
-    };
-    poll();
-    const id = setInterval(poll, 60_000);
+      })
+      .catch(() => {});
     return () => {
       stop = true;
-      clearInterval(id);
     };
   }, []);
 
-  const status =
-    phase === "counting"
-      ? { dot: "animate-pulse bg-[#DC2626]", text: declared ? `Live now · ${declared} of 53 constituencies declared` : "Live now · counting, awaiting the first declaration" }
-      : phase === "declared"
-        ? { dot: "bg-ink", text: `2026 declared · the verdict is in · ${NEXT_ELECTION.label.replace("Next: ", "next: ")}` }
-        : { dot: "bg-[#DC2626]", text: "Goes live on Saturday 5 December 2026 · the 2021 replay runs now" };
-
   return (
-    <section id="election" aria-labelledby="election-fold-heading" className="mx-auto w-full max-w-[1320px] border-t border-border px-4 py-16 sm:px-8 sm:py-20">
-      <div className="grid grid-cols-1 gap-x-12 gap-y-5 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <p className="label">Live system · statistics</p>
-          <h2 id="election-fold-heading" className="display mt-4 text-[clamp(2rem,4.5vw,3.25rem)]">
-            The Gambia votes
-          </h2>
-        </div>
-        <div className="lg:col-span-5 lg:pt-10">
-          <p className="text-[15px] leading-relaxed text-text-secondary">
-            A results system for the Gambian presidential election. It validates each constituency declaration, cross-checks it
-            against the register and the last election, reconciles everything to the national total, then reads what changed. It
-            replays 2021 from real data, and runs live on 5 December 2026.
-          </p>
-          <Link href="/case-studies/election-night/" className="mt-3 inline-block text-[14px] text-ink underline decoration-rule-strong underline-offset-4 hover:decoration-ink">
-            How it was built
-          </Link>
-        </div>
-      </div>
-
+    <div>
       <button
         type="button"
         aria-expanded={open}
         aria-controls="election-panel"
         onClick={() => toggle(!open)}
-        className="group mt-8 flex w-full items-center justify-between gap-4 rounded-[12px] border border-rule bg-white px-4 py-4 text-left transition-colors hover:border-ink sm:px-5"
+        className="group flex w-full items-center justify-between gap-6 bg-ink px-5 py-5 text-left text-background transition-colors hover:bg-here sm:px-7 sm:py-6"
       >
-        <span className="flex min-w-0 items-center gap-3">
-          <span className={`h-2 w-2 shrink-0 rounded-full ${status.dot}`} aria-hidden="true" />
-          <span className="min-w-0 text-[14px] text-ink">{status.text}</span>
+        <span className="ui text-[clamp(1.125rem,2vw,1.625rem)] font-semibold leading-tight">
+          {open ? "Close the dashboard" : phase === "counting" ? `Open the live dashboard, ${declared} of 53 in` : "Open the dashboard and replay either count"}
         </span>
-        <span className="flex shrink-0 items-center gap-2 text-[14px] font-medium text-ink">
-          {open ? "Close" : "Open the dashboard"}
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 14 14"
-            aria-hidden="true"
-            className={`transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
-          >
-            <path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </span>
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" className={`shrink-0 transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] ${open ? "rotate-45" : ""}`}>
+          <path d="M13 3v20M3 13h20" stroke="currentColor" strokeWidth="2.5" />
+        </svg>
       </button>
 
       <div
@@ -123,22 +77,16 @@ export function ElectionFold() {
         ref={panel}
         role="region"
         aria-label="Election dashboard"
-        className="grid transition-[grid-template-rows] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none"
+        className="grid transition-[grid-template-rows] duration-700 ease-[cubic-bezier(.2,.8,.2,1)]"
         style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
         onTransitionEnd={(e) => {
           if (e.target === panel.current) setSettled(open);
         }}
       >
         <div className={settled && open ? "overflow-visible" : "overflow-hidden"} inert={!open}>
-          <div
-            className={`pt-6 transition-[opacity,transform] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none ${
-              open ? "translate-y-0 opacity-100" : "-translate-y-3 opacity-0"
-            }`}
-          >
-            {mounted && <ElectionNight embedded />}
-          </div>
+          <div className={`pt-8 transition-opacity duration-700 ${open ? "opacity-100" : "opacity-0"}`}>{mounted && <ElectionNight embedded />}</div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

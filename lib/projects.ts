@@ -34,7 +34,7 @@ const ALL_PROJECTS: Project[] = [
     title: "The Gambia Votes",
     tagline: "A live results and analysis system for the Gambian presidential election",
     description:
-      "The Gambia publishes no machine-readable election results, and the two public transcriptions of the 2021 constituency results disagree in 24 places. This system reconciles them to the IEC's national totals exactly, with 6 corrections found by an exhaustive search. Every constituency declaration is checked against the register before publication. A result is published only once two outlets report identical figures. Each result is then compared with the last election: swing, whether it was uniform, seats that changed hands, fragmentation and volatility. It replays 2021 and runs live on the 5 December 2026 election.",
+      "The Gambia publishes no machine-readable election results, and the two public transcriptions of the 2021 constituency results disagree in 24 places. This system reconciles them to the IEC's national totals exactly, with 6 corrections found by an exhaustive search. Every constituency declaration is checked against the register before publication. A result is published only once two outlets report identical figures. Each result is then compared with the last election: swing, whether it was uniform, seats that changed hands, fragmentation and volatility. It replays 2021 and carried the count of the 5 December 2026 election.",
     tech: ["TypeScript", "Next.js 16", "React", "SVG", "Node", "GitHub API"],
     github: "https://github.com/Balisa50/Balisa50.github.io",
     githubRepo: "Balisa50/Balisa50.github.io",
@@ -258,7 +258,7 @@ export const PROJECTS: Project[] = ALL_PROJECTS.filter((p) => !p.hidden);
 export const PROFILE = {
   name: "Balisa",
   fullName: "Abdoulie Balisa",
-  title: "Statistics student. Statistical modelling, machine learning, and the software around them.",
+  title: "Statistical AI, applied research and the systems around them",
   email: "abdouliebalisa904@gmail.com",
   github: "https://github.com/Balisa50",
   githubHandle: "Balisa50",

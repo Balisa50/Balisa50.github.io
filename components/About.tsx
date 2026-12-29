@@ -1,143 +1,67 @@
 import Image from "next/image";
-import { Download, Mail } from "lucide-react";
+import Link from "next/link";
 import { PROFILE } from "@/lib/projects";
 
-/**
- * Who this is, in the same editorial grid as the homepage.
- *
- * This section was the last one still dressed for the old dark theme: a
- * round avatar with a glow, three pill buttons, and a "Request the CV" link
- * that sent a recruiter to a contact page to ask for a file that was already
- * on the server. The CV is now a download, and the portrait is the one the
- * homepage uses.
- *
- * Nothing in the copy below is a claim the rest of the site does not show.
- */
+/** Who this is, how the work is done and where it is going. */
 export function About() {
   return (
-    <section
-      id="about"
-      className="mx-auto w-full max-w-shell scroll-mt-20 px-6 pb-16 pt-28 sm:px-10 sm:pt-36"
-      aria-labelledby="about-heading"
-    >
-      <div className="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <p className="label">About</p>
-          <h1
-            id="about-heading"
-            className="display mt-6 text-[clamp(2.25rem,5vw,3.75rem)]"
-          >
-            Statistics student. Systems builder.
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-text-secondary">
-            I turn statistical theory into tools that people can check.
-          </p>
-
-          <div className="measure mt-10 space-y-5 text-[1.0625rem] leading-[1.75] text-text">
-            <p>
-              I am in the final year of a BSc in Statistics at KNUST in Kumasi,
-              as a Mastercard Foundation Scholar. I am from The Gambia, and most
-              of what I build starts from a question about it that I could not
-              answer with what already existed.
-            </p>
-            <p>
-              The Gambia&apos;s population figures came from a UN projection set
-              before the 2024 census, so I built an independent Bayesian one to
-              see what a different method would give. West African banks cannot
-              share customer data, and rural borrowers were never recorded in the
-              first place, so I built a synthetic-data engine that does not need
-              a source dataset. Legal questions in The Gambia are expensive to
-              ask, so I built a retrieval system over the statutes that cites the
-              section or declines to answer.
-            </p>
+    <>
+      <section data-room="ink" className="relative -mt-16 overflow-hidden">
+        <div className="mx-auto grid w-full max-w-shell grid-cols-1 items-end gap-x-14 px-5 sm:px-10 lg:min-h-[100svh] lg:grid-cols-12">
+          <div className="relative z-10 pb-20 pt-6 lg:col-span-7 lg:col-start-6 lg:pb-24 lg:pt-36">
+            <h1 className="display text-[clamp(2.5rem,5.6vw,5.5rem)] !leading-[1.02]">I turn statistical theory into tools that people can check.</h1>
+            <div className="mt-10 max-w-[36rem] space-y-5 text-[1.1875rem] leading-[1.55] text-text-secondary">
+              <p>
+                I am in the final year of a BSc in Statistics at KNUST in Kumasi, as a Mastercard Foundation Scholar. I
+                am from The Gambia, and most of what I build starts from a question about it that I could not answer
+                with what already existed.
+              </p>
+              <p>
+                The Gambia&apos;s population figures came from a UN projection set before the 2024 census, so I built an
+                independent one to see what a different method would give. Banks cannot share customer data, so I built
+                an engine that makes realistic records without it. Legal questions are costly to ask, so I built a
+                system that answers from the Acts themselves and shows the exact words.
+              </p>
+            </div>
           </div>
-
-          <h2 className="mt-14 text-[13px] font-semibold uppercase tracking-[0.08em] text-text">
-            How I work
-          </h2>
-          <div className="measure mt-4 space-y-5 text-[1.0625rem] leading-[1.75] text-text">
-            <p>
-              I care more about whether a number can be trusted than about how
-              good it looks. In practice that means a held-out test the model
-              never saw, an interval next to every forecast, and a written note
-              when a result does not hold. One of my two working papers reports
-              a negative result, and I would rather publish
-              that than tune until something is significant.
-            </p>
-            <p>
-              I also build the software around the model, in Python and
-              TypeScript, because a forecast nobody can open is not much use to
-              the people it is about.
-            </p>
-          </div>
-
-          <h2 className="mt-14 text-[13px] font-semibold uppercase tracking-[0.08em] text-text">
-            Where my work is going
-          </h2>
-          <div className="measure mt-4 space-y-5 text-[1.0625rem] leading-[1.75] text-text">
-            <p>
-              One question runs through both of my papers: does a model,
-              and the uncertainty it reports, still hold when it is used in a
-              country it was not built for? It matters most in places like The
-              Gambia, where models are often borrowed from elsewhere. I intend
-              to keep working on it, with more depth in Bayesian methods and in
-              mortality and risk modelling. Alongside my coursework I am
-              studying for the actuarial exams.
-            </p>
-          </div>
-
-          <nav
-            aria-label="About actions"
-            className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm"
-          >
-            <a
-              href={PROFILE.cv}
-              download
-              className="group inline-flex min-h-11 items-center gap-2 font-medium text-ink link-underline"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              Download the CV
-            </a>
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="inline-flex min-h-11 items-center gap-2 text-text-secondary transition-colors hover:text-ink"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              Email me
-            </a>
-          </nav>
+          <Image src="/img/portrait.webp" alt="Abdoulie Balisa" width={1056} height={930} priority sizes="(min-width: 1024px) 50vw, 110vw" className="-order-1 mt-16 h-auto w-full lg:absolute lg:-left-[7%] lg:bottom-0 lg:order-none lg:mt-0 lg:h-[82%] lg:w-[54%] lg:object-contain lg:object-[0%_100%]" />
         </div>
+      </section>
 
-        <div className="lg:col-span-4 lg:col-start-9">
-          <Image
-            src="/portrait.png"
-            alt={PROFILE.fullName}
-            width={528}
-            height={662}
-            priority
-            sizes="(min-width: 1024px) 30vw, 60vw"
-            className="h-auto w-full max-w-[320px] lg:max-w-none"
-          />
-          <dl className="mt-6 space-y-3 text-[14px]">
-            <div>
-              <dt className="label">Studying</dt>
-              <dd className="mt-1 text-text">BSc Statistics, KNUST, Ghana</dd>
+      <section data-room="light">
+        <div className="mx-auto grid w-full max-w-shell grid-cols-1 gap-x-16 gap-y-14 px-5 py-20 sm:px-10 sm:py-28 lg:grid-cols-2">
+          <div>
+            <h2 className="display text-[clamp(1.875rem,3.6vw,3.25rem)]">How I work</h2>
+            <div className="prose-body measure mt-6 space-y-5 text-text-secondary">
+              <p>
+                I care more about whether a number can be trusted than about how good it looks. In practice that means a
+                test on data the model never saw, an interval next to every forecast, and a written note when a result
+                does not hold. One of my two working papers reports a negative result, and I would rather publish that
+                than tune until something is significant.
+              </p>
+              <p>
+                I also build the software around the model, because a forecast nobody can open is not much use to the
+                people it is about.
+              </p>
             </div>
-            <div>
-              <dt className="label">Scholarship</dt>
-              <dd className="mt-1 text-text">Mastercard Foundation Scholars Program</dd>
+          </div>
+          <div>
+            <h2 className="display text-[clamp(1.875rem,3.6vw,3.25rem)]">Where it is going</h2>
+            <div className="prose-body measure mt-6 space-y-5 text-text-secondary">
+              <p>
+                One question runs through both papers: does a model, and the uncertainty it reports, still hold when it
+                is used in a country it was not built for? I intend to keep working on it, with more depth in Bayesian
+                methods and in mortality and risk modelling. Alongside my coursework I am studying for the actuarial
+                exams.
+              </p>
             </div>
-            <div>
-              <dt className="label">From</dt>
-              <dd className="mt-1 text-text">{PROFILE.location}</dd>
+            <div className="mt-6 flex flex-wrap gap-x-7">
+              <a href={PROFILE.cv} download className="link">Download the CV</a>
+              <Link href="/papers" className="link">Read the papers</Link>
             </div>
-            <div>
-              <dt className="label">Works in</dt>
-              <dd className="mt-1 text-text">Python, R, SQL, TypeScript</dd>
-            </div>
-          </dl>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

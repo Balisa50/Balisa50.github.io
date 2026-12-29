@@ -42,7 +42,7 @@ export function Mermaid({ chart, caption }: { chart: string; caption?: string })
             lineColor: "#A8A29E",
             secondaryColor: "#EFF4FF",
             tertiaryColor: "#FAFAF9",
-            fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
+            fontFamily: "var(--font-display), system-ui, sans-serif",
             fontSize: "14px",
             clusterBkg: "#FAFAF9",
             clusterBorder: "#D6D3D1",
@@ -100,11 +100,9 @@ export function Mermaid({ chart, caption }: { chart: string; caption?: string })
         />
       </div>
       {caption && (
-        <figcaption className="mt-3 text-[13px] leading-relaxed text-text-secondary">
+        <figcaption className="mt-3 text-[1rem] leading-[1.5] text-text-faint">
           {caption}
-          <span className="mt-1 block font-mono text-[11px] uppercase tracking-[0.09em] text-text-faint">
-            Drag sideways if it runs past the edge
-          </span>
+          <span className="mt-1 block sm:hidden">Drag sideways if it runs past the edge.</span>
         </figcaption>
       )}
     </figure>

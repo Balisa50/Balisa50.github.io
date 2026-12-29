@@ -128,7 +128,7 @@ export function ResultsEntry() {
   if (!token) {
     return (
       <Shell>
-        <h1 className="font-serif text-[32px] leading-tight text-ink">Results entry</h1>
+        <h1 className="text-[32px] leading-tight text-ink">Results entry</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-text-secondary">
           For publishing Gambia 2026 constituency results to the live dashboard. It needs a GitHub fine-grained token for{" "}
           <span className="font-mono text-[13px]">{FEED_REPO}</span> only, with <b>Contents: read and write</b> and a short
@@ -237,7 +237,7 @@ function SeatList({
   return (
     <>
       <div className="flex items-baseline justify-between">
-        <h1 className="font-serif text-[28px] text-ink">Results entry</h1>
+        <h1 className="text-[28px] text-ink">Results entry</h1>
         <button type="button" onClick={onForget} className="text-[13px] text-text-secondary underline underline-offset-4">
           Forget token
         </button>
@@ -382,7 +382,7 @@ function FormHead({ title, sub, onBack }: { title: string; sub: string; onBack: 
       <button type="button" onClick={onBack} className="text-[14px] text-text-secondary">
         ← All constituencies
       </button>
-      <h1 className="mt-3 font-serif text-[28px] leading-tight">{title}</h1>
+      <h1 className="mt-3 text-[28px] leading-tight">{title}</h1>
       <p className="mt-1 text-[14px] text-text-secondary">{sub}</p>
     </>
   );

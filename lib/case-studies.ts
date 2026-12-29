@@ -199,7 +199,7 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
       "All four validation metrics pass: statistical similarity 0.94, correlation L1 0.05, TSTR 0.92 (AUC ratio 0.94), and distance-to-closest-record privacy 1.10 with 1.1 percent near-duplicates",
       "A criteria engine that generates data from columns, distributions, and domain rules with no source dataset, behind a whitelist expression evaluator so user-supplied rules cannot inject code",
       "Seven financial-domain presets for create-mode: banking, payments and fraud, insurance, remittances, macro indicators, wealth, and corporate statements",
-      "A FastAPI backend serving both copy and create endpoints, live on Fly.io. A Next.js studio with a Create/Copy toggle, live on Vercel. All open source.",
+      "A FastAPI backend serving both copy and create endpoints, live on Hugging Face Spaces. A Next.js studio with a Create/Copy toggle, live on Vercel. All open source.",
     ],
     regret:
       "The backend runs on Fly's no-card trial, so the machine sleeps after five minutes and cold-starts on the next request. Making it always-on is a card away. 512 MB is tight for the heavier copy-mode validation. DCR shows no memorisation empirically, but it is not a formal guarantee. I would add a differentially-private training option for a formal guarantee. Transaction data here is tabular. Real fraud is sequential, which is why I read TimeGAN. Extending both modes to time series is the next build. I would also push TSTR across all seven domains rather than mainly loans, and add a third mode that blends a handful of real rows with domain rules, for the user who has a little data and a lot of knowledge.",
@@ -959,93 +959,67 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
   "life-insurance-risk": {
     slug: "life-insurance-risk",
     problem:
-      "I wanted to learn actuarial science by applying it as well as reading it, so I built a full life insurance risk model for Sub-Saharan Africa from first principles: mortality, survival analysis, premium pricing and Monte Carlo VaR. All data is synthetic, so the project demonstrates the method and does not measure real mortality experience. Every step is implemented myself rather than imported from an actuarial package. Sub-Saharan Africa specifically, because the standard models are calibrated on US and UK data. They under-represent the constant background hazard rate that matters here: accidents, infectious disease, road traffic. They also over-represent old-age mortality patterns that do not apply to a younger population.",
+      "I was studying actuarial science and wanted to see how the pieces fit: a mortality table, a premium, a survival model and a capital figure. Standard tables are built on US and UK experience and understate the constant background risk, such as infectious disease and accidents, that matters more in Sub-Saharan Africa. So I built one from the table up. All of the data is synthetic. It shows the method, and it does not measure real mortality.",
     research: [
-      "Gompertz (1825) and Makeham (1860) are the basis. Pure Gompertz models exponential mortality increase with age; Makeham adds a constant background hazard. For Sub-Saharan Africa, where the constant hazard is materially higher (malaria, road traffic, infectious disease), the Makeham term is essential. The original papers, rather than the textbook summaries, are where the second term's role becomes clear.",
-      "Cox (1972) Proportional Hazards is the survival-analysis standard. The C-index (concordance) is the equivalent of AUC. Industry-standard 'good' is above 0.7, 'excellent' above 0.8.",
-      "Klein & Moeschberger's 'Survival Analysis' is the reference for censoring and truncation handling. Most insurance data has both: right-censoring when a policy term ends, left-truncation for delayed entry.",
-      "Monte Carlo variance-reduction techniques (control variates, antithetic variables) stabilise VaR at 5,000 scenarios.",
-      "Sub-Saharan Africa health stats from the World Bank and WHO set the profile calibration: life expectancy distributions, mortality ratios by age band, leading causes of death.",
-      "COVID-era mortality data set the pandemic stress calibration. Sub-Saharan Africa's reported pandemic mortality was lower than other regions, with higher uncertainty bands.",
+      "Gompertz (1825) and Makeham (1860), for a hazard that rises with age and one that does not.",
+      "Cox (1972), for the effect of covariates on survival without assuming the shape of the baseline.",
+      "Standard actuarial texts on select mortality, multiple decrements and the equivalence principle."
     ],
     constraints: [
-      "No real African insurance data, most insurers don't share, and what's published is too aggregate to fit individual-level models.",
-      "Pandemic was recent. Any stress test had to take that seriously without overfitting to a one-time event.",
-      "Target: Cox PH C-index above 0.75 (industry good).",
-      "Actuarial work is regulated. Black-box ML does not pass review.",
+      "No experience data. Mortality, select factors and lapse rates are assumptions I chose, not estimates.",
+      "Every figure on the dashboard had to come from one seeded run that anyone can repeat.",
+      "Priced in US dollars at a flat 6%, which is simple and is not right for a Gambian book."
     ],
     decisions: [
       {
-        call: "Gompertz-Makeham, not just Gompertz.",
+        call: "Treat death and lapse as competing.",
         reason:
-          "Pure Gompertz models the exponential mortality increase with age. Makeham adds a constant background hazard rate, accidents, infectious disease, baseline causes that don't depend on age. For Sub-Saharan Africa, where the constant hazard is materially higher (malaria, road traffic), the Makeham term matters. Implemented via maximum likelihood with scipy.optimize rather than a canned package.",
+          "A policyholder who stops paying can no longer make a claim. In the pricing the two run against each other every year, so only 34.8% of the book is expected to reach the end of its term. In the survival analysis a lapse is a person who left alive, never a death."
       },
       {
-        call: "Cox Proportional Hazards via lifelines, not bespoke.",
+        call: "Give new policyholders lower mortality at first.",
         reason:
-          "Implementing Cox PH from scratch is a rabbit hole, Breslow ties, partial likelihood, baseline hazard estimation. lifelines is solid for the regression part. I implemented Gompertz-Makeham fitting myself, where the learning was, and used lifelines for Cox.",
+          "Someone who has just passed underwriting is healthier than the average person of the same age. A five-year select period starts at 45% of ultimate mortality and rises back to it. Ignoring this overstates claims in the early years, where most of the exposure is."
       },
       {
-        call: "Add age × risk-class interaction term to Cox PH.",
+        call: "Test the Cox model on policies it did not see, and test its assumption too.",
         reason:
-          "First Cox PH had C-index of 0.62, below industry standard. The marginal effect of being a smoker is different at age 25 vs age 65. Adding the interaction term (age × risk_class) jumped C-index to 0.77. Cox PH's proportional-hazards assumption is violated when interactions matter, and the low C-index is what surfaced it.",
+          "It is fitted on 70% of the policies and scored on the other 30%, where the concordance is 0.765. The proportional hazards assumption is checked for all five covariates. One of them, BMI, breaks it at p = 0.034, because it was generated as a threshold and entered as a straight line."
       },
       {
-        call: "Monte Carlo VaR with 5,000 scenarios + pandemic shock.",
+        call: "Show the price with and without lapses.",
         reason:
-          "VaR at 95% and 99% gives the insurer two budget constraints. Single-point projections are useless for capital reserves; only the tail matters. The pandemic scenario multiplies mortality by 1.8x to 3.5x, calibrated to COVID excess-mortality data. 5,000 scenarios is enough for a stable 99th-percentile VaR.",
-      },
-      {
-        call: "5,000 synthetic profiles calibrated to regional age distributions.",
-        reason:
-          "Same constraint as the credit scorecard, no real data. The profiles match Sub-Saharan Africa World Bank data on age, sex, and risk class. The model learns regional patterns, not American textbook ones. Real data would be better, and calibrated synthetic is the next best alternative.",
-      },
-      {
-        call: "Vectorise Monte Carlo in NumPy, not pandas.",
-        reason:
-          "First implementation looped over 5,000 scenarios in a pandas DataFrame. Took 4 minutes per run. Rewrote in NumPy with vectorised sampling. Same results, 30x faster, 8 seconds per run.",
-      },
-      {
-        call: "Mobile-first dashboard with responsive percentile cells.",
-        reason:
-          "Actuarial dashboards are usually desktop-first. The percentile table (P50, P75, P95, P99 of loss distribution) overflowed on phones. Rewrote each cell as a responsive grid with label-left and value-right on phone, full row on desktop (commits 3882545, b89e8c2).",
-      },
+          "Allowing for lapses makes the book 15.7% cheaper. If people keep their policies longer than assumed, it is underpriced. Both prices are reported side by side so the size of that bet can be seen."
+      }
     ],
     pivots: [
-      "First Cox PH had C-index of 0.62, below industry standard. Realised I'd left out interaction effects between age and risk class. Adding the interaction term jumped C-index to 0.77.",
-      "Monte Carlo initially ran in pandas. 4 minutes per run. Rewrote in NumPy with vectorised sampling. 8 seconds. Same results.",
-      "Pandemic stress factor was originally a single 2.5x multiplier across all ages. Realised the COVID excess-mortality data shows much higher concentration at older ages. Re-calibrated to age-band-specific multipliers: 1.5x at 30-50, 3.5x at 70+.",
-      "Survival curve plots had inconsistent y-axis ranges across risk groups, making them hard to compare. Standardised the y-axis range and added grid lines so the curves compare directly.",
+      "My first annuity factor assumed premiums would arrive for the whole term, whether or not the policyholder was alive or still on the books. That factor was too large, so the premium came out too small. Both sides of the sum are now weighted by the same chance of still being in force, and a test guards against the old mistake.",
+      "The stress table and the headline used to give two slightly different baselines, because each was its own random sample. The baseline row is now the baseline run itself."
     ],
     weaknesses: [
-      "I had not used scipy.optimize for MLE before this project. Spent a day learning the BFGS optimiser's quirks and how to set initial parameter estimates so it converges.",
-      "Censoring and truncation are subtle. My first survival fit ignored left-truncation (delayed entry into the risk pool), which biased the hazard rate downward. Re-read Klein & Moeschberger, fixed the entry-time handling.",
-      "Cox PH's proportional-hazards assumption is exactly that, an assumption. When violated, the model is wrong in subtle ways. Schoenfeld residuals are what surface a violation. I check them as part of every fit.",
-      "Variance reduction in Monte Carlo (control variates, antithetic variables) reduced the run time and stabilised the tail estimates once implemented.",
+      "I had not worked with multiple decrements before, and converting independent rates to dependent ones took a few attempts to get right.",
+      "I learned to test identities instead of today's numbers. The life table has to balance, and two competing decrements can never remove more than everyone."
     ],
     outcome: [
-      "Gompertz-Makeham mortality model fitted from scratch via MLE",
-      "Cox PH C-index 0.78 on a held-out 30 percent, 0.77 in-sample, with 0 of 5 covariates breaching proportional hazards",
-      "Kaplan-Meier curves with log-rank tests across risk groups",
-      "5,000-scenario Monte Carlo VaR (95%, 99%)",
-      "Pandemic stress test calibrated to COVID excess-mortality data",
-      "Age-band-specific shock multipliers",
-      "Vectorised NumPy implementation (8s for full Monte Carlo)",
-      "Live Next.js + Recharts mobile-responsive dashboard",
+      "10,000 synthetic policyholders with $493.7 million insured, priced from the life table up",
+      "Average gross premium of $306 a year",
+      "5,000 simulated five-year totals: mean claims of $6.04 million, and $8.19 million at the 1-in-200 level",
+      "Under 1.6 times the deaths, mean claims reach $9.59 million, above the baseline 1-in-200 capital",
+      "A seeded pipeline that has to reproduce the published results on every push",
+      "It can also load a real policy file, though deaths would still be simulated"
     ],
     regret:
-      "I'd add a reserves projection module: given current policies and the mortality model, what's the IBNR (incurred but not reported) estimate? I also need to add LGD and EAD analogues for life products (sum-assured at risk).",
+      "Deaths are simulated independently, so the tail is thinner than a real catastrophe would give. I would add dependence between lives, bands or a spline for BMI, and, if I ever had it, real experience data in place of my assumptions.",
     takeaway:
-      "Reading about Gompertz-Makeham explained the formula. Fitting it myself showed me why the second term matters.",
+      "The model that looked finished had a wrong premium in it. I found it by asking what each number had to equal, not by looking at the output."
   }
 };
 
 /**
- * Studies that no longer match their code, held back until rewritten.
- * life-insurance-risk claims fitted mortality, an interaction term and no
- * proportional-hazards breach; the repository has none of these.
+ * Studies that no longer match their code are listed here and held back until
+ * they are rewritten.
  */
-const OUT_OF_DATE = new Set(["life-insurance-risk"]);
+const OUT_OF_DATE = new Set<string>([]);
 
 /** Only studies for projects the site shows. */
 export const CASE_STUDIES: Record<string, CaseStudy> = Object.fromEntries(

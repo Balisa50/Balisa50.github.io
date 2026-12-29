@@ -7,7 +7,8 @@
  */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Github, FileText } from "lucide-react";
+import { Footer } from "@/components/Footer";
+import { Nav } from "@/components/Nav";
 
 export const metadata: Metadata = {
   title: "The Gambia in 2074: an independent population projection",
@@ -31,86 +32,67 @@ const SECTIONS = [
   ["bottom", "The bottom line"],
 ] as const;
 
+/** The charts were drawn for a dark ground, so they get one. */
 function Fig({ src, alt, caption }: { src: string; alt: string; caption: string }) {
   return (
-    <figure className="my-10">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${FIG}/${src}`} alt={alt} className="w-full" loading="lazy" />
-      <figcaption className="mt-3 max-w-[78ch] text-sm leading-relaxed text-text-secondary">{caption}</figcaption>
+    <figure className="my-12 lg:-mr-24 xl:-mr-40">
+      <div data-room="ink" className="p-4 sm:p-7">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${FIG}/${src}`} alt={alt} className="w-full" loading="lazy" />
+      </div>
+      <figcaption className="mt-3 max-w-[64ch] text-[1rem] leading-[1.5] text-text-faint">{caption}</figcaption>
     </figure>
   );
 }
 
 function H({ id, children }: { id: string; children: React.ReactNode }) {
-  return (
-    <h2 id={id} className="mt-16 scroll-mt-24 text-2xl font-semibold tracking-tight text-ink md:text-[1.75rem]">
-      {children}
-    </h2>
-  );
+  return <h2 id={id} className="display mt-20 scroll-mt-24 text-[clamp(1.75rem,3.4vw,2.75rem)] first:mt-0">{children}</h2>;
 }
 
 function P({ children }: { children: React.ReactNode }) {
-  return <p className="mt-4 max-w-[78ch] text-[17px] leading-[1.75] text-text-secondary md:text-[18.5px]">{children}</p>;
+  return <p className="ui mt-5 text-[1.125rem] leading-[1.65] text-text">{children}</p>;
 }
 
 export default function GambiaResearchArticle() {
   return (
-    <main className="relative min-h-screen bg-background text-text-primary">
-      <Link
-        href="/#projects"
-        className="fixed left-6 top-5 z-30 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-text-secondary transition hover:text-ink"
-      >
-        <ArrowLeft className="h-3 w-3" />
-        Back to work
-      </Link>
-
-      <div className="mx-auto max-w-[1280px] px-6 pb-28 pt-24 md:pt-28">
-        {/* Header, full width */}
-        <header className="border-b border-rule pb-10">
-          <p className="font-mono text-xs uppercase tracking-[0.32em] text-cyan/85">Research article</p>
-          <h1 className="mt-4 max-w-[18ch] text-balance text-[clamp(2.5rem,7vw,5rem)] font-semibold leading-[1.02] tracking-tight">
-            The Gambia in 2074
-          </h1>
-          <p className="mt-5 max-w-[60ch] text-pretty text-lg italic leading-relaxed text-text-secondary md:text-xl">
-            An independent projection for The Gambia, built on the 2024 census and the same
-            family of methods the UN applies. It lands about 13% below the official
-            figure by 2074. The code and inputs are open, so the numbers can be checked.
+    <>
+    <Nav />
+    <main id="main" data-room="light">
+      <header data-room="ink">
+        <div className="mx-auto w-full max-w-shell px-5 pb-16 pt-14 sm:px-10 sm:pb-24 sm:pt-20">
+          <h1 className="display text-[clamp(2.75rem,9.5vw,9rem)]">The Gambia in 2074</h1>
+          <p className="ui mt-7 max-w-[44ch] text-[clamp(1.25rem,2vw,1.75rem)] font-medium leading-[1.3] text-text">
+            An independent projection for The Gambia, built on the 2024 census and the same family of methods the UN
+            applies. It lands about 13% below the official figure by 2074. The code and inputs are open, so the numbers
+            can be checked.
           </p>
-          <p className="mt-6 font-mono text-xs uppercase tracking-wider text-text-secondary">
-            Abdoulie Balisa · June 2026 · 12-minute read
-          </p>
-        </header>
+          <p className="ui mt-6 text-[1rem] text-text-secondary">Abdoulie Balisa, June 2026, a 12-minute read</p>
+          <dl className="mt-14 grid grid-cols-1 gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { v: "4.66m", l: "people by 2074, with a 95% range of 4.35 to 4.98 million" },
+              { v: "13%", l: "below the UN's current figure" },
+              { v: "77 to 49", l: "the fall in the dependency ratio" },
+              { v: "1%", l: "from the UN projection when given the same inputs" }
+            ].map((s) => (
+              <div key={s.l} className="flex flex-col-reverse justify-end border-t-2 border-ink pt-3">
+                <dt className="mt-1 max-w-[26ch] text-[1.0625rem] leading-snug text-text-secondary">{s.l}</dt>
+                <dd className="num text-[2.25rem] font-semibold leading-none text-ink">{s.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </header>
 
-        {/* Key numbers, full-width strip */}
-        <dl className="grid grid-cols-2 gap-y-7 border-b border-rule py-9 md:grid-cols-4 md:gap-0 md:divide-x md:divide-white/10">
-          {[
-            { v: "4.66M", l: "people by 2074 (range 4.35 to 4.98M)" },
-            { v: "13%", l: "lower than the UN's current figure" },
-            { v: "77 to 49", l: "the dependency ratio falls" },
-            { v: "1%", l: "agreement with the UN projection when given the same inputs" },
-          ].map((s, i) => (
-            <div key={s.l} className={i === 0 ? "md:pr-7" : "md:px-7 md:last:pr-0"}>
-              <dt className="font-mono text-3xl font-semibold tabular-nums text-ink md:text-4xl">{s.v}</dt>
-              <dd className="mt-1.5 text-[11px] uppercase leading-snug tracking-wider text-text-secondary">{s.l}</dd>
-            </div>
-          ))}
-        </dl>
-
-        {/* Body: sticky contents rail + main column */}
-        <div className="mt-4 lg:grid lg:grid-cols-[190px_minmax(0,78ch)] lg:justify-center lg:gap-16">
+      <div className="mx-auto w-full max-w-shell px-5 pb-28 pt-14 sm:px-10 sm:pt-20">
+        <div className="lg:grid lg:grid-cols-[13rem_minmax(0,46rem)] lg:gap-20 xl:gap-32">
           <nav aria-label="Contents" className="hidden lg:block">
-            <div className="sticky top-24">
-              <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-text-secondary">Contents</p>
-              <ol className="mt-4 space-y-2.5">
-                {SECTIONS.map(([id, label], i) => (
-                  <li key={id}>
-                    <a href={`#${id}`} className="block text-[13px] leading-snug text-text-secondary transition hover:text-cyan">
-                      <span className="font-mono text-text-faint">{String(i + 1).padStart(2, "0")}</span> {label}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <ol className="sticky top-28">
+              {SECTIONS.map(([id, label]) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="ui block border-l-2 border-rule py-1.5 pl-4 text-[1rem] leading-snug text-text-secondary transition-colors hover:border-here hover:text-ink">{label}</a>
+                </li>
+              ))}
+            </ol>
           </nav>
 
           <article className="min-w-0">
@@ -132,10 +114,9 @@ export default function GambiaResearchArticle() {
 
             <H id="data">The numbers we actually have</H>
             <P>
-              Here is the hard part. The Gambia does not have a working system for registering deaths.
-              Most people who die are never recorded, so there is no national record of who dies at what
-              age, year after year. That record is exactly what you need to forecast mortality, and it is
-              the reason The Gambia does not appear in the Human Mortality Database, the dataset
+              Here is the hard part. Death registration in The Gambia is still incomplete, so there is no full
+              national record of who dies at what age, year after year. That record is exactly what you need to
+              forecast mortality, and without it The Gambia does not appear in the Human Mortality Database, the dataset
               researchers normally reach for.
             </P>
             <P>
@@ -287,19 +268,21 @@ export default function GambiaResearchArticle() {
             </P>
 
             <nav className="mt-16 flex flex-col gap-4 border-t border-rule pt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
-              <a href={REPO} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.2em] text-text-secondary transition hover:text-ink">
-                <Github className="h-3.5 w-3.5" /> Code and data
+              <a href={REPO} target="_blank" rel="noreferrer noopener" className="link">
+                Code and data
               </a>
-              <a href={`${REPO}/blob/main/reports/research-report.md`} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.2em] text-text-secondary transition hover:text-ink">
-                <FileText className="h-3.5 w-3.5" /> Full technical report
+              <a href={`${REPO}/blob/main/reports/research-report.md`} target="_blank" rel="noreferrer noopener" className="link">
+                Full technical report
               </a>
-              <Link href="/projects/gambia-population-projection" className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.2em] text-text-secondary transition hover:text-ink">
-                <FileText className="h-3.5 w-3.5" /> How I built it
+              <Link href="/case-studies/gambia-population-projection/" className="link">
+                How I built it
               </Link>
             </nav>
           </article>
         </div>
       </div>
     </main>
+    <Footer />
+    </>
   );
 }

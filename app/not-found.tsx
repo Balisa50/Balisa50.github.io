@@ -1,25 +1,18 @@
 import Link from "next/link";
+import { Nav } from "@/components/Nav";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-[100svh] items-center justify-center px-6">
-      <div className="max-w-lg text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan">
-          404 · not found
-        </p>
-        <h1 className="mt-4 text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-tight tracking-tight">
-          This page isn&apos;t here.
-        </h1>
-        <p className="mt-4 text-text-secondary">
-          It may have been a draft that never shipped, or a link that moved.
-        </p>
-        <Link
-          href="/"
-          className="mt-8 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-cyan px-6 py-3 text-sm font-medium text-background shadow-glow-cyan transition hover:shadow-glow-cyan-lg"
-        >
-          ← Back home
-        </Link>
-      </div>
-    </main>
+    <div data-room="ink" className="flex min-h-dvh flex-col">
+      <Nav />
+      <main id="main" className="mx-auto flex w-full max-w-shell flex-1 flex-col justify-center px-5 py-20 sm:px-10">
+        <h1 className="display text-[clamp(2.75rem,8.4vw,8rem)]">This page is outside the interval.</h1>
+        <p className="prose-body measure mt-6 text-text-secondary">The link may have moved, or it never led anywhere.</p>
+        <div className="mt-6 flex flex-wrap gap-x-7">
+          <Link href="/" className="link">Go to the start</Link>
+          <Link href="/work" className="link">See the work</Link>
+        </div>
+      </main>
+    </div>
   );
 }

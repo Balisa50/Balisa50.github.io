@@ -1,291 +1,236 @@
 /**
- * Shared renderer for a generated case study.
+ * A case study, laid out as a sequence of wide bands instead of a column of
+ * prose. The project's own visual comes straight after the title; the system
+ * can be taken apart; each decision puts the call next to its reason; and what
+ * broke gets a section of its own ground.
  *
- * `standalone` decides the chrome at build time (no client detection needed):
- * - false → full page with "Back to work", live/repo/article buttons, and the
- *   bottom "All projects" nav. Used by /projects/[slug].
- * - true  → a clean, shareable artifact: title + content + a minimal credit
- *   footer, nothing that links back into the portfolio. Used by
- *   /case-studies/[slug].
+ * `standalone` pages carry their own navigation so they can be shared alone.
  */
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Github, ExternalLink, Linkedin, BookOpen, Lock } from "lucide-react";
-import type { Project } from "@/lib/projects";
-import { PROFILE } from "@/lib/projects";
-import type { CaseStudy, Decision, Why } from "@/lib/case-studies";
-import { architectureFor, type Drawing } from "@/lib/architecture";
+import { Cover } from "@/components/Cover";
 import { Drawn } from "@/components/BalisaDrawings";
+import { Footer } from "@/components/Footer";
 import { Mermaid } from "@/components/Mermaid";
+import { StudyNav } from "@/components/StudyNav";
+import { Showpiece } from "@/components/viz/Showpiece";
+import { SystemMap } from "@/components/viz/SystemMap";
+import { architectureFor, type Drawing } from "@/lib/architecture";
+import { CASE_STUDIES, type CaseStudy, type Decision, type Why } from "@/lib/case-studies";
+import { PROJECTS, type Project } from "@/lib/projects";
+import { ROOMS } from "@/lib/rooms";
+import { SYSTEMS } from "@/lib/systems";
 
-
-export function CaseStudyView({
-  project,
-  study,
-  standalone,
-}: {
-  project: Project;
-  study: CaseStudy;
-  standalone: boolean;
-}) {
-  // A diagram exists for most projects, not all. The section and its contents
-  // entry are both gated on it rather than rendering an empty heading.
-  const arch = architectureFor(project.slug);
-
-  // Contents rail: only list sections that actually render.
-  const toc: Array<[string, string]> = [
-    ["problem", "The problem"],
-    ...(study.why ? ([["why", "Why it matters"]] as Array<[string, string]>) : []),
-    ["outcome", "What it does today"],
-    ...(arch ? ([["architecture", "Architecture"]] as Array<[string, string]>) : []),
-    ["constraints", "Constraints"],
-    ["decisions", "Decisions"],
-    ...(study.pivots.length ? ([["pivots", "What broke"]] as Array<[string, string]>) : []),
-    ...(study.weaknesses.length ? ([["weaknesses", "What I didn't know"]] as Array<[string, string]>) : []),
-    ["next", "What's next"],
-    ["takeaway", "What I learned"],
-  ];
-
-  const no = (id: string) => String(toc.findIndex(([x]) => x === id) + 1).padStart(2, "0");
-
-  return (
-    <main className="relative min-h-screen bg-background text-text-primary">
-      {!standalone && (
-        <Link
-          href="/#projects"
-          className="absolute left-6 top-5 z-30 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-text-secondary transition hover:text-ink"
-        >
-          <ArrowLeft className="h-3 w-3" />
-          Back to work
-        </Link>
-      )}
-
-      <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 pb-24 pt-24 md:pt-28">
-        {/* Header, full width */}
-        <header className="border-b border-rule pb-10">
-          <p className="font-mono text-xs uppercase tracking-[0.32em] text-cyan/85">
-            Case study
-          </p>
-          <h1 className="mt-4 max-w-[20ch] text-balance text-[clamp(2.25rem,6vw,4.25rem)] font-semibold leading-[1.04] tracking-tight">
-            {project.title}
-          </h1>
-          <p className="mt-4 max-w-[60ch] text-pretty text-lg italic text-text-secondary">
-            {project.tagline}
-          </p>
-
-          <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-1.5">
-            {project.tech.map((t) => (
-              <li key={t} className="font-mono text-[11px] uppercase tracking-wider text-text-secondary">
-                {t}
-              </li>
-            ))}
-          </ul>
-
-          {!standalone && (
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-              {project.demo && (
-                <a href={project.demo} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] text-cyan transition hover:text-ink">
-                  <ExternalLink className="h-3.5 w-3.5" /> Open the live app
-                </a>
-              )}
-              {project.github && !project.codePrivate && (
-                <a href={project.github} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] text-text-secondary transition hover:text-ink">
-                  <Github className="h-3.5 w-3.5" /> Source on GitHub
-                </a>
-              )}
-              {project.codePrivate && (
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] text-text-secondary opacity-70">
-                  <Lock className="h-3.5 w-3.5" /> Source private
-                </span>
-              )}
-              {project.articleUrl && (
-                <a href={project.articleUrl} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] text-text-secondary transition hover:text-ink">
-                  <ExternalLink className="h-3.5 w-3.5" /> Read the article
-                </a>
-              )}
-            </div>
-          )}
-        </header>
-
-        {/* Body: sticky contents rail + main column */}
-        <div className="mt-4 lg:grid lg:grid-cols-[190px_minmax(0,78ch)] lg:justify-center lg:gap-16">
-          <nav aria-label="Contents" className="hidden lg:block">
-            <div className="sticky top-24">
-              <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-text-secondary">Contents</p>
-              <ol className="mt-4 space-y-2.5">
-                {toc.map(([id, label], i) => (
-                  <li key={id}>
-                    <a href={`#${id}`} className="block text-[13px] leading-snug text-text-secondary transition hover:text-cyan">
-                      <span className="font-mono text-text-faint">{String(i + 1).padStart(2, "0")}</span> {label}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </nav>
-
-          <article className="min-w-0">
-            <Section id="problem" label={no("problem")} title="The problem">
-              <p className="max-w-[78ch] text-pretty text-[17px] leading-relaxed text-text-secondary md:text-[18.5px]">
-                {study.problem}
-              </p>
-            </Section>
-
-            {study.why && (
-              <Section id="why" label={no("why")} title="Why it matters, and what it does better">
-                <p className="max-w-[78ch] text-pretty text-[17px] leading-relaxed text-text-secondary md:text-[18.5px]">
-                  {study.why.need}
-                </p>
-                <Comparison {...study.why.compare} />
-                <p className="mt-4 max-w-[78ch] text-[14px] leading-relaxed text-text-secondary">{study.why.note}</p>
-              </Section>
-            )}
-
-            <Section id="outcome" label={no("outcome")} title="What it does today">
-              <ul className="max-w-[78ch] space-y-2">
-                {study.outcome.map((o, i) => (
-                  <li key={i} className="flex gap-3 text-base leading-relaxed text-text-secondary">
-                    <span className="mt-2 inline-block h-1 w-3 shrink-0 rounded-full bg-cyan/80" />
-                    <span>{o}</span>
-                  </li>
-                ))}
-              </ul>
-            </Section>
-
-            {arch && (
-              <Section id="architecture" label={no("architecture")} title="How it fits together">
-                <Picture drawing={arch} />
-                {arch.more?.map((d) => (
-                  <div key={d.title} className="mt-12">
-                    <h3 className="text-lg font-semibold leading-snug text-ink md:text-xl">{d.title}</h3>
-                    <Picture drawing={d} />
-                  </div>
-                ))}
-                {arch.log && (
-                  <div className="mt-12">
-                    <h3 className="text-lg font-semibold leading-snug text-ink md:text-xl">{arch.log.title}</h3>
-                    <figure className="my-6">
-                      <pre
-                        tabIndex={0}
-                        className="overflow-x-auto border-y border-rule bg-white px-4 py-5 font-mono text-[12.5px] leading-relaxed text-text-primary"
-                      >
-                        {arch.log.lines.join("\n")}
-                      </pre>
-                      <figcaption className="mt-3 text-[13px] leading-relaxed text-text-secondary">{arch.log.caption}</figcaption>
-                    </figure>
-                  </div>
-                )}
-              </Section>
-            )}
-
-            <Section id="constraints" label={no("constraints")} title="What I couldn't do">
-              <ul className="max-w-[78ch] space-y-2">
-                {study.constraints.map((c, i) => (
-                  <li key={i} className="flex gap-3 text-base leading-relaxed text-text-secondary">
-                    <span className="mt-2 inline-block h-1 w-3 shrink-0 rounded-full bg-cyan/60" />
-                    <span>{c}</span>
-                  </li>
-                ))}
-              </ul>
-            </Section>
-
-            <Section id="decisions" label={no("decisions")} title="The decisions that shaped it">
-              <Decisions items={study.decisions.slice(0, SHOWN)} from={0} />
-              {study.decisions.length > SHOWN && (
-                <details className="mt-7 max-w-[78ch]">
-                  <summary className="cursor-pointer text-base font-semibold text-ink">
-                    {study.decisions.length - SHOWN} more {study.decisions.length - SHOWN === 1 ? "decision" : "decisions"}
-                  </summary>
-                  <div className="mt-7">
-                    <Decisions items={study.decisions.slice(SHOWN)} from={SHOWN} />
-                  </div>
-                </details>
-              )}
-            </Section>
-
-            {study.pivots.length > 0 && (
-              <Section id="pivots" label={no("pivots")} title="What broke and how I changed course">
-                <ul className="max-w-[78ch] space-y-4">
-                  {study.pivots.map((p, i) => (
-                    <li key={i} className="border-l-2 border-pink/40 py-1 pl-5 text-[15px] leading-relaxed text-text-secondary">
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </Section>
-            )}
-
-            {study.weaknesses.length > 0 && (
-              <Section id="weaknesses" label={no("weaknesses")} title="What I didn't know, and how I learned">
-                <ul className="max-w-[78ch] space-y-4">
-                  {study.weaknesses.map((w, i) => (
-                    <li key={i} className="border-l-2 border-violet-400/40 py-1 pl-5 text-[15px] leading-relaxed text-text-secondary">
-                      {w}
-                    </li>
-                  ))}
-                </ul>
-              </Section>
-            )}
-
-            <Section id="next" label={no("next")} title="What's next">
-              <p className="max-w-[78ch] text-pretty text-[17px] leading-relaxed text-text-secondary md:text-[18.5px]">
-                {study.regret}
-              </p>
-            </Section>
-
-            <details id="research" className="mt-14 max-w-[78ch] scroll-mt-24 border-y border-rule py-4">
-              <summary className="cursor-pointer text-base font-semibold text-ink">Sources and background reading</summary>
-              <div className="mt-4">
-              <ul className="space-y-3">
-                {study.research.map((r, i) => (
-                  <li key={i} className="flex gap-3 text-[15px] leading-relaxed text-text-secondary">
-                    <span className="mt-2 inline-block h-1 w-3 shrink-0 rounded-full bg-violet-400/60" />
-                    <span>{r}</span>
-                  </li>
-                ))}
-              </ul>
-              </div>
-            </details>
-
-            <section id="takeaway" className="mt-16 scroll-mt-24 border-l-2 border-cyan/40 pl-6 md:pl-8">
-              <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-cyan/85">What I learned</p>
-              <p className="mt-3 max-w-[60ch] text-balance text-xl font-medium leading-snug text-ink md:text-2xl">
-                {study.takeaway}
-              </p>
-            </section>
-
-            {!standalone && (
-              <nav className="mt-16 flex flex-col gap-3 border-t border-rule pt-8 sm:flex-row sm:items-center sm:justify-between">
-                <Link href="/#projects" className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.22em] text-text-secondary transition hover:text-ink">
-                  <ArrowLeft className="h-3 w-3" /> All projects
-                </Link>
-                <Link href="/#contact" className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.22em] text-text-secondary transition hover:text-ink">
-                  Talk to me about this <ArrowRight className="h-3 w-3" />
-                </Link>
-              </nav>
-            )}
-          </article>
-        </div>
-      </div>
-
-      {standalone && <StandaloneCredit />}
-    </main>
-  );
-}
+/** The election chart was drawn for a light ground; the rest sit on black. */
+const GROUND: Record<string, string> = { "election-night": "light" };
+const ORDER = ["gambia-population-projection", "election-night", "gambia-legal-aid", "nova", "ayat", "life-insurance-risk"];
 
 /** Long studies open with the main decisions; the rest are one click away. */
 const SHOWN = 4;
+const WRAP = "mx-auto w-full max-w-shell px-5 sm:px-10";
 
-function Decisions({ items, from }: { items: Decision[]; from: number }) {
+export function CaseStudyView({ project, study }: { project: Project; study: CaseStudy; standalone: boolean }) {
+  const slug = project.slug;
+  const room = GROUND[slug] ?? "ink";
+  const arch = architectureFor(slug);
+  const system = SYSTEMS[slug];
+  const facts = ROOMS[slug];
+  const order = ORDER.filter((s) => CASE_STUDIES[s]);
+  const next = PROJECTS.find((p) => p.slug === order[(order.indexOf(slug) + 1) % order.length])!;
+
+  const stops: [string, string][] = [
+    ["problem", "Problem"],
+    ["outcome", "Today"],
+    ...(system || arch ? ([["architecture", "System"]] as [string, string][]) : []),
+    ["decisions", "Decisions"],
+    ...(study.pivots.length ? ([["pivots", "What broke"]] as [string, string][]) : []),
+    ["takeaway", "What I learned"]
+  ];
+
   return (
-    <ol className="max-w-[78ch] space-y-7">
-      {items.map((d, i) => (
-        <li key={i} className="border-l-2 border-cyan/25 pl-5 md:pl-6">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-cyan/85">
-            Decision {String(from + i + 1).padStart(2, "0")}
-          </p>
-          <h3 className="mt-1.5 text-lg font-semibold leading-snug text-ink md:text-xl">{d.call}</h3>
-          <p className="mt-3 text-[15px] leading-relaxed text-text-secondary">{d.reason}</p>
+    <div className="ui">
+      <StudyNav title={project.title} stops={stops} />
+      <main id="main">
+        <header id="top" className="-mt-14">
+          <Cover slug={slug} as="h1" links={false} />
+        </header>
+
+        <section id="problem" data-room="ink" className="scroll-mt-14">
+          <div className={`${WRAP} py-20 sm:py-28`}>
+            <h2 className="text-[1.125rem] text-text-secondary">The problem</h2>
+            <p className="mt-6 max-w-[34em] text-[clamp(1.375rem,2.35vw,2.125rem)] font-medium leading-[1.34] tracking-[-0.028em] text-ink">{study.problem}</p>
+          </div>
+        </section>
+
+        <section data-room={room} aria-label="Try it">
+          <div className={slug === "ayat" ? "pb-20" : `${WRAP} py-20 sm:py-28`}><Showpiece slug={slug} /></div>
+        </section>
+
+        {study.why && (
+          <section id="why" data-room="light">
+            <div className={`${WRAP} pt-20 sm:pt-28`}>
+              <Split title="What it does better" lead={study.why.need} />
+              <Comparison {...study.why.compare} />
+              <p className="mt-5 max-w-[60ch] text-[1rem] leading-[1.5] text-text-faint">{study.why.note}</p>
+            </div>
+          </section>
+        )}
+
+        <section id="outcome" data-room="light" className="scroll-mt-14">
+          <div className={`${WRAP} py-20 sm:py-28`}>
+            <H2>What it does today</H2>
+            <ul className="mt-10 grid grid-cols-1 gap-x-14 border-t border-ink md:grid-cols-2">
+              {study.outcome.map((t) => (
+                <li key={t} className="border-b border-rule py-5 text-[1.125rem] leading-[1.45] text-text">{t}</li>
+              ))}
+            </ul>
+            {facts && (
+              <p className="mt-10 max-w-[52ch] text-[1.125rem] leading-[1.5] text-text-secondary">
+                <strong className="font-medium text-ink">Where it falls short. </strong>{facts.limit}
+              </p>
+            )}
+          </div>
+        </section>
+
+        {(system || arch) && (
+          <section id="architecture" data-room="light" className="scroll-mt-14">
+            <div className={`${WRAP} py-20 sm:py-28`}>
+              <Split title="How it fits together" lead={arch?.caption ?? ""} />
+              <div className="mt-14">{system ? <SystemMap system={system} /> : arch && <Picture drawing={arch} />}</div>
+              {arch?.more?.map((d) => (
+                <div key={d.title} className="mt-16">
+                  <h3 className="text-[1.5rem] font-medium leading-snug text-ink">{d.title}</h3>
+                  <Picture drawing={d} />
+                </div>
+              ))}
+              {arch?.log && (
+                <div className="mt-16">
+                  <h3 className="text-[1.5rem] font-medium leading-snug text-ink">{arch.log.title}</h3>
+                  <figure className="my-6">
+                    <pre data-room="ink" tabIndex={0} className="data overflow-x-auto px-5 py-6 text-[0.9375rem] leading-relaxed">{arch.log.lines.join("\n")}</pre>
+                    <figcaption className="mt-3 text-[1rem] text-text-faint">{arch.log.caption}</figcaption>
+                  </figure>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        <section id="decisions" data-room="light" className="scroll-mt-14">
+          <div className={`${WRAP} py-20 sm:py-28`}>
+            <H2>The decisions that shaped it</H2>
+            <Decisions items={study.decisions.slice(0, SHOWN)} />
+            {study.decisions.length > SHOWN && (
+              <details>
+                <summary className="link mt-6 cursor-pointer list-none">
+                  {study.decisions.length - SHOWN} more {study.decisions.length - SHOWN === 1 ? "decision" : "decisions"}
+                </summary>
+                <Decisions items={study.decisions.slice(SHOWN)} />
+              </details>
+            )}
+            {study.constraints.length > 0 && (
+              <div className="mt-20 grid grid-cols-1 gap-x-14 gap-y-6 lg:grid-cols-12">
+                <h3 className="text-[1.5rem] font-medium leading-tight text-ink lg:col-span-4">What I had to work within</h3>
+                <ul className="lg:col-span-8">
+                  {study.constraints.map((t) => (
+                    <li key={t} className="border-b border-rule py-4 text-[1.125rem] leading-[1.45] text-text-secondary first:pt-0">{t}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {study.pivots.length > 0 && (
+          <section id="pivots" data-room="ink" className="scroll-mt-14">
+            <div className={`${WRAP} py-20 sm:py-28`}>
+              <H2>What broke, and what I changed</H2>
+              <ol className="mt-12 grid grid-cols-1 gap-x-14 gap-y-12 lg:grid-cols-2">
+                {study.pivots.map((t) => {
+                  const [head, ...rest] = t.split(/(?<=[.!?])\s+/);
+                  return (
+                    <li key={t} className="border-t border-rule-strong pt-5">
+                      <p className="text-[clamp(1.25rem,1.7vw,1.5rem)] font-medium leading-[1.28] text-ink">{head}</p>
+                      {rest.length > 0 && <p className="mt-3 text-[1.0625rem] leading-[1.55] text-text-secondary">{rest.join(" ")}</p>}
+                    </li>
+                  );
+                })}
+              </ol>
+              {study.weaknesses.length > 0 && (
+                <div className="mt-20 grid grid-cols-1 gap-x-14 gap-y-6 lg:grid-cols-12">
+                  <h3 className="text-[1.5rem] font-medium leading-tight text-ink lg:col-span-4">What I did not know at the start</h3>
+                  <ul className="lg:col-span-8">
+                    {study.weaknesses.map((t) => (
+                      <li key={t} className="border-b border-rule py-4 text-[1.125rem] leading-[1.5] text-text-secondary first:pt-0">{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        <section id="takeaway" data-room="ink" className="scroll-mt-14">
+          <div className={`${WRAP} py-20 sm:py-32`}>
+            <h2 className="text-[1.25rem] font-medium text-ink">What I learned</h2>
+            <p className="mt-6 max-w-[26em] text-[clamp(1.625rem,3.4vw,3.125rem)] font-medium leading-[1.18] tracking-[-0.018em] text-ink">{study.takeaway}</p>
+            <div className="mt-16 grid grid-cols-1 gap-x-14 gap-y-10 border-t border-ink pt-6 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <h3 className="text-[1.25rem] font-medium text-ink">What I would do next</h3>
+                <p className="mt-3 text-[1.125rem] leading-[1.55] text-text">{study.regret}</p>
+              </div>
+              <div className="lg:col-span-5">
+                <h3 className="text-[1.25rem] font-medium text-ink">Built with</h3>
+                <p className="mt-3 text-[1.125rem] leading-[1.55] text-text">{project.tech.join(", ")}</p>
+                <details className="mt-4">
+                  <summary className="link cursor-pointer list-none">Sources and reading</summary>
+                  <ul className="mt-2">
+                    {study.research.map((t) => (
+                      <li key={t} className="border-b border-rule py-3 text-[1.0625rem] leading-[1.5] text-text-secondary">{t}</li>
+                    ))}
+                  </ul>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <Link href={`/case-studies/${next.slug}/`} data-room="ink" className="group relative block overflow-hidden">
+          <Image src={`/img/${next.slug}.jpg`} alt="" width={1760} height={1100} sizes="100vw" className="absolute inset-0 h-full w-full object-cover opacity-70 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.03] group-hover:opacity-100" />
+          <span className="cover-shade" aria-hidden="true" />
+          <span className={`${WRAP} relative block pb-14 pt-56 sm:pt-80`}>
+            <span className="block text-[1.125rem] text-text">Next case study</span>
+            <span className="display mt-3 block text-[clamp(2.75rem,7.5vw,7rem)]">{next.title}</span>
+          </span>
+        </Link>
+      </main>
+      <Footer bare />
+    </div>
+  );
+}
+
+function H2({ children }: { children: React.ReactNode }) {
+  return <h2 className="display settle text-[clamp(2rem,4.8vw,4.25rem)]">{children}</h2>;
+}
+
+function Split({ title, lead }: { title: string; lead: string }) {
+  return (
+    <div className="grid grid-cols-1 items-end gap-x-14 gap-y-5 lg:grid-cols-12">
+      <div className="lg:col-span-7"><H2>{title}</H2></div>
+      <p className="text-[1.125rem] leading-[1.5] text-text-secondary lg:col-span-5">{lead}</p>
+    </div>
+  );
+}
+
+/** The call on the left, the reason on the right, so the calls can be read alone. */
+function Decisions({ items }: { items: Decision[] }) {
+  return (
+    <ol className="mt-10 border-t border-ink">
+      {items.map((d) => (
+        <li key={d.call} className="grid grid-cols-1 gap-x-14 gap-y-3 border-b border-rule py-9 lg:grid-cols-12">
+          <h3 className="text-[clamp(1.375rem,2.1vw,1.875rem)] font-medium leading-[1.16] tracking-[-0.012em] text-ink lg:col-span-5">{d.call}</h3>
+          <p className="max-w-[62ch] text-[1.125rem] leading-[1.55] text-text-secondary lg:col-span-7">{d.reason}</p>
         </li>
       ))}
     </ol>
@@ -295,24 +240,24 @@ function Decisions({ items, from }: { items: Decision[]; from: number }) {
 /** A table on a wide screen; on a phone each row becomes a short labelled block. */
 function Comparison({ headers, rows }: Why["compare"]) {
   return (
-    <table className="mt-8 block w-full text-left text-[15px] leading-relaxed md:table">
+    <table className="mt-8 block w-full text-left ui text-[1.125rem] leading-[1.45] md:table">
       <thead className="hidden md:table-header-group">
         <tr className="border-b border-ink">
           {headers.map((h) => (
-            <th key={h} scope="col" className="w-1/3 py-3 pr-6 align-bottom font-semibold text-ink">{h}</th>
+            <th key={h} scope="col" className="w-1/3 py-4 text-[1.125rem] pr-6 align-bottom ui font-medium text-ink">{h}</th>
           ))}
         </tr>
       </thead>
       <tbody className="block md:table-row-group">
         {rows.map(([what, before, now]) => (
           <tr key={what} className="block border-b border-rule py-4 md:table-row md:py-0">
-            <th scope="row" className="block font-semibold text-ink md:table-cell md:py-4 md:pr-6 md:align-top">{what}</th>
-            <td className="mt-2 block text-text-secondary md:table-cell md:py-4 md:pr-6 md:align-top">
-              <span className="block text-[13px] font-semibold text-ink md:hidden">{headers[1]}</span>
+            <th scope="row" className="ui block font-medium text-ink md:table-cell md:py-5 md:pr-10 md:align-top">{what}</th>
+            <td className="mt-2 block text-text-secondary md:table-cell md:py-5 md:pr-10 md:align-top">
+              <span className="block ui text-[0.9375rem] font-medium text-ink md:hidden">{headers[1]}</span>
               {before}
             </td>
-            <td className="mt-2 block text-ink md:table-cell md:py-4 md:align-top">
-              <span className="block text-[13px] font-semibold text-ink md:hidden">{headers[2]}</span>
+            <td className="mt-2 block text-ink md:table-cell md:py-5 md:align-top">
+              <span className="block ui text-[0.9375rem] font-medium text-ink md:hidden">{headers[2]}</span>
               {now}
             </td>
           </tr>
@@ -325,49 +270,4 @@ function Comparison({ headers, rows }: Why["compare"]) {
 function Picture({ drawing }: { drawing: Drawing }) {
   if (drawing.drawn) return <Drawn name={drawing.drawn} caption={drawing.caption} />;
   return drawing.chart ? <Mermaid chart={drawing.chart} caption={drawing.caption} /> : null;
-}
-
-function Section({
-  id,
-  label,
-  title,
-  children,
-}: {
-  id: string;
-  label: string;
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section id={id} className="mt-14 scroll-mt-24 first:mt-0">
-      <header className="mb-5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-cyan/85">{label}</p>
-        <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-ink md:text-3xl">{title}</h2>
-      </header>
-      {children}
-    </section>
-  );
-}
-
-/** Minimal credit + socials for standalone share pages. No links back into the portfolio nav. */
-export function StandaloneCredit() {
-  const link =
-    "inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-text-secondary transition hover:text-cyan";
-  return (
-    <footer className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 pb-20">
-      <div className="border-t border-rule pt-8 text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-text-secondary">
-          Built by <span className="text-ink">{PROFILE.name}</span>
-        </p>
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer noopener" className={link}>
-            <Linkedin className="h-3.5 w-3.5" aria-hidden="true" /> LinkedIn
-          </a>
-          <a href={PROFILE.github} target="_blank" rel="noreferrer noopener" className={link}>
-            <Github className="h-3.5 w-3.5" aria-hidden="true" /> GitHub
-          </a>
-        </div>
-      </div>
-    </footer>
-  );
 }
