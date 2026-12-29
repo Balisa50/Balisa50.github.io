@@ -13,10 +13,8 @@ export function QuoteCheck() {
   const [full, setFull] = useState(false);
   return (
     <figure>
-      <figcaption className="ui text-[1.0625rem] font-medium text-text-secondary">
-        Someone asks: &ldquo;I was born abroad to a Gambian father. Am I a citizen?&rdquo;
-      </figcaption>
-      <blockquote className="mt-6 text-[clamp(1.5rem,3.3vw,3rem)] leading-[1.28] text-ink">
+      <figcaption className="sr-only">Section 10 of the 1997 Constitution, as the app quoted it</figcaption>
+      <blockquote className="text-[clamp(1.5rem,3.3vw,3rem)] leading-[1.28] text-ink">
         &ldquo;<mark className="bg-elsewhere box-decoration-clone px-1.5 text-background">shall be a citizen of The Gambia by descent if at the time of his or her birth either of his or her parents is a citizen of The Gambia</mark>{" "}
         <span className={`box-decoration-clone px-1.5 transition-[background-size,color] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] [background-image:linear-gradient(rgb(var(--here)),rgb(var(--here)))] [background-repeat:no-repeat] ${full ? "text-background [background-size:100%_100%]" : "text-text-faint [background-size:0%_100%]"}`}>
           otherwise than by virtue of this section

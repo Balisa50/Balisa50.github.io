@@ -18,7 +18,7 @@ const PAPERS = [
   {
     year: "2026",
     title: "Reconstructed mortality series understate forecast uncertainty: evidence from The Gambia and thirty countries",
-    summary: "Median innovation standard deviation is 2.95 where civil registration is complete and 1.02 where it is not (Mann-Whitney p < 0.0001), which accounts for prediction intervals three to five years wide against the United Nations' twenty."
+    summary: "Median innovation standard deviation is 2.95 where civil registration is complete and 1.02 where it is not (Mann-Whitney p < 0.0001), which accounts for prediction intervals two to five years wide against the United Nations' twenty."
   }
 ];
 

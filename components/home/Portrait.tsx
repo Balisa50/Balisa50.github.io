@@ -72,8 +72,8 @@ void main(){
 type Scene = "home" | "about" | "contact";
 interface Light { mode: number; at: (aspect: number, wide: boolean) => [number, number, number]; power: number; rim: number; face: number; lift: number; side: number }
 const SCENES: Record<Scene, Light> = {
-  // One lamp, black and white, half the face left in the dark. The lamp follows the pointer slowly.
-  home: { mode: 1, at: (a, wide) => (wide ? [-a * 0.5, -0.06, Math.min(0.98, a * 0.56)] : [0, 0.4, Math.min(0.48, a * 0.96)]), power: 0.62, rim: 0.7, face: 1.3, lift: 1.75, side: 0 },
+  // Behind my name and barely lit: one lamp, black and white. It follows the pointer slowly.
+  home: { mode: 1, at: (a, wide) => (wide ? [a * 0.54, -0.08, Math.min(1.04, a * 0.6)] : [a * 0.12, 0.26, Math.min(0.7, a * 1.35)]), power: 0.3, rim: 0.45, face: 0.6, lift: 1.75, side: 0 },
   // Close and quiet, a halo behind.
   about: { mode: 0, at: (a, wide) => (wide ? [-a * 0.6, -0.2, 1.08] : [0, 0.42, Math.min(0.5, a * 1.05)]), power: 0.8, rim: 1, face: 1.1, lift: 0.3, side: 0.85 },
   // No photograph: the address itself throws the light.
@@ -207,7 +207,7 @@ export function Portrait({ scene = "home" }: { scene?: Scene }) {
       const move = (e: PointerEvent) => {
         if (e.pointerType === "touch") return;
         const b = cv.getBoundingClientRect();
-        ptr.gx = set.mode === 1 ? Math.max(-1, Math.min(1, ((e.clientX - b.left) / w - 0.27) * 2.6)) : (((e.clientX - b.left) / w) * 2 - 1) * 0.8;
+        ptr.gx = set.mode === 1 ? Math.max(-1, Math.min(1, ((e.clientX - b.left) / w - 0.77) * 2.6)) : (((e.clientX - b.left) / w) * 2 - 1) * 0.8;
         ptr.gy = (1 - ((e.clientY - b.top) / h) * 2) * 0.6;
         ptr.last = performance.now();
       };

@@ -12,12 +12,14 @@ export function Story() {
         <Portrait />
         <img src="/img/abdoulie.webp" alt="Abdoulie Balisa" width={1100} height={1386} className="open-me" />
         <div className="open-words">
-          <h1>Abdoulie<br />Balisa</h1>
+          <h1><span>Abdoulie</span> <span>Balisa</span></h1>
+          <div className="open-foot">
           <p className="open-role">Statistical modelling, machine learning, and the software around them.</p>
           <p className="open-text"><Rich>Many of the models used to make decisions in West Africa were built on data from somewhere else: mortality tables, credit scores, screening tools. I am a final-year statistics student from The Gambia, and my work asks a simple question about them: =do they still hold here?=</Rich></p>
-          <div>
+          <div className="open-go">
             <a href="#research" className="pill solid">See the research</a>
             <a href="#work" className="pill">See the work</a>
+          </div>
           </div>
         </div>
       </section>
@@ -42,7 +44,9 @@ export function Story() {
       <section id="work" className="part">
         <h2>Projects</h2>
         <Wall home slugs={["balisa", "gambia-legal-aid", "gambia-population-projection", "nova"]} />
-        <p className="rest"><Link href="/work/">See all the work<span aria-hidden="true"> &rarr;</span></Link></p>
+        <p className="rest">
+          Also here: <Link href="/case-studies/election-night/">the live count of the 2026 election</Link>, <Link href="/case-studies/ayat/">a map of the Qur&rsquo;an by meaning</Link>, <Link href="/case-studies/life-insurance-risk/">a life insurance model</Link> and <Link href="/work/">the rest of my work</Link>.
+        </p>
       </section>
     </div>
   );

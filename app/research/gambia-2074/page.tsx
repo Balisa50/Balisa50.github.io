@@ -55,7 +55,7 @@ export default function GambiaResearchArticle() {
         </header>
         <OnThisPage stops={STOPS} />
         <article className="essay">
-        <Part id="why" title="Why this matters">
+        <Part id="why" title="One number, many classrooms">
           <p>Schools, clinics, pensions and jobs are all planned from one number: how many people there will be, and of what ages. If it is too low, a country builds too few classrooms for a generation. If it is too high, it plans a pension system for people who never arrive.</p>
           <p>For The Gambia that number comes from the United Nations, and the UN finished its current projection before the results of the 2024 census came out. I took the new census, used the same kind of modelling the UN uses, and worked out the future population again, in the open, so anyone can check it. This is a second opinion.</p>
         </Part>
@@ -97,7 +97,7 @@ export default function GambiaResearchArticle() {
           <p>Two checks are still to do: comparing the model with the actual life tables from the Farafenni and Basse research sites, and with an independent global reconstruction. Both need data I have to collect by hand.</p>
         </Part>
           <section id="bottom" className="essay-end">
-            <h2>The bottom line</h2>
+            <h2>About 4.7 million</h2>
             <p>Built in the open, on public data and with the UN&apos;s family of methods, an independent projection puts The Gambia at about 4.7 million people by 2074, below the figure in use today. That figure was set before the 2024 census, so a plan that still starts from it starts about 13% above the census count. The country is also entering years with fewer dependents for each worker, and those years come just before its population begins to age.</p>
             <p className="cover-links"><a href={`${REPO}/blob/main/reports/research-report.md`} target="_blank" rel="noreferrer noopener" className="pill solid">Full technical report</a></p>
           </section>

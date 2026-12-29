@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { WidthBars } from "@/components/Graphs";
 import { Code, Results } from "@/components/Source";
-import { PAPERS } from "@/lib/papers";
-import { RECORD } from "@/lib/papers-record";
+import { PAPERS, type Paper } from "@/lib/papers";
 import cough from "@/lib/viz/cough.json";
 import sigma from "@/lib/viz/sigma.json";
 
@@ -28,7 +27,33 @@ const NEXT = [
   "Retrieval systems that can say they do not know"
 ];
 
-/** A publication record: status first, then each paper in the order a reviewer reads. */
+const mortality = PAPERS.find((p) => p.slug.includes("mortality"))!, coughs = PAPERS.find((p) => p.slug.includes("cough"))!;
+
+function Head({ p }: { p: Paper }) {
+  return (
+    <>
+      <h2>{p.title}</h2>
+      <p className="paper-line">Working paper, {p.year}, {p.pages} pages</p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <a href={p.pdf} target="_blank" rel="noreferrer noopener" className="pill solid">Read the PDF</a>
+        {p.repo && <a href={p.repo} target="_blank" rel="noreferrer noopener" className="pill">See the code</a>}
+        {p.articleUrl && <Link href={`${p.articleUrl}/`} className="pill">Plain-language article</Link>}
+      </div>
+    </>
+  );
+}
+
+function Abstract({ p }: { p: Paper }) {
+  return (
+    <details className="mt-12 max-w-[72ch]">
+      <summary className="link cursor-pointer list-none">Abstract</summary>
+      <p className="mt-3 text-[1.0625rem] leading-[1.6] text-text-secondary">{p.summary}</p>
+      <p className="mt-3 text-[1rem] text-text-faint">Methods: {p.methods.join(", ")}.</p>
+    </details>
+  );
+}
+
+/** Both papers, each told the way its own argument runs. */
 export default function PapersPage() {
   return (
     <>
@@ -47,7 +72,7 @@ export default function PapersPage() {
               </p>
               <p>
                 In both studies the answer has been &ldquo;not as well as reported&rdquo;. Mortality
-                forecasts for countries with incomplete death registration give intervals three to five years wide where
+                forecasts for countries with incomplete death registration give intervals two to five years wide where
                 the UN gives twenty, because reconstruction smooths away the variation the model learns its uncertainty
                 from. And removing a recording-site bias from cough audio did not reveal a disease signal underneath.
               </p>
@@ -79,55 +104,55 @@ export default function PapersPage() {
           <p className="ui border-b border-rule py-6 text-[1.0625rem] font-medium text-text">
             Two working papers. Neither is peer reviewed, and neither has been submitted yet.
           </p>
-          {PAPERS.map((p) => {
-            const r = RECORD[p.slug];
-            return (
-              <article key={p.slug} id={p.slug} className="scroll-mt-20 border-b border-rule-strong py-16 last:border-0 sm:py-24">
-                <h2 className="max-w-[30ch] display text-[clamp(1.75rem,3.4vw,3.25rem)] !leading-[1.08]">{p.title}</h2>
-                <p className="ui mt-5 text-[1rem] text-text-secondary">
-                  <span className="data">{p.year}</span>, <span className="data">{p.pages}</span> pages
-                </p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <a href={p.pdf} target="_blank" rel="noreferrer noopener" className="pill solid">Read the PDF</a>
-                  {p.repo && !p.repoPrivate && <a href={p.repo} target="_blank" rel="noreferrer noopener" className="pill">See the code</a>}
-                  {p.articleUrl && <Link href={`${p.articleUrl}/`} className="pill">Plain-language article</Link>}
-                </div>
-                <div className="mt-12 grid grid-cols-1 gap-x-16 gap-y-14 lg:grid-cols-12">
-                  <dl className="space-y-8 lg:col-span-6">
-                    {([["Question", r.question], ["Method", r.method], ["Finding", p.finding], ["Limits", r.limits]] as const).map(([k, v]) => (
-                      <div key={k} className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-[6.5rem_1fr]">
-                        <dt className="ui pt-0.5 text-[1rem] font-semibold text-ink">{k}</dt>
-                        <dd className={`leading-[1.52] ${k === "Finding" ? "text-[1.1875rem] text-ink" : "text-[1.0625rem] text-text-secondary"}`}>{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <div className="lg:col-span-6">{p.slug.includes("cough") ? (
-                    <Results
-                      title="AUC in each country, held out one at a time"
-                      head={["Held out", "People", "Original", "Site removed"]}
-                      rows={(cough as [string, number, number, number][]).map(([s, n, a, b]) => [COUNTRY[s], n, a.toFixed(3), b.toFixed(3)]).concat([["Mean", "", "0.464", "0.489"]])}
-                      best={(r, i) => i > 1 && Number(r[i]) > 0.5}
-                      note="Gold is better than guessing, which is 0.5. Knowing the country alone gives 0.741."
-                    />
-                  ) : (
-                    <Results
-                      title="Yearly movement in death rates, 30 countries"
-                      head={["Deaths registered", "\u03c3", "Series rebuilt", "\u03c3"]}
-                      rows={PAIRS}
-                      best={(r, i) => i > 1 && (r[2] === "The Gambia")}
-                      note="Innovation standard deviation of a Lee-Carter fit, 1950 to 2019. Medians 2.95 and 1.02. Uganda and Sierra Leone lived through large mortality shocks that survive the rebuilding."
-                    />
-                  )}</div>
-                </div>
-                <div className="mt-14">{p.slug.includes("cough") ? <Code name="cough" mark={[[42, 44]]} note="The layer that makes the network forget. Going forward it changes nothing. Going back, it flips the sign, so the network is punished for knowing where a cough was recorded." /> : <WidthBars />}</div>
-                <details className="group mt-12 max-w-[72ch]">
-                  <summary className="link cursor-pointer list-none">Full abstract</summary>
-                  <p className="mt-3 text-[1.0625rem] leading-[1.6] text-text-secondary">{p.summary}</p>
-                  <p className="mt-3 text-[1rem] text-text-faint">Methods: {p.methods.join(", ")}.</p>
-                </details>
-              </article>
-            );
-          })}
+          <article id={mortality.slug} className="paper">
+            <Head p={mortality} />
+            <p className="paper-say">Ask my models how long Gambians will live in 2074 and they give a range two to five years wide. The UN gives twenty. Where did all that doubt go?</p>
+            <ol className="tried">
+              <li><b>Do the UN&rsquo;s own revisions disagree?</b>They do, a little. Carrying that through widens my range by 6% at most.</li>
+              <li><b>Is the trend itself unstable?</b>No. Measured over different stretches of years, it moves no more than its own error.</li>
+              <li><b>Is a long-run ceiling missing?</b>That is some of it, about 14%.</li>
+              <li><b>Is the history too smooth?</b>This is most of it. Where deaths are not all registered, the past has been rebuilt by a model, and the bad years are smoothed away.</li>
+            </ol>
+            <div className="paper-cols">
+              <div className="paper-text">
+                <h3>Thirty countries, side by side</h3>
+                <p>A forecast learns how uncertain to be from how much its history jumps from year to year. I measured that jump for thirty countries. Where deaths are registered the median is 2.95. Where the series is rebuilt it is 1.02, and The Gambia sits exactly there.</p>
+                <p>So a narrow range for such a country says more about how its data was made than about its future.</p>
+                <h3>Why this is not proof</h3>
+                <p>The two groups of countries also differ in income and in age, so what I show is an association. A comparison that does not depend on how the model is scaled gives a smaller gap.</p>
+              </div>
+              <Results
+                title="Yearly movement in death rates, 30 countries"
+                head={["Deaths registered", "\u03c3", "Series rebuilt", "\u03c3"]}
+                rows={PAIRS}
+                best={(r, i) => i > 1 && (r[2] === "The Gambia")}
+                note="Innovation standard deviation of a Lee-Carter fit, 1950 to 2019. Uganda and Sierra Leone lived through large mortality shocks that survive the rebuilding."
+              />
+            </div>
+            <div className="mt-16"><WidthBars /></div>
+            <Abstract p={mortality} />
+          </article>
+
+          <article id={coughs.slug} className="paper">
+            <Head p={coughs} />
+            <div className="paper-cols">
+              <Results
+                title="AUC in each country, held out one at a time"
+                head={["Held out", "People", "Original", "Site removed"]}
+                rows={(cough as [string, number, number, number][]).map(([s, n, a, b]) => [COUNTRY[s], n, a.toFixed(3), b.toFixed(3)]).concat([["Mean", "", "0.464", "0.489"]])}
+                best={(r, i) => i > 1 && Number(r[i]) > 0.5}
+                note="Gold is better than guessing, which is 0.5. Knowing the country alone gives 0.741."
+              />
+              <div className="paper-text">
+                <p>Programs that listen for illness in a cough do well where they were trained and badly in a new clinic. One explanation is that they learn the recording device instead of the illness. If so, taking the device away should leave the illness behind.</p>
+                <p>So I trained a network while punishing it for knowing where each cough was recorded. Then a second model tried to recover the place from what the network had learned, to check that it was really gone. In eight of nine countries it was.</p>
+                <p><strong>The illness did not appear.</strong> The score went from 0.464 to 0.489, which could easily be chance (p = 0.359). Guessing from the country alone, without listening to any cough, scores 0.741.</p>
+                <p>These are COVID-19 coughs from the COUGHVID collection. People reported their own illness, and an expert had checked only 4% of the recordings. Country stands in for device. So the result is about this collection, and it says nothing about tuberculosis.</p>
+              </div>
+            </div>
+            <div className="mt-16"><Code name="cough" mark={[[42, 44]]} note="The layer that makes the network forget. Going forward it changes nothing. Going back, it flips the sign, so the network is punished for knowing where a cough was recorded." /></div>
+            <Abstract p={coughs} />
+          </article>
         </div>
       </div>
     </>

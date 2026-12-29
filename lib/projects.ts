@@ -394,7 +394,7 @@ export const EXPERIENCE: Experience[] = [
   {
     company: "BS Real Estate",
     role: "Freelance Web Developer",
-    period: "Jun 2026 · contract",
+    period: "Jun 2026 - present, contract",
     location: "The Gambia",
     bullets: [
       "Built a real estate website with a private admin dashboard for a property firm in The Gambia, so the team manages their own listings without touching code.",

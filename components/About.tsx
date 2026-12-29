@@ -1,12 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { Portrait } from "@/components/home/Portrait";
 
-const WAYS = [
-  ["Start from a real gap", "Each project begins with something that is not yet known, or not yet usable, in The Gambia or the wider region.", "Population figures set before the 2024 census, re-estimated from the census itself. Mortality assumptions usually set on US and UK data, reworked for Sub-Saharan Africa on synthetic data."],
-  ["Test it where it could fail", "The test that counts is on data the model never saw, chosen so that it could fail. When a result does not hold, it is reported as it is.", "A cough model tested on nine countries, each held out in turn. A mortality forecast tested over 13 held-out years, with a mean error of 0.65 years and the truth inside the 95% range every year. A survival model scored on 30% of policies held out, with the one variable that broke an assumption reported."],
-  ["Finish with something people can use", "A result is only useful if someone can act on it. The methods that hold up become tools with a working version, uncertainty shown alongside the estimates, and a plain-language summary where it helps.", "Projects you can open and try, with the code public where the data allows. Election results checked against the voter register before they appear. A map of the Qur'an you can search in plain language, in the browser."]
-];
-
 /** Who this is, how the work is done and where it is going. */
 export function About() {
   return (
@@ -39,22 +33,24 @@ export function About() {
             over the statutes that cites the section or declines to answer.
           </p>
           <h2 className="display mt-24 text-[clamp(2.11rem,4.4vw,3.83rem)]">How I work</h2>
-          <div className="ways">
-            {WAYS.map(([title, text, proof]) => (
-              <div key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <p>{proof}</p>
-              </div>
-            ))}
+          <div className="measure mt-8 space-y-6 text-[1.1875rem] leading-[1.6] text-text-secondary">
+            <p>
+              I care more about whether a number can be trusted than about how good it looks. So before I believe a model
+              I look for the test most likely to break it. The cough model was tried on nine countries, each one held out
+              in turn, and it did not hold. One of my two working papers reports that negative result, and I would rather
+              publish it than tune until something is significant.
+            </p>
+            <p>
+              The mortality forecast had to predict 13 years I had hidden from it. It missed by 0.65 years on average, and
+              the truth fell inside its 95% range every time. The insurance model was scored on the 30% of policies it had
+              never seen. One variable broke an assumption, and its page says so.
+            </p>
+            <p>
+              I also build the software around the model, in Python and TypeScript, because a forecast nobody can open is
+              not much use to the people it is about. Most of what is here can be opened and tried, and the code is public
+              where the data allows.
+            </p>
           </div>
-          <p className="measure mt-14 text-[1.1875rem] leading-[1.6] text-text-secondary">
-            I care more about whether a number can be trusted than about how good it looks. In practice that means a held-out test the
-            model never saw, an interval next to every forecast, and a written note when a result does not hold. One of my two working papers
-            reports a negative result, and I would rather publish that than tune until something is significant. I also
-            build the software around the model, in Python and TypeScript, because a forecast nobody can open is not much
-            use to the people it is about.
-          </p>
           <h2 className="display mt-24 text-[clamp(2.11rem,4.4vw,3.83rem)]">Where my work is going</h2>
           <p className="measure mt-8 text-[1.1875rem] leading-[1.6] text-text-secondary">
             One question runs through both of my papers: does a model, and the uncertainty it reports, still hold when it is
