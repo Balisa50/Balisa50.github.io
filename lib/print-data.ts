@@ -155,7 +155,7 @@ export const PRINT_ENTRIES: PrintEntry[] = [
       }
     ],
     stats: [
-      { value: "0.78", label: "Cox PH concordance, held out (0.77 in-sample)" },
+      { value: "0.765", label: "Cox PH concordance, held out" },
       { value: "5,000", label: "Monte Carlo scenarios per run" },
       { value: "8s", label: "Full vectorised simulation" },
       { value: "10,000", label: "Synthetic policies in the book" }
@@ -271,4 +271,4 @@ export const ALSO_BUILT: { slug: string; kicker: string; figure: string }[] = [
 ];
 
 export const NOT_INCLUDED =
-  "A few other things are on GitHub rather than in this document: client websites, coursework repositories, and a lead-response product I am building as a business. I have kept this to the work that shows the modelling and engineering side, since that is what I would want to be asked about.";
+  "A few other things are on GitHub rather than in this document: client websites and coursework repositories. I have kept this to the work that shows the modelling and engineering side, since that is what I would want to be asked about.";

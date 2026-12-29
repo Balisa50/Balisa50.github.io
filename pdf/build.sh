@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # Build the print portfolio PDF.
 #
-#   npm run build && bash pdf/build.sh [output.pdf]
+#   git mv app/_print app/print && npm run build && bash pdf/build.sh [output.pdf]
+#   git mv app/print app/_print
+#
+# The route is kept in app/_print, which Next does not publish, so the live
+# site has no print page. It is only put back for the length of a build.
 #
 # Renders /print from the static export with headless Chrome. Chrome rather
 # than WeasyPrint because WeasyPrint's native deps are broken on this machine,

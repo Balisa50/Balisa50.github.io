@@ -22,14 +22,17 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: { canonical: `/case-studies/${slug}/` },
     openGraph: {
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: "Abdoulie Balisa" }],
       type: "article",
-      url: `/case-studies/${slug}`,
+      url: `/case-studies/${slug}/`,
       title,
       description,
     },
     twitter: {
       card: "summary_large_image",
+      images: ["/og.png"],
       title,
       description,
     },

@@ -56,7 +56,7 @@ export const PAPERS: Paper[] = [
     title:
       "Why are mortality forecast intervals narrow when the input series is reconstructed? Evidence from The Gambia and thirty countries",
     finding:
-      "For The Gambia, standard mortality models give 2074 intervals two to five years wide against the UN's twenty. Smoothing in the reconstructed records was the likely cause, and a direct test in thirty countries gives it only limited support.",
+      "For The Gambia, standard mortality models give 2074 intervals two to five years wide against the UN's twenty. Smoothing in the reconstructed records explains little of the gap. In thirty countries, 79% of the contrast between those with and without death registration comes from the UN's intervals being wider.",
     summary:
       "Lee-Carter in classical, Bayesian Poisson and coherent Li-Lee forms all place Gambian life expectancy in 2074 inside an interval about two to five years wide, against roughly twenty for the United Nations. The paper asks why, and does not establish which width is correct. Disagreement between successive UN revisions widens the interval by at most 6%, and drift varies by no more than its own standard error. Differences that build up with horizon account for roughly 14% of the gap. Across thirty countries the median innovation standard deviation is 2.95 where civil registration is complete and 1.02 where it is not, but this mostly does not reach the intervals: the UN interval is 3.85 times as wide as the Lee-Carter one without registration and 1.92 times with it, and 79% of that contrast comes from wider UN intervals. In a 29-year backtest, 95% Lee-Carter intervals covered 73% of years on average even in countries with registration.",
     year: 2026,

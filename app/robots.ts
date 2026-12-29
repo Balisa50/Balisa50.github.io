@@ -1,4 +1,4 @@
-﻿import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
 
@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/print/", "/results-entry/"]
+      disallow: ["/api/", "/results-entry/"]
     },
     sitemap: "https://balisa50.github.io/sitemap.xml",
     host: "https://balisa50.github.io"

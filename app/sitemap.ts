@@ -1,4 +1,4 @@
-﻿import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { CASE_STUDIES } from "@/lib/case-studies";
 import { PROJECTS } from "@/lib/projects";
 
@@ -8,7 +8,7 @@ const BASE = "https://balisa50.github.io";
 
 // Top-level routes. /projects redirects to /work, so it is not listed —
 // a redirect in the sitemap is a soft 404 signal.
-const ROUTES = ["/", "/work", "/papers", "/about", "/contact"];
+const ROUTES = ["/", "/work", "/papers", "/research/gambia-2074", "/about", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...ROUTES.map((path) => ({
-      url: `${BASE}${path}/`,
+      url: `${BASE}${path === "/" ? "" : path}/`,
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: path === "/" ? 1 : 0.8
@@ -28,12 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.7
-    })),
-    {
-      url: `${BASE}/api/resume`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.5
-    }
+    }))
   ];
 }

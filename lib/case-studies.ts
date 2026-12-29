@@ -350,7 +350,7 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
     outcome: [
       "Eleven reproducible modules, from data fetch and life tables through the classical, Bayesian and coherent mortality models to the projection engine and validation",
       "Life table reproduces WPP's published e0(2023) of 65.86 exactly",
-      "Lee-Carter backtest (fit up to 2010, predict 2011 to 2023): 0.65-year mean error, with the truth inside the 95% range every year",
+      "Lee-Carter backtest (fit up to 2010, predict 2011 to 2023): 0.65-year mean error, with the UN estimate inside the 95% range every year",
       "The three mortality methods agree on life expectancy in 2074 to within about 0.8 years.",
       "Cohort-component engine validated to within 1% of WPP's published projection",
       "Population reaches 4.66M by 2074 (range 4.35 to 4.98M), from a census base rather than the UN's pre-census estimate",
@@ -383,7 +383,7 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
       "Two sentence-transformer candidates were tested: `all-mpnet-base-v2` (768-dim, slower) and `all-MiniLM-L6-v2` (384-dim, faster). MiniLM lost about 3% on cluster coherence over a 200-verse sample but ran 2.5x faster on CPU. MiniLM was picked because the corpus is fixed and the speed allows iterating on clustering parameters at no cost.",
       "Existing Quran apps (Quran.com, Tarteel, Muslim Pro, Bayyinah) all share one thing: the verse list. None of them have a spatial sense of the corpus.",
       "Three.js batching was the constraint. Naive Three.js creates one DrawCall per object, fine for 50 cubes, fatal for 6,236 verses on a phone. Three example codebases were compared, two using InstancedMesh and one using a Points cloud, before writing this one.",
-      "Aupetit and Espadoto's work on user-steerable projections (arXiv 2506.15479, June 2025) is the reference for the query-driven layout. Their approach zero-shot-classifies every item with an LLM, then re-runs UMAP. Reported throughput is 2.4-3.6 items/sec, which for 6,236 verses is roughly half an hour per question. That number is why the projection is steered geometrically from the query vector alone, and why exactly one model call runs afterwards, on labelling, instead of six thousand.",
+      "Oliveira, Espadoto and others' work on user-steerable projections (arXiv 2506.15479, June 2025) is the reference for the query-driven layout. Their approach zero-shot-classifies every item with an LLM, then re-runs UMAP. Reported throughput is 2.4-3.6 items/sec, which for 6,236 verses is roughly half an hour per question. That number is why the projection is steered geometrically from the query vector alone, and why exactly one model call runs afterwards, on labelling, instead of six thousand.",
       "The Meccan / Medinan classification is free metadata. Surahs were revealed in two distinct phases (Meccan: 13 years, cosmic, urgent, short; Medinan: 10 years, legislative, communal, long). Colouring by revelation period gives the map a layer of meaning a religious reader already recognises.",
     ],
     constraints: [

@@ -13,8 +13,8 @@ export interface Entry {
 
 export const WORK: Record<string, Entry> = {
   "gambia-population-projection": {
-    methods: ["Bayesian mortality model", "Cohort projection", "Simulation"],
-    text: "How many people will live in The Gambia in fifty years? In 2024 the census counted *2.42 million*, about =13% fewer= than the United Nations had estimated. So I started again from the count.",
+    methods: ["Lee-Carter mortality", "Cohort projection", "Simulation"],
+    text: "How many people will live in The Gambia in fifty years? In 2024 the census counted *2.42 million*, about =11% fewer= than the United Nations had estimated for the year before. So I started again from the count.",
     more: "How the projection was made"
   },
   "gambia-legal-aid": {
@@ -25,13 +25,13 @@ export const WORK: Record<string, Entry> = {
   },
   "election-night": {
     methods: ["Data cleaning", "Reconciliation", "Live results"],
-    text: "Two public records of the 2021 election =disagree in 24 places=. I found six corrections that make every constituency match the official totals, then built the page that followed the *2026 count*.",
+    text: "Two public records of the 2021 election =disagree in 24 places=. I found six corrections that make every constituency match the official totals, then built a page that checks and compares the *2026 results*.",
     more: "How the records were settled"
   },
   nova: {
     methods: ["Conditional GAN", "PyTorch", "Synthetic data"],
-    text: "Banks hold records that could support research, but =they cannot hand them over=. NOVA learns the patterns in a dataset and writes *new records* that belong to nobody.",
-    figure: "0.92", means: "score for a model trained only on NOVA's records and tested on the reference data",
+    text: "Banks hold records that could support research, but =they cannot hand them over=. NOVA learns the patterns in a dataset and writes *new, made-up records*.",
+    figure: "92%", means: "of the accuracy you get by training on the invented reference data itself",
     more: "How the data is judged"
   },
   ayat: {

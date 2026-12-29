@@ -9,8 +9,7 @@ export function Votes() {
     <Frame slug={slug} name="votes" onward={<>For the other count this site leans on, the 2024 census, see <Link href="/case-studies/gambia-population-projection/">The Gambia 2074</Link>.</>}>
       <p className="cs-lead">
         On election night here, results come as announcements, posts and photographs of tally sheets. A wrong figure travels
-        as fast as a right one. This page followed the count of 5 December 2026, checked every result before showing it, and
-        said what it meant.
+        as fast as a right one. This page holds the count of 5 December 2026. It checks every result before showing it, and works out what changed since 2021.
       </p>
       <div id="election" className="cs-wide scroll-mt-20"><ElectionFold /></div>
       <p className="cs-go"><Out href={code(slug)}>See the code</Out></p>
@@ -75,11 +74,11 @@ export function Votes() {
         </section>
 
         <section>
-          <p className="when">5 December 2026</p>
+          <p className="when">5 to 8 December 2026</p>
           <div>
             <h2>Late is better than wrong</h2>
             <p>
-              One news site alone is not enough. A result appears by itself only when two of them report the same figures. If
+              On the night I entered one constituency, from my phone, and had to correct it ten minutes later. The other 52 went in on 8 December, once The Standard and The Alkamba Times both had them. </p> <p> One news site alone is not enough. A result appears by itself only when two of them report the same figures. If
               they disagree, it waits for me, and a correction is never automatic. No constituency can have more votes than
               the voters on its register.
             </p>

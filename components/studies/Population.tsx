@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { Printed, Results } from "@/components/Source";
 import { Ages, WhatIf } from "@/components/viz/Ages";
-import { SystemMap } from "@/components/viz/SystemMap";
-import { SYSTEMS } from "@/lib/systems";
+
 import oot from "@/lib/viz/oot.json";
 import { code, Frame, Out } from "./Frame";
 
@@ -101,11 +100,24 @@ export function Population() {
         <p>
           It was my first time fitting this in a fully Bayesian way, and the chains refused to mix. The age pattern and the
           trend were trading off against each other. Fixing the age pattern at the average of the observed rates, which is
-          how Lee and Carter define it, took r-hat from about 1.02 to 1.010. I had read about that rule. Watching the chains wander showed me what it is for. Each full run took about eight minutes
+          how Lee and Carter define it, took r-hat from about 1.02 to 1.010. Each full run took about eight minutes
           without a compiler, so I learned to try a short one first. In 2074 the three models agree on life
           expectancy to within about 0.8 years.
         </p>
-        <div className="cs-wide"><SystemMap system={SYSTEMS[slug]} /></div>
+        <div className="cs-wide">
+          <Results
+            title="Life expectancy in 2074, by model"
+            head={["Model", "Years", "95% range", "What I use it for"]}
+            rows={[
+              ["Lee-Carter", "75.6", "73.0 to 77.8", "The 4.66 million"],
+              ["Lee-Carter, Bayesian", "75.0", "73.8 to 76.2", "Comparison"],
+              ["Li-Lee, with neighbours", "74.8", "73.0 to 76.6", "Comparison"],
+              ["United Nations", "73.2", "63.5 to 83.4", "Comparison"]
+            ]}
+            best={(r, i) => i === 1 && r[0] === "Lee-Carter"}
+            note="Only the first model feeds the population figure. Births and migration follow the UN's middle path, with the UN's own range on births."
+          />
+        </div>
         <p>
           Some of it was less scholarly. The UN&rsquo;s data service wanted a key I did not have, until I found that its own
           team publishes the same series on GitHub, which I could pin to one version. Then my laptop ran down to 50 MB of

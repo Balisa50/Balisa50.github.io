@@ -18,8 +18,7 @@ export function Ayat() {
       <div className="column">
         <h2>Every app is a list</h2>
         <p>
-          Before writing anything I went through the apps people already use: Quran.com, Tarteel, Muslim Pro, Bayyinah. They
-          do a great deal well, and every one of them opens on a list. I wanted to know what the book would look like if
+          Before writing anything I went through the apps people already use: Quran.com, Tarteel, Muslim Pro, Bayyinah. Every one of them opens on a list. I wanted to know what the book would look like if
           place meant meaning.
         </p>
         <p>
@@ -33,8 +32,7 @@ export function Ayat() {
         <h2>The ring I had to give up</h2>
         <p>
           I had a feature in mind that I loved. You would ask about mercy, and the verses would open into a ring: mercy as
-          forgiveness here, mercy as provision there, each arc with its own name. I built a demo on made-up vectors and it was
-          beautiful. I wrote about it in public.
+          forgiveness here, mercy as provision there, each arc with its own name. I built a demo on made-up vectors and it was beautiful.
         </p>
         <p>
           Then I tried it on the real text. Once you take away the question itself, the verses differ along one direction and
@@ -51,7 +49,7 @@ export function Ayat() {
 
         <h2>Half an hour for one question</h2>
         <p>
-          The idea of a map that rearranges itself around a question came from a 2025 paper by Aupetit and Espadoto. In
+          The idea of a map that rearranges itself around a question came from a 2025 paper by Oliveira, Espadoto and others. In
           their method a large model reads every item again for each question. At the speed they report, 6,236 verses would
           take about half an hour, and I had no money for that many calls.
         </p>
@@ -93,9 +91,7 @@ export function Ayat() {
       <div className="column">
         <h2>On the phones people here have</h2>
         <p>
-          My first version drew each verse as its own object and ran at four frames a second on a phone. I had never written a
-          shader. Two weeks with The Book of Shaders later, all 6,236 are drawn in one go, at a steady sixty, and that was the
-          goal: a Tecno or an Infinix, on 3G. The usual advice for drawing many things is instancing, but that carries a
+          My first version drew each verse as its own object and ran at four frames a second on a phone. I learned to write a shader, and now all 6,236 are drawn in one go, at a steady sixty. The goal was a Tecno or an Infinix, on 3G. The usual advice for drawing many things is instancing, but that carries a
           full rotation for each one, and a star that always faces you never turns. A plain cloud of points was enough.
         </p>
         <p>
@@ -103,7 +99,7 @@ export function Ayat() {
           in fourteen centuries, so there was no reason to compute it twice. The heavy work is now done once on my laptop, and
           the search runs in your own browser. The written explanations follow the same thought. The first reader to
           ask about a verse waits for the model, and everyone after gets the saved answer. I also stopped fetching them until
-          someone asks, since most people only skim, and that cut what I was spending by about 70%.
+          someone asks, since most people only skim.
         </p>
         <p>
           I coloured the verses by where they were revealed, Mecca or Medina, because a reader already knows what that means.
@@ -122,8 +118,7 @@ export function Ayat() {
       <div className="column second">
         <h2>What closeness is not</h2>
         <p>
-          A language model decides which verses are near each other. That makes this a way to explore, and nothing more
-          than that. For months my notes said the verses were grouped by a clustering method, when 78% of them had come out
+          A language model decides which verses are near each other. That makes this a way to explore. For months my notes said the verses were grouped by a clustering method, when 78% of them had come out
           as noise and I had never looked. The layout measured angles between verses while the clustering measured straight-line
           distance across 384 dimensions, where everything is far from everything. I had checked the picture and not the
           numbers.

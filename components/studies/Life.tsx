@@ -81,15 +81,12 @@ export function Life() {
         <div className="beside">
         <p>
           Gompertz noticed in 1825 that the risk of dying climbs with age at a steady rate. Makeham added a second part in 1860,
-          for the risk that does not depend on age at all: infections, accidents. The usual tables come from the US and the
-          UK, where that second part matters less than it does here. Neither says much about small children, so I added
-          that separately.
+          for the risk that does not depend on age at all: infections, accidents. Neither says much about small children, so I added that separately.
         </p>
         <p>
           The values are my own choice. I had no real deaths to fit, and prices
           are in dollars at a flat 6%. With real records, I would start by replacing those choices. The BMI line would go next. I
-          generated that risk as a threshold and then fitted it as a straight line, so the failed check in the table is the
-          model telling me something I already knew was wrong.
+          generated that risk as a threshold and then fitted it as a straight line, so I expected that check in the table to fail.
         </p>
         </div>
       </section>

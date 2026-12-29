@@ -4,6 +4,7 @@ import { Wall } from "@/components/Wall";
 import { PROJECTS } from "@/lib/projects";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/work/" },
   title: "Work",
   description:
     "Projects by Abdoulie Balisa: a population projection, an election results system, a legal question-answering app, synthetic financial data, a voice agent, a map of the Qur'an and an insurance risk model."

@@ -76,7 +76,7 @@ export function WidthBars() {
     <figure data-in className="rows">
       <figcaption>How many years wide is each forecast&apos;s range in 2074?</figcaption>
       <ul>
-        {WIDTHS.map(([k, v], i) => <li key={k} className={i ? "" : "mine"}><span>{k}</span><div><i style={{ width: `${(v / 20) * 100}%` }} /></div><b>{v.toFixed(1)}</b></li>)}
+        {WIDTHS.map(([k, v], i) => <li key={k} className={i ? "mine" : ""}><span>{k}</span><div><i style={{ width: `${(v / 20) * 100}%` }} /></div><b>{v.toFixed(1)}</b></li>)}
       </ul>
       <p>95% interval for life expectancy at birth in The Gambia, in years.</p>
     </figure>

@@ -7,6 +7,7 @@ import cough from "@/lib/viz/cough.json";
 import sigma from "@/lib/viz/sigma.json";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/papers/" },
   title: "Research",
   description:
     "Two working papers by Abdoulie Balisa, on mortality forecasts and cough-audio screening, and the question they share. Not peer reviewed."
@@ -60,15 +61,13 @@ export default function PapersPage() {
       <section data-room="ink">
         <div className="mx-auto w-full max-w-shell px-5 pb-20 pt-16 sm:px-[4vw] sm:pb-28 sm:pt-24">
           <h1 className="display max-w-[14ch] text-[clamp(2.58rem,7.4vw,6.82rem)]">
-            Do models built elsewhere hold in <span className="here">West Africa?</span>
+            Does a model still work in a country <span className="here">it was not built for?</span>
           </h1>
           <div className="mt-14 grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-12">
             <div className="prose-body space-y-5 text-text lg:col-span-7">
               <p>
                 Countries with little data of their own often rely on models fitted somewhere else: life tables
-                reconstructed from neighbours, screening tools validated in other clinics. The numbers those models
-                report, including how uncertain they are, are rarely checked in the place they are used. My research
-                checks them.
+                reconstructed from neighbours, screening tools validated in other clinics. The numbers those models report, including how uncertain they are, are not always checked where they are used.
               </p>
               <p>
                 In both studies my first explanation did not hold up. I thought The Gambia&rsquo;s forecasts were so
@@ -77,8 +76,7 @@ export default function PapersPage() {
                 disease signal underneath.
               </p>
               <p>
-                Each study holds out data the model never saw, such as an entire country or a run of recent years. The
-                code is published. Results that go against the hypothesis are reported in full.
+                Each study holds out data the model never saw, such as an entire country or a run of recent years. The code is published.
               </p>
               <p>
                 The next step is to tell in advance when a model will transfer and when it will not, and to report uncertainty
@@ -111,7 +109,7 @@ export default function PapersPage() {
               <li><b>Do the UN&rsquo;s own revisions disagree?</b>They do, a little. Carrying that through widens my range by 6% at most.</li>
               <li><b>Is the trend itself unstable?</b>No. Measured over different stretches of years, it moves no more than its own error.</li>
               <li><b>Is a long-run ceiling missing?</b>That is some of it, about 14%.</li>
-              <li><b>Is the history too smooth?</b>I was fairly sure this was the answer. Where deaths are not all registered, the past is rebuilt by a model and the bad years are smoothed away. So I tested it.</li>
+              <li><b>Is the history too smooth?</b>Only a little. I was fairly sure this was the answer, since the past is rebuilt by a model where deaths are not all registered, and the bad years are smoothed away. The test below did not bear it out.</li>
             </ol>
             <div className="paper-cols">
               <div className="paper-text">
@@ -119,7 +117,8 @@ export default function PapersPage() {
                 <p>A forecast learns how uncertain to be from how much its history jumps from year to year. I measured that jump for thirty countries. Where deaths are registered the median is 2.95. Where the series is rebuilt it is 1.02, and The Gambia sits exactly there.</p>
                 <h3>Then the direct test</h3>
                 <p>If smoothing were the reason, the forecast ranges themselves should be much narrower where the past is rebuilt. They are only a little narrower, and that could be chance. Most of the difference, 79%, comes from the other side: the UN gives wider ranges to those countries.</p>
-                <p>The UN&rsquo;s range was the wider one in all thirty, even where every death is registered. And when I hid 29 years from the model, its 95% range caught only 73% of them on average in the countries with the best records.</p>
+                <p>The UN&rsquo;s range was the wider one in all thirty, even where every death is registered.</p>
+                <p>I also ran two tests on years the model had not seen. For The Gambia alone, fitted up to 2010, its 95% range held in all 13 years that followed. The harder one used all thirty countries, fitted only up to 1990. Over the next 29 years The Gambia was inside its range every time, but the average was 73% of years where deaths are registered and 51% where they are rebuilt. The Gambia passing both does not make the method safe.</p>
                 <p>Which range is right for The Gambia is still open. The two groups also differ in income and age, so this cannot be put down to registration alone.</p>
                 <Results
                   title="Range widths in years, typical country"

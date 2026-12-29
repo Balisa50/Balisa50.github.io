@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Canonical project list. Single source of truth for the grid, status API,
  * and roadmap easter egg.
  */
@@ -50,7 +50,7 @@ const ALL_PROJECTS: Project[] = [
     title: "The Gambia 2074",
     tagline: "An independent population projection for The Gambia to 2074",
     description:
-      "The Gambia's official population projections were prepared before its 2024 census. This project builds an independent projection from the census itself, and places the population at 4.66 million in 2074, about 0.7 million below the United Nations figure. As a check on the method, the model reproduces the UN's own projection to within 1 percent when given the UN's inputs. Mortality is modelled with three versions of the Lee-Carter method, and the projection is run over 1,000 simulated futures to show the range of likely outcomes.",
+      "The Gambia's official population projections were prepared before its 2024 census. This project builds an independent projection from the census itself, and places the population at 4.66 million in 2074, about 0.7 million below the United Nations figure. As a check on the method, the model reproduces the UN's own projection to within 1 percent when given the UN's inputs. The projection uses the Lee-Carter mortality model over 1,000 simulated futures, and is compared with Bayesian and multi-country versions of it.",
     tech: ["Python", "PyMC", "MCMC", "NumPy", "Pandas", "Matplotlib"],
     github: "https://github.com/Balisa50/gambia-population-projection",
     githubRepo: "Balisa50/gambia-population-projection",
@@ -265,7 +265,7 @@ export const PROFILE = {
   linkedinHandle: "abalisa",
   location: "Fajikunda, The Gambia",
   cv: "/Abdoulie-Balisa-CV.pdf",
-  tagline: "Retrieval and forecasting systems, and the checks around them."
+  tagline: "Statistics, machine learning and the software around them."
 } as const;
 
 /* ----------------------------------------------------------------- */

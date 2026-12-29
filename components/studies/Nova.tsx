@@ -48,34 +48,33 @@ export function Nova() {
       </section>
 
       <section>
-        <h2>The generator took three weeks. Knowing whether to believe it took longer.</h2>
+        <h2>Is the made-up data any good?</h2>
         <div className="scores">
           <article>
-            <b>4%</b>
-            <h3>of columns passed my first test</h3>
-            <p>It looked like failure. With 10,000 rows, a Kolmogorov-Smirnov p-value goes to almost nothing for differences too small to matter. I changed to the size of the difference, and similarity came out at 0.94.</p>
+            <b>9 of 28</b>
+            <h3>columns passed my first test</h3>
+            <p>It looked like failure. With this many rows, a Kolmogorov-Smirnov p-value goes to almost nothing for differences too small to matter. I changed to the size of the difference, and similarity is 0.94.</p>
           </article>
           <article>
-            <b>0.99</b>
-            <h3>on what I thought was a privacy test</h3>
-            <p>A classifier could tell the made-up rows from the real ones, and I nearly reported that as a privacy failure. But a model that had memorised every person would pass that test. So I measure how close each new row sits to a real one instead: 1.1% are near-copies.</p>
+            <b>89%</b>
+            <h3>of the time, a classifier can tell a made-up row from a reference one</h3>
+            <p>I was reporting this as the privacy score. But a model that had memorised every person would pass that test. It measures how real the rows look, so it now has its own line.</p>
           </article>
           <article>
-            <b>41%</b>
-            <h3>of made-up borrowers defaulted</h3>
-            <p>In the reference data it is 25%. I had balanced the rare cases during training, and the model learned that balance as if it were true. Training on the true frequencies brought it back.</p>
+            <b>1.1%</b>
+            <h3>of made-up rows are near-copies</h3>
+            <p>This is the privacy check. It measures how close each new row sits to a reference one, against how close fresh reference rows sit to each other.</p>
           </article>
           <article>
-            <b>0.81</b>
-            <h3>when a model trained on it met the reference data</h3>
-            <p>I assumed it needed more training. It did not. I was drawing the samples wrongly. The same saved model reached 0.92 once I drew defaults at their real rate.</p>
+            <b>92%</b>
+            <h3>of the accuracy, training only on made-up rows</h3>
+            <p>A model trained on NOVA’s rows gets 85% right on reference data it has not seen. Trained on the reference data itself, it gets 92% right.</p>
           </article>
         </div>
         <div className="flow">
         <p>
-          I learned that the four checks are not repeats of each other by watching them disagree. Data can match every column
-          and lose the links between them. It can train a good model and still sit too close to a real person. That stopped
-          me from chasing one score.
+          The four checks often disagree. Data can match every column
+          and lose the links between them.  It can train a good model and still sit too close to a real person.
         </p>
         <p>
           One mistake was outside all four. The yearly and the daily interest rate came out unrelated, when one is
@@ -83,8 +82,7 @@ export function Nova() {
           formulas are now put back after it has finished.
         </p>
         <p>
-          And one number I cannot fix with a better metric. A classifier still spots the made-up rows 89% of the time, and the
-          app shows that beside the four checks that pass.
+          And the 89% is still a weakness. The app shows it beside the four checks that pass.
         </p>
         </div>
       </section>
@@ -96,7 +94,7 @@ export function Nova() {
           There is a good library for this, called SDV. I wanted to understand every piece, so I wrote the model from the
           CTGAN paper (Xu and others, 2019) in PyTorch. Two ideas make it work on tables. Incomes bunch around several
           values, so each number is stored as which bunch it belongs to and how far it sits from the middle. And rare cases
-          are shown to the network more often, or it learns to ignore them. That second idea is what later gave me 41% defaults.
+          are shown to the network more often, or it learns to ignore them. I took that second idea too far at first, and far too many made-up borrowers defaulted. Training on the true frequencies fixed it.
         </p>
         <p>
           Two networks trained against each other are easy to upset, so I added the gradient penalty from Gulrajani and

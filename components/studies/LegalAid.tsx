@@ -10,13 +10,11 @@ export function LegalAid() {
   return (
     <Frame slug={slug} name="legal" onward={<>Checking a figure before anyone sees it is also the whole of <Link href="/case-studies/election-night/">The Gambia Votes</Link>.</>}>
       <p className="cs-lead">
-        I started this because of someone I know. A landlord says leave by Friday, or a boss sacks you without a reason. The
-        law often has a clear answer, but it sits in long PDFs in legal English, with the changes in separate files. I
-        wanted people to say what happened in their own words, on a phone, and see what the law says.
+        A landlord says leave by Friday, or a boss sacks you without a reason. If you have no lawyer to call, you ask Google, and it may answer with another country&rsquo;s law. The Gambian law often has a clear answer, but it sits in long PDFs in legal English. Here you say what happened in your own words, on a phone, and see what the law says.
       </p>
       <p className="cs-go"><Out href={site(slug)} solid>Ask it something</Out></p>
       <p className="cs-aside">
-        In a survey by Afrobarometer, 34% of Gambians thought they could get legal advice, and 31% thought they could afford
+        In <a href="https://www.afrobarometer.org/publication/ad951-access-to-justice-in-gambia-courts-seen-as-untrustworthy-unfair-and-ineffective/" target="_blank" rel="noreferrer noopener" className="underline underline-offset-4">a survey by Afrobarometer</a>, 34% of Gambians thought they could get legal advice, and 31% thought they could afford
         to go to court.
       </p>
 

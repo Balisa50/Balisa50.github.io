@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     siteName: `${PROFILE.fullName} · ${PROFILE.title}`,
     title: `${PROFILE.fullName} · ${PROFILE.title}`,
     description,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Abdoulie Balisa. AI research, statistics and data science." }]
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Abdoulie Balisa, statistics student" }]
   },
   twitter: {
     card: "summary_large_image",

@@ -2,8 +2,7 @@ import Link from "next/link";
 import { Drawn } from "@/components/BalisaDrawings";
 import { Reel } from "@/components/Reel";
 import { Results } from "@/components/Source";
-import { SystemMap } from "@/components/viz/SystemMap";
-import { SYSTEMS } from "@/lib/systems";
+
 import { Frame } from "./Frame";
 
 const WRONG: [string, string][] = [
@@ -29,7 +28,7 @@ export function Balisa() {
       <p className="cs-lead">
         Balisa lives on my laptop. I say its name and then what I want, and it finds the file, reads the page, plays the
         reciter, or works through a long job in a window of its own. I had no budget for a paid assistant, so it runs on
-        free models. They are good. They are also very sure of themselves when they are wrong.
+        free models. They work well, but they can be wrong and sound certain.
       </p>
 
       <section>
@@ -80,7 +79,7 @@ export function Balisa() {
           write a new plan, and let something else decide whether it has finished. What was left was mostly bookkeeping. Its
           steps are on disk, with what is proven, what was already tried, and a limit on going in circles.
         </p>
-        <div className="cs-wide"><SystemMap system={SYSTEMS.balisa} /></div>
+        
         <div className="cs-wide"><Drawn name="balisa-architecture" caption="The parts, and where each one runs. The gold ones are ordinary code I can test, and they have the last word." /></div>
       </section>
 
@@ -95,7 +94,7 @@ export function Balisa() {
         <p>
           Friends talk, and something is often playing. The first wake word made its name out of “play some music”. Now a
           second listen, with every English word allowed, has to agree. On 84 of my ordinary sentences that took false
-          wakes from six to none, and it still heard 454 of 456 calls made from recordings of my voice.
+          wakes from six to none, and it still heard 454 of 456 calls. Those calls are six recordings of my voice, each changed a little every time.
         </p>
         <p>
           I also had to shout over a recitation. Balisa knows what it is playing, so it subtracts it. In a simulation that

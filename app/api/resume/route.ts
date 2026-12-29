@@ -18,7 +18,7 @@ export async function GET() {
       label: PROFILE.title,
       url: "https://balisa50.github.io",
       summary:
-        "ML/AI engineer and data scientist. Self-taught, shipping real products end-to-end: RAG, agentic pipelines, forecasting models, and polished Next.js front-ends. Comfortable across Python, TypeScript, and the infra that glues them.",
+        "Final-year statistics student at KNUST and Mastercard Foundation Scholar, from The Gambia. Two working papers, and projects in forecasting, retrieval and synthetic data.",
       location: { city: "Fajikunda", countryCode: "GM", region: "Remote" },
       profiles: [
         {
@@ -47,7 +47,7 @@ export async function GET() {
       },
       {
         name: "Backend",
-        keywords: ["Python", "FastAPI", "Node.js", "PostgreSQL", "Redis", "Prisma"]
+        keywords: ["Python", "FastAPI", "Node.js", "PostgreSQL", "Prisma"]
       },
       {
         name: "Frontend",
@@ -86,10 +86,10 @@ export async function GET() {
     work: [
       {
         name: "Independent",
-        position: "AI Systems Developer · Data Science Student",
+        position: "Statistics student, own projects",
         startDate: "2024-01",
         summary:
-          "Building production AI products end-to-end: ingestion, modelling, orchestration, and the UIs on top.",
+          "Own projects in data science and machine learning.",
         highlights: [
           "The Gambia 2074, a population projection based on the 2024 census",
           "NOVA, synthetic financial data with a conditional GAN written in PyTorch",
@@ -112,7 +112,7 @@ export async function GET() {
         ]
       }
     ],
-    languages: [{ language: "English", fluency: "Native" }]
+    languages: [{ language: "English", fluency: "Fluent" }]
   };
 
   return NextResponse.json(resume, {

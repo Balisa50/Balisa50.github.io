@@ -1,11 +1,11 @@
 {
   "name": "Abdoulie Balisa",
   "short_name": "Balisa",
-  "description": "Statistical AI, applied research and the systems around them.",
+  "description": "Statistics, machine learning and the software around them.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a1620",
-  "theme_color": "#0a1620",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "/favicon.svg",

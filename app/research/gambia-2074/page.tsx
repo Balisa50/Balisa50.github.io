@@ -11,9 +11,10 @@ import { Nav } from "@/components/Nav";
 import { OnThisPage } from "@/components/OnThisPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/research/gambia-2074/" },
   title: "The Gambia in 2074: an independent population projection",
   description:
-    "Built on the 2024 census and the UN's own methods, an independent projection puts The Gambia at 4.66 million by 2074 (4.35 to 4.98 million), about 13% below the official figure. The findings, the charts, and what they mean.",
+    "An independent projection from the 2024 census puts The Gambia at 4.66 million people by 2074, about 13% below the United Nations figure.",
 };
 
 const REPO = "https://github.com/Balisa50/gambia-population-projection";
@@ -45,7 +46,7 @@ export default function GambiaResearchArticle() {
                 <Link href="/case-studies/gambia-population-projection/" className="pill">How I built it</Link>
               </div>
             </div>
-            <p className="cover-problem">An independent projection for The Gambia, built on the 2024 census and the same family of methods the UN applies. It lands about 13% below the official figure by 2074. The code and inputs are open, so the numbers can be checked.</p>
+            <p className="cover-problem">An independent projection for The Gambia, built on the 2024 census. It lands about 13% below the official figure by 2074. The code and inputs are open, so the numbers can be checked.</p>
           </div>
           <dl className="essay-facts">
             {[["4.66m", "people by 2074, with a 95% range of 4.35 to 4.98 million"], ["13%", "below the UN's current figure"], ["1%", "from the UN projection when given the same inputs"]].map(([v, l]) => (
@@ -57,7 +58,7 @@ export default function GambiaResearchArticle() {
         <article className="essay">
         <Part id="why" title="One number, many classrooms">
           <p>Schools, clinics, pensions and jobs are all planned from one number: how many people there will be, and of what ages. If it is too low, a country builds too few classrooms for a generation. If it is too high, it plans a pension system for people who never arrive.</p>
-          <p>For The Gambia that number comes from the United Nations, and the UN finished its current projection before the results of the 2024 census came out. I took the new census, used the same kind of modelling the UN uses, and worked out the future population again, in the open, so anyone can check it. This is a second opinion.</p>
+          <p>For The Gambia that number comes from the United Nations, and the UN finished its current projection before the results of the 2024 census came out. I took the new census and worked out the future population again, in the open, so anyone can check it. This is a second opinion.</p>
         </Part>
         <Part id="data" title="The numbers we actually have">
           <p>The Gambia does not have a full record of deaths. Many are never registered, so there is no national series of who dies at what age, year after year. That series is what a mortality forecast needs, and its absence is why The Gambia is not in the Human Mortality Database, the dataset researchers normally use.</p>
@@ -73,23 +74,23 @@ export default function GambiaResearchArticle() {
         </Part>
         <div className="essay-fig"><LifeBars /></div>
         <Part id="models" title="Three mortality models">
-          <p>To carry mortality forward I used the Lee-Carter model, which is close to the UN&apos;s own approach. It finds the overall trend in how fast death rates are falling and continues it. I built it in three ways, to see how much the choice of method changes the answer.</p>
-          <p>The first version fits the trend directly. The second is Bayesian: it uses Markov-chain Monte Carlo to keep track of its uncertainty, so the forecast comes with a range instead of a single line. The third forecasts The Gambia together with seven West African neighbours, so the country cannot drift to a life expectancy its region has never seen. All three reach about 75 years by 2074.</p>
-          <p>They differ from the UN on one point. My ranges around 75 years are narrow, and the UN&apos;s is four to eight times wider. A small part of that is doubt about how fast mortality can keep improving over half a century, which a model that only continues a trend leaves out. Most of the gap is already there in the first year. I compared the two methods in thirty countries, and the UN&apos;s range was the wider one in every case. I do not know yet which is right for The Gambia, but my models may well be too confident.</p>
+          <p>The UN forecasts life expectancy with a Bayesian model that learns from many countries at once. I used a simpler one, the Lee-Carter model. It finds the overall trend in how fast death rates are falling and continues it. I built it in three ways, to see how much the choice of method changes the answer.</p>
+          <p>The first version fits the trend directly. The second is Bayesian: it uses Markov-chain Monte Carlo to keep track of its uncertainty, so the forecast comes with a range instead of a single line. The third forecasts The Gambia together with seven West African neighbours, so the country cannot drift to a life expectancy its region has never seen. All three reach about 75 years by 2074. The population figures below use the first version; the other two are comparisons.</p>
+          <p>My ranges around 75 years are narrow, and the UN&apos;s is four to eight times wider. A small part of that is doubt about how fast mortality can keep improving over half a century, which a model that only continues a trend leaves out. Most of the gap is already there in the first year. I compared the two methods in thirty countries, and the UN&apos;s range was the wider one in every case. I do not know yet which is right for The Gambia, but my models may well be too confident.</p>
         </Part>
         <div className="essay-fig"><WidthBars /></div>
         <Part id="engine" title="Checking the method">
-          <p>Before using my own inputs, I gave the projection engine the UN&apos;s inputs and asked it to rebuild the UN&apos;s published projection. It stayed within 1% all the way to 2074. So the part that ages people forward, adds births and subtracts deaths is sound.</p>
-          <p>I also tested the mortality model on years it had not seen. Trained on data up to 2010 and asked to predict 2011 to 2023, it was off by about two-thirds of a year on average, and the true value was inside its range every year. That is encouraging, but 13 years is a much shorter test than the 50 years it is used for here.</p>
+          <p>Before using my own inputs, I gave the projection engine the UN&apos;s inputs and asked it to rebuild the UN&apos;s published projection. It stayed within 1% all the way to 2074. So the part that ages people forward, adds births and subtracts deaths does what it should.</p>
+          <p>I also tested the mortality model on years it had not seen. Trained on data up to 2010 and asked to predict 2011 to 2023, it was off by about two-thirds of a year on average, and the UN&apos;s estimate was inside its range every year. That is encouraging, but 13 years is a much shorter test than the 50 years it is used for here.</p>
         </Part>
         <Part id="result" title="What the projection says">
           <p>I then ran the projection from the census a thousand times, each run with a slightly different future for mortality and fertility. The spread of those runs gives the range. The population reaches about 3.74 million by 2050 and 4.66 million by 2074, with a 95% range of 4.35 to 4.98 million.</p>
-          <p>By 2074 that is about 0.7 million below the UN&apos;s figure. The model is not the reason: given the UN&apos;s inputs, it gives the UN&apos;s answer. The difference comes from starting at the census count.</p>
+          <p>By 2074 that is about 0.7 million below the UN&apos;s figure. Given the UN&apos;s inputs, my engine gives nearly the UN&apos;s answer. Almost all of the difference comes from starting at the census count.</p>
         </Part>
         <div className="essay-fig"><PopulationBars /></div>
         <Part id="dividend" title="More workers, then more elders">
           <p>The ages matter more than the total. Today there are about 77 dependents, mostly children, for every 100 Gambians of working age. By the 2070s there are about 50. Economists call this the demographic dividend: with more workers for each person they support, a country can grow faster, as South Korea and much of East Asia did. It only pays off if those workers find schooling and jobs.</p>
-          <p>The older population grows at the same time. The number of Gambians over 65 rises more than sevenfold, from about 73,000 to roughly 550,000, and their share from 3% to about 12%. For every 100 people of working age, the number over 65 goes from 5 to 18. The Gambia will stay young for decades, but it will need pensions and care for the elderly that it has barely begun to build. The cheapest time to start is during the dividend years, while the working population is large and the older one is still small.</p>
+          <p>The older population grows at the same time. The number of Gambians over 65 rises more than sevenfold, from about 73,000 to roughly 550,000, and their share from 3% to about 12%. For every 100 people of working age, the number over 65 goes from 5 to 18. The Gambia will stay young for decades, but it will need pensions and care for the elderly that it has barely begun to build. </p>
         </Part>
         <div className="essay-fig"><DependentBars /></div>
         <Part id="limits" title="What I&apos;m not sure about">
@@ -98,7 +99,7 @@ export default function GambiaResearchArticle() {
         </Part>
           <section id="bottom" className="essay-end">
             <h2>About 4.7 million</h2>
-            <p>Built in the open, on public data and with the UN&apos;s family of methods, an independent projection puts The Gambia at about 4.7 million people by 2074, below the figure in use today. That figure was set before the 2024 census, so a plan that still starts from it starts about 13% above the census count. The country is also entering years with fewer dependents for each worker, and those years come just before its population begins to age.</p>
+            <p>A plan that still starts from the UN&apos;s figure starts about 13% above the census count. The report has the full method, and the code is open.</p>
             <p className="cover-links"><a href={`${REPO}/blob/main/reports/research-report.md`} target="_blank" rel="noreferrer noopener" className="pill solid">Full technical report</a></p>
           </section>
         </article>

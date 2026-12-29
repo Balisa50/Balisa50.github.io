@@ -52,7 +52,7 @@ export function Shock() {
       </div>
       <div ref={ref} className="ticker mt-8">
         <p><strong>{done.toLocaleString("en-GB")}</strong> of {RUNS.toLocaleString("en-GB")} normal five-year runs</p>
-        <button type="button" className="again" onClick={again}>Run it again</button>
+        <button type="button" className="again" onClick={again}>Replay</button>
       </div>
       <div className="relative mt-6 h-64 border-b border-rule-strong sm:h-80">
         {HIST.map(([b], i) => (

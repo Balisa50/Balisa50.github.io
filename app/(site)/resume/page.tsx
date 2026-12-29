@@ -18,7 +18,7 @@ const PAPERS = [
   {
     year: "2026",
     title: "Why are mortality forecast intervals narrow when the input series is reconstructed? Evidence from The Gambia and thirty countries",
-    summary: "Standard models give The Gambia intervals two to five years wide against the United Nations' twenty. Smoothing in reconstructed records was the likely cause, but in thirty countries 79% of the difference between those with and without death registration came from the UN's intervals being wider."
+    summary: "Standard models give The Gambia intervals two to five years wide against the United Nations' twenty. Smoothing in reconstructed records explains little of the gap: in thirty countries, 79% of the difference between those with and without death registration came from the UN's intervals being wider."
   }
 ];
 
@@ -69,7 +69,7 @@ const PROJECTS = [
     name: "The Gambia 2074",
     tech: "Python, PyMC, NumPy, pandas",
     bullets: [
-      "Projected national population to 2074 for a country where death registration is incomplete, using Lee-Carter mortality in classical, Bayesian Poisson and coherent multi-country forms feeding a cohort-component model.",
+      "Projected national population to 2074 for a country where death registration is incomplete, using a Lee-Carter mortality model and a cohort-component engine, and compared it with Bayesian Poisson and coherent multi-country versions.",
       "Validated the engine against the United Nations projection to within 1 percent, and backtested the mortality forecast to a mean error of 0.65 years over 13 held-out years.",
       "Found that published UN figures sit about 13 percent above the 2024 census, and re-based the projection accordingly."
     ],

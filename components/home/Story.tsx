@@ -15,7 +15,7 @@ export function Story() {
           <h1><span>Abdoulie</span> <span>Balisa</span></h1>
           <div className="open-foot">
           <p className="open-role">Statistical modelling, machine learning, and the software around them.</p>
-          <p className="open-text"><Rich>Many of the models used to make decisions in West Africa were built on data from somewhere else: mortality tables, credit scores, screening tools. I am a final-year statistics student from The Gambia, and my work asks a simple question about them: =do they still hold here?=</Rich></p>
+          <p className="open-text"><Rich>Many of the models used to make decisions in West Africa were built on data from somewhere else: mortality tables, credit scores, screening tools. I am a final-year statistics student from The Gambia, and my research asks =whether a model still works in a country it was not built for=.</Rich></p>
           <div className="open-go">
             <a href="#research" className="pill solid">See the research</a>
             <a href="#work" className="pill">See the work</a>
@@ -26,11 +26,11 @@ export function Story() {
 
       <section id="research" className="part">
         <h2>Research</h2>
-        <p className="part-lead">I test that question on data the model has never seen, such as a whole country held out, and I report the result even when it goes against me. Where a method does hold up, I turn it into a working tool. So far that has produced two research papers, written up as working drafts, and the projects below, most of which you can try online.</p>
+        <p className="part-lead">My two papers test models on countries or years they were not trained on. Both are working drafts. Most of the projects below can be tried online.</p>
         <div className="asks">
           <article data-in className="piece-words">
             <h3>Can a model hear illness in a cough?</h3>
-            <p className="piece-text"><Rich>I trained a network to spot COVID-19 from a cough and tested it on nine countries it had never heard. I made it forget where each cough was recorded. It did, and =the illness still could not be found=.</Rich></p>
+            <p className="piece-text"><Rich>I trained a network to spot COVID-19 from a cough and tested it on nine countries it had never heard. I made it forget where each cough was recorded. In eight of the nine it did, and =the illness still could not be found=.</Rich></p>
             <p className="piece-links"><Link href="/papers/#site-invariant-cough-screening" className="pill">Read the cough study</Link></p>
           </article>
           <article data-in className="piece-words">

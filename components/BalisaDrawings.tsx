@@ -36,7 +36,7 @@ function Note({ x, y, children }: { x: number; y: number; children: string }) {
 
 function Sheet({ w, h, title, children }: { w: number; h: number; title: string; children: React.ReactNode }) {
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={title} className="block h-auto w-full min-w-[560px]" style={{ fontFamily: "var(--font-geist-sans), system-ui, sans-serif" }}>
+    <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={title} className="block h-auto w-full min-w-[560px]" style={{ fontFamily: "inherit" }}>
       <defs>
         <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0.5 8 4 0 7.5z" fill="#a8a8a8" />
