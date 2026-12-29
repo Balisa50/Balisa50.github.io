@@ -13,7 +13,7 @@ import { phase2026, type Phase } from "@/lib/elections";
 
 const ElectionNight = dynamic(() => import("./ElectionNight").then((m) => m.ElectionNight), {
   ssr: false,
-  loading: () => <div className="h-[60vh] animate-pulse bg-surface" aria-label="Loading the dashboard" />
+  loading: () => <div className="h-[60vh] animate-pulse rounded-3xl bg-surface" aria-label="Loading the dashboard" />
 });
 
 export function ElectionFold() {
@@ -62,7 +62,7 @@ export function ElectionFold() {
         aria-expanded={open}
         aria-controls="election-panel"
         onClick={() => toggle(!open)}
-        className="group flex w-full items-center justify-between gap-6 bg-ink px-5 py-5 text-left text-background transition-colors hover:bg-here sm:px-7 sm:py-6"
+        className="group flex w-full items-center justify-between gap-6 rounded-[24px] bg-here px-5 py-5 text-left text-background transition-colors hover:bg-ink sm:px-7 sm:py-6"
       >
         <span className="ui text-[clamp(1.125rem,2vw,1.625rem)] font-semibold leading-tight">
           {open ? "Close the dashboard" : phase === "counting" ? `Open the live dashboard, ${declared} of 53 in` : "Open the dashboard and replay either count"}
@@ -77,7 +77,7 @@ export function ElectionFold() {
         ref={panel}
         role="region"
         aria-label="Election dashboard"
-        className="grid transition-[grid-template-rows] duration-700 ease-[cubic-bezier(.2,.8,.2,1)]"
+        className="grid grid-cols-1 transition-[grid-template-rows] duration-700 ease-[cubic-bezier(.2,.8,.2,1)]"
         style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
         onTransitionEnd={(e) => {
           if (e.target === panel.current) setSettled(open);

@@ -86,11 +86,11 @@ export function SystemMap({ system }: { system: System }) {
                   aria-pressed={on === p.id}
                   onClick={() => setOn(p.id)}
                   onMouseEnter={() => setOn(p.id)}
-                  className={`ui min-h-14 min-w-[8.5rem] flex-1 border-2 px-3.5 py-3 text-left text-[1.0625rem] font-semibold leading-tight transition-colors duration-200 lg:flex-none ${
+                  className={`ui min-h-14 min-w-[8.5rem] flex-1 rounded-[16px] border-2 px-3.5 py-3 text-left text-[1.0625rem] font-semibold leading-tight transition-colors duration-200 lg:flex-none ${
                     on === p.id
-                      ? "border-ink bg-ink text-background"
+                      ? "border-here bg-here text-background"
                       : lit.has(p.id)
-                        ? `${p.check ? "border-elsewhere" : "border-here"} bg-background text-ink`
+                        ? "border-here bg-background text-ink"
                         : `${p.check ? "border-elsewhere" : "border-rule-strong"} bg-background text-text-secondary`
                   }`}
                 >

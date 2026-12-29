@@ -131,10 +131,10 @@ function Bullet({ children }: { children: React.ReactNode }) {
 
 export default function ResumePage() {
   return (
-    <main className="mx-auto w-full max-w-shell px-6 sm:px-10 py-20 md:py-24">
+    <main className="mx-auto w-full max-w-shell px-6 sm:px-[4vw] py-20 md:py-24">
       <header className="mb-16 flex flex-col items-start gap-4">
         <p className="label">Background</p>
-        <h1 className="display text-[clamp(2.25rem,5vw,3.75rem)]">
+        <h1 className="display text-[clamp(1.49rem,3.1vw,2.25rem)]">
           Abdoulie Balisa
         </h1>
         

@@ -71,7 +71,7 @@ export const SYSTEMS: Record<string, System> = {
         { id: "search", name: "Search", does: "Word matching and meaning together. The small model that compares meaning runs inside the app." }
       ],
       [{ id: "draft", name: "A model drafts", does: "It gets ten sections and must return each point with its section and an exact quote. If one free model is busy, another takes over." }],
-      [{ id: "check", name: "A program checks", check: true, does: "Ordinary code looks for every quote and number in the section named. If it is not there, the whole point is dropped. It also reads past the quote for words like unless." }],
+      [{ id: "check", name: "A program checks", check: true, does: "Ordinary code looks for every quote and number in the section named. It also reads past the quote for words like unless." }],
       [
         { id: "ans", name: "Answer and the law", does: "The short answer, the exact words highlighted, what to do next and which office can help." },
         { id: "law", name: "Only the law", does: "If nothing can be proven, or every model is busy, you still get the closest sections and the right office." }
@@ -127,7 +127,7 @@ export const SYSTEMS: Record<string, System> = {
       ],
       [
         { id: "price", name: "Premium", does: "Expected claims against expected premiums, both weighted by the chance of still being in force. Average $306 a year." },
-        { id: "test", name: "Held-out test", check: true, does: "Concordance 0.765 on the other 30%. The proportional hazards assumption is tested too, and BMI breaks it." }
+        { id: "test", name: "Held-out test", check: true, does: "The policies the model never saw, kept aside to score it, along with a check of its main assumption." }
       ],
       [{ id: "mc", name: "5,000 futures", does: "Five years of deaths and lapses, simulated 5,000 times, then again with 1.25, 1.6 and 2.5 times the deaths." }],
       [{ id: "cap", name: "Capital", does: "$8.19 million covers all but the worst year in 200, in normal conditions." }]

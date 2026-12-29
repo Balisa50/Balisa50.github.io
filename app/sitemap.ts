@@ -8,7 +8,7 @@ const BASE = "https://balisa50.github.io";
 
 // Top-level routes. /projects redirects to /work, so it is not listed —
 // a redirect in the sitemap is a soft 404 signal.
-const ROUTES = ["/", "/work", "/papers", "/about", "/contact", "/case-studies"];
+const ROUTES = ["/", "/work", "/papers", "/about", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

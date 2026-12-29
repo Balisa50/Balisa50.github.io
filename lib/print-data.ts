@@ -56,12 +56,12 @@ export const PRINT_ENTRIES: PrintEntry[] = [
       {
         src: "/figures/gambia-2074-backtest.png",
         caption:
-          "Backtest: fit to 2010, then predict 2011 to 2023. Mean error 0.65 years, with the observed value inside the 95 percent interval each year."
+          "Backtest: fit to 2010, then predict 2011 to 2023. Mean error 0.65 years, with the observed value inside the 95 percent interval each year. The bars show how far the forecast fell short."
       },
       {
         src: "/figures/gambia-2074-methods.png",
         caption:
-          "The three mortality methods against the UN. They agree on 2074 life expectancy to within about 0.8 years."
+          "How wide each method's 95 percent interval is in 2074, against the UN's. The three methods agree on 2074 life expectancy itself to within about 0.8 years."
       }
     ],
     stats: [

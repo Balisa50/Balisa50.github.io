@@ -96,7 +96,6 @@ const ALL_PROJECTS: Project[] = [
   },
   {
     slug: "balisa",
-    hidden: true,
     title: "Balisa",
     tagline: "A voice agent that runs my Windows laptop while I talk to it",
     description:
@@ -258,7 +257,7 @@ export const PROJECTS: Project[] = ALL_PROJECTS.filter((p) => !p.hidden);
 export const PROFILE = {
   name: "Balisa",
   fullName: "Abdoulie Balisa",
-  title: "Statistical AI, applied research and the systems around them",
+  title: "Statistics student. Statistical modelling, machine learning, and the software around them.",
   email: "abdouliebalisa904@gmail.com",
   github: "https://github.com/Balisa50",
   githubHandle: "Balisa50",

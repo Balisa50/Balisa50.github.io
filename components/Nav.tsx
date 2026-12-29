@@ -20,6 +20,18 @@ const normalise = (p: string) => (p !== "/" && p.endsWith("/") ? p.slice(0, -1) 
 export function Nav() {
   const current = normalise(usePathname() || "/");
   const [open, setOpen] = useState(false);
+  // Pages that open with a picture run it up behind the bar.
+  const home = ["/", "/about", "/contact"].includes(current);
+  const [solid, setSolid] = useState(false);
+
+  // There the bar is clear, and turns solid when the next section reaches it.
+  useEffect(() => {
+    const papers = home ? document.querySelector(".open ~ section, .lit ~ section") : null;
+    if (!papers) return setSolid(false);
+    const io = new IntersectionObserver(([e]) => setSolid(e.isIntersecting), { rootMargin: "1000000px 0px -85% 0px" });
+    io.observe(papers);
+    return () => io.disconnect();
+  }, [home, current]);
 
   useEffect(() => {
     if (!open) return;
@@ -33,8 +45,8 @@ export function Nav() {
   }, [open]);
 
   return (
-    <header data-room="ink" className="sticky top-0 z-50 !bg-background/90 backdrop-blur-xl">
-      <nav aria-label="Primary" className="mx-auto flex h-16 w-full max-w-shell items-center justify-between px-5 sm:px-10">
+    <header data-open={open} data-solid={solid} className={`sticky top-0 z-50 bg-background ${home ? "home-nav" : ""}`}>
+      <nav aria-label="Primary" className="mx-auto flex h-16 w-full max-w-shell items-center justify-between px-5 sm:px-[4vw]">
         <Link
           href="/"
           onClick={() => setOpen(false)}
@@ -60,7 +72,7 @@ export function Nav() {
                 </Link>
                 {active && (
                   <ViewTransition name="nav-mark" share="morph" default="none">
-                    <span className="absolute inset-x-0 bottom-1 h-[3px] bg-red" />
+                    <span className="absolute inset-x-0 bottom-1 h-[3px] rounded-full bg-here" />
                   </ViewTransition>
                 )}
               </li>
@@ -87,6 +99,7 @@ export function Nav() {
           {open ? "Close" : "Menu"}
         </button>
       </nav>
+      <span className="progress" aria-hidden="true" />
 
       <div
         id="menu"

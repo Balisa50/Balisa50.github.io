@@ -31,30 +31,31 @@ export function Mermaid({ chart, caption }: { chart: string; caption?: string })
 
         mermaid.initialize({
           startOnLoad: false,
-          // Matches the site rather than Mermaid's defaults: one accent, warm
-          // off-white, hairline borders, and the same two typefaces.
+          // Matches the site: black, white and one gold.
           theme: "base",
           themeVariables: {
-            background: "#FAFAF9",
-            primaryColor: "#F4F4F2",
-            primaryTextColor: "#1C1917",
-            primaryBorderColor: "#D6D3D1",
-            lineColor: "#A8A29E",
-            secondaryColor: "#EFF4FF",
-            tertiaryColor: "#FAFAF9",
+            background: "#111111",
+            primaryColor: "#1a1a1a",
+            primaryTextColor: "#f2f2f2",
+            primaryBorderColor: "#4a4a4a",
+            lineColor: "#a8a8a8",
+            secondaryColor: "#2a2214",
+            tertiaryColor: "#111111",
             fontFamily: "var(--font-display), system-ui, sans-serif",
             fontSize: "14px",
-            clusterBkg: "#FAFAF9",
-            clusterBorder: "#D6D3D1",
-            actorBkg: "#F4F4F2",
-            actorBorder: "#D6D3D1",
-            actorTextColor: "#1C1917",
-            actorLineColor: "#D6D3D1",
-            signalColor: "#78716C",
-            signalTextColor: "#1C1917",
-            labelBoxBkgColor: "#EFF4FF",
-            labelBoxBorderColor: "#D6D3D1",
-            sequenceNumberColor: "#FAFAF9"
+            clusterBkg: "#0a0a0a",
+            clusterBorder: "#4a4a4a",
+            actorBkg: "#1a1a1a",
+            actorBorder: "#4a4a4a",
+            actorTextColor: "#f2f2f2",
+            actorLineColor: "#4a4a4a",
+            signalColor: "#a8a8a8",
+            signalTextColor: "#f2f2f2",
+            labelBoxBkgColor: "#2a2214",
+            labelBoxBorderColor: "#e9be72",
+            sequenceNumberColor: "#000000",
+            labelTextColor: "#f2f2f2",
+            loopTextColor: "#f2f2f2"
           },
           flowchart: { curve: "basis", nodeSpacing: 40, rankSpacing: 55, padding: 12 },
           // The charts are ours, but strict is the right default and costs
@@ -84,7 +85,7 @@ export function Mermaid({ chart, caption }: { chart: string; caption?: string })
   return (
     <figure className="my-8">
       <div
-        className="mermaid-scroll border-y border-rule bg-white px-4 py-6"
+        className="mermaid-scroll rounded-[24px] border border-rule bg-surface px-4 py-6"
         // Hidden scrollbars are a site-wide rule, so a wide diagram still
         // scrolls, it just does not advertise it. The caption says so instead.
         style={{ overflowX: "auto" }}

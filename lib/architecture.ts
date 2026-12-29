@@ -48,7 +48,7 @@ export const ARCHITECTURE: Record<string, Architecture> = {
 
   balisa: {
     caption:
-      "The parts, and where each one runs. The models can only suggest an action. The parts in blue are ordinary code I can test, and they have the last word.",
+      "The parts, and where each one runs. The models can only suggest an action. The parts in gold are ordinary code I can test, and they have the last word.",
     drawn: "balisa-architecture",
     more: [
       {
@@ -82,7 +82,7 @@ export const ARCHITECTURE: Record<string, Architecture> = {
       {
         title: "Inside one turn of a long job",
         caption:
-          "Most of the work went into the blue boxes. A step without proof is tried another way, and after going in circles it has to write a new plan, twice at most, before it stops and tells me.",
+          "Most of the work went into the gold boxes. A step without proof is tried another way, and after going in circles it has to write a new plan, twice at most, before it stops and tells me.",
         drawn: "balisa-turn"
       }
     ],

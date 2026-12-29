@@ -1,4 +1,4 @@
-/** The one menu, used at the top and bottom of every page. */
+/** The one menu, at the top of every page. */
 export const LINKS = [
   { href: "/work", label: "Work" },
   { href: "/papers", label: "Research" },

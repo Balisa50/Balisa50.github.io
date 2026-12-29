@@ -202,7 +202,7 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
       "A FastAPI backend serving both copy and create endpoints, live on Hugging Face Spaces. A Next.js studio with a Create/Copy toggle, live on Vercel. All open source.",
     ],
     regret:
-      "The backend runs on Fly's no-card trial, so the machine sleeps after five minutes and cold-starts on the next request. Making it always-on is a card away. 512 MB is tight for the heavier copy-mode validation. DCR shows no memorisation empirically, but it is not a formal guarantee. I would add a differentially-private training option for a formal guarantee. Transaction data here is tabular. Real fraud is sequential, which is why I read TimeGAN. Extending both modes to time series is the next build. I would also push TSTR across all seven domains rather than mainly loans, and add a third mode that blends a handful of real rows with domain rules, for the user who has a little data and a lot of knowledge.",
+      "The backend runs on a free host that sleeps when nobody is using it, so the first request after a quiet spell is slow to start. DCR shows no memorisation empirically, but it is not a formal guarantee. I would add a differentially-private training option for a formal guarantee. Transaction data here is tabular. Real fraud is sequential, which is why I read TimeGAN. Extending both modes to time series is the next build. I would also push TSTR across all seven domains rather than mainly loans, and add a third mode that blends a handful of real rows with domain rules, for the user who has a little data and a lot of knowledge.",
     takeaway:
       "The GAN took three weeks. Proving the data was worth trusting took longer, and it meant replacing two metrics that flattered the model with two that did not.",
   },
@@ -1003,8 +1003,6 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
     outcome: [
       "10,000 synthetic policyholders with $493.7 million insured, priced from the life table up",
       "Average gross premium of $306 a year",
-      "5,000 simulated five-year totals: mean claims of $6.04 million, and $8.19 million at the 1-in-200 level",
-      "Under 1.6 times the deaths, mean claims reach $9.59 million, above the baseline 1-in-200 capital",
       "A seeded pipeline that has to reproduce the published results on every push",
       "It can also load a real policy file, though deaths would still be simulated"
     ],

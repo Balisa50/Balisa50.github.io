@@ -29,8 +29,6 @@ const config: Config = {
           faint: "rgb(var(--text-3) / <alpha-value>)"
         },
         here: "rgb(var(--here) / <alpha-value>)",
-        red: "rgb(var(--red) / <alpha-value>)",
-        "red-text": "rgb(var(--red-text) / <alpha-value>)",
         elsewhere: "rgb(var(--elsewhere) / <alpha-value>)",
         accent: { DEFAULT: "rgb(var(--here) / <alpha-value>)", soft: "rgb(var(--surface) / <alpha-value>)" },
         cyan: { DEFAULT: "rgb(var(--here) / <alpha-value>)", dark: "rgb(var(--here) / <alpha-value>)" },
@@ -46,7 +44,7 @@ const config: Config = {
         // One measure for prose, one for the page shell. Everything aligns to
         // these two, which is most of what "properly aligned" means here.
         prose: "68ch",
-        shell: "1360px"
+        shell: "1760px"
       },
       animation: {
         "fade-up": "fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both",

@@ -3,7 +3,7 @@
 /* Bumping this name is what evicts the previous cache on activate. Bump it
    whenever the strategy below changes, so returning visitors are not left
    being served by the old worker's rules. */
-const CACHE = "portfolio-v5";
+const CACHE = "portfolio-v6";
 const ASSETS = [
   "/favicon.svg",
   "/manifest.webmanifest"

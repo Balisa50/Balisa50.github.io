@@ -24,10 +24,10 @@ export function Record() {
   ];
   return (
     <section id="experience" data-room="ink" aria-labelledby="record-heading" className="scroll-mt-16">
-      <div className="mx-auto w-full max-w-shell px-5 py-20 sm:px-10 sm:py-28">
-        <h2 id="record-heading" className="display text-[clamp(3.195rem,7.1vw,6.39rem)]">Record</h2>
+      <div className="mx-auto w-full max-w-shell px-5 py-20 sm:px-[4vw] sm:py-28">
+        <h2 id="record-heading" className="display text-[clamp(2.11rem,4.4vw,3.83rem)]">Record</h2>
         {groups.map(([g, items]) => (
-          <div key={g} className="mt-12 grid grid-cols-1 gap-x-12 border-t-2 border-ink pt-4 lg:grid-cols-12">
+          <div key={g} className="mt-12 grid grid-cols-1 gap-x-12 border-t border-rule-strong pt-4 lg:grid-cols-12">
             <h3 className="ui text-[1.1875rem] font-semibold text-ink lg:col-span-3">{g}</h3>
             <ul className="lg:col-span-9">
               {items.map((it) => (
@@ -43,7 +43,7 @@ export function Record() {
             </ul>
           </div>
         ))}
-        <div id="certifications" className="mt-12 grid grid-cols-1 gap-x-12 border-t-2 border-ink pt-4 lg:grid-cols-12">
+        <div id="certifications" className="mt-12 grid grid-cols-1 gap-x-12 border-t border-rule-strong pt-4 lg:grid-cols-12">
           <h3 className="ui text-[1.1875rem] font-semibold text-ink lg:col-span-3">Certificates</h3>
           <ul className="flex flex-wrap gap-x-8 lg:col-span-9">
             {CERTIFICATES.map((c) => (
