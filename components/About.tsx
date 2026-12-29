@@ -24,7 +24,7 @@ export function About() {
               </p>
             </div>
           </div>
-          <Image src="/img/portrait.webp" alt="Abdoulie Balisa" width={1100} height={1386} priority sizes="(min-width: 1024px) 50vw, 110vw" className="-order-1 mt-16 h-auto w-full lg:absolute lg:-left-[7%] lg:bottom-0 lg:order-none lg:mt-0 lg:h-[82%] lg:w-[54%] lg:object-contain lg:object-[0%_100%]" />
+          <Image src="/img/portrait.webp" alt="Abdoulie Balisa" width={1100} height={1386} priority sizes="(min-width: 1024px) 40vw, 74vw" className="-order-1 mx-auto mt-20 h-auto w-[74%] lg:absolute lg:left-0 lg:bottom-0 lg:order-none lg:mt-0 lg:h-[64%] lg:w-[40%] lg:object-contain lg:object-[0%_100%]" />
         </div>
       </section>
 
