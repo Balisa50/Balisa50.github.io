@@ -20,7 +20,7 @@ const BACK = (oot.runs["2010"].rows as number[][]).filter(([y]) => y % 2 === 1).
 export function Population() {
   const slug = "gambia-population-projection";
   return (
-    <Frame slug={slug} name="population" onward={<>That problem, of a range that is too narrow, became <Link href="/papers/#reconstructed-mortality-uncertainty">one of my two papers</Link>.</>}>
+    <Frame slug={slug} name="population" onward={<>Why my range for life expectancy is so much narrower than the UN&rsquo;s became <Link href="/papers/#reconstructed-mortality-uncertainty">one of my two papers</Link>.</>}>
       <p className="cs-lead">
         How many classrooms, clinics and pensions will The Gambia need? Those plans rest on a population projection, and the
         UN&rsquo;s was finished before the 2024 census came out. I built another from the census itself.
@@ -30,16 +30,15 @@ export function Population() {
       <section><Ages /></section>
 
       <section id="three-numbers">
-        <h2>Three figures for 2074</h2>
-        <p>They answer different questions, and only the first is my projection.</p>
+        <h2>4.66 million, or 5.35?</h2>
+        <p>The first is my projection for 2074. The second is the UN&rsquo;s. They start from different counts.</p>
         <div className="cs-wide">
           <Results
             title="The Gambia in 2074, millions of people"
             head={["", "2074", "Starts from", "What it is"]}
             rows={[
               ["From the census", "4.66", "The 2024 census, 2.42 million", "My projection. In 95 of every 100 simulated futures it lands between 4.35 and 4.98."],
-              ["The UN's", "5.35", "The UN's estimate, 2.79 million in 2024", "Their published medium projection."],
-              ["The UN's, rebuilt", "5.30", "The UN's estimate, 2.79 million in 2024", "A test of my engine. I gave it everything the UN used, to see if it would reach the UN's answer."]
+              ["From the UN's estimate", "5.35", "2.79 million in 2024", "The UN's published medium projection."]
             ]}
             best={(r, i) => i === 1 && r[0] === "From the census"}
           />
@@ -49,10 +48,16 @@ export function Population() {
           between 4.66 and 5.35. I noticed it halfway through: the UN&rsquo;s figure for 2023, 2.73 million, is about 13% above what the
           census counted a year later. So I started again from the count.
         </p>
-        <div className="pair">
-          <WhatIf />
-          <Printed command="python src/projection.py" lines={CHECK} note="The rebuilt UN projection, year by year. “Ours” is my engine running on the UN's inputs, and WPP is the UN's own figure." />
-        </div>
+        <div className="cs-wide"><WhatIf /></div>
+      </section>
+
+      <section>
+          <h2>Can the engine be trusted?</h2>
+          <p>
+            Before using my own inputs I gave it the UN&rsquo;s, to see if it would reach the UN&rsquo;s answer. It came within 1%
+            every year. This run is only a check on the arithmetic, so its 5.30 million is not a forecast of mine.
+          </p>
+        <div className="cs-wide max-w-[44rem]"><Printed command="python src/projection.py" lines={CHECK} note="“Ours” is my engine running on the UN's inputs. WPP is the UN's own figure." /></div>
       </section>
 
       <section>

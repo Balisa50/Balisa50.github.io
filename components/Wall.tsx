@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { PROJECTS } from "@/lib/projects";
-import { DependentBars, PopulationBars } from "./Graphs";
+import { DependentBars, PopulationBars, VoteBars } from "./Graphs";
 import { LiveLink } from "./home/LiveLink";
 import { Reel } from "./Reel";
 
@@ -33,7 +33,7 @@ export function Wall({ slugs, home }: { slugs: string[]; home?: boolean }) {
         return (
           <article key={slug} id={slug} className="win">
             <div className="win-view">
-              {REELS[slug] ? <Reel name={REELS[slug][home ? 0 : 1]} title={p.title} /> : home ? <PopulationBars /> : <DependentBars />}
+              {home && slug === "election-night" ? <VoteBars /> : REELS[slug] ? <Reel name={REELS[slug][home ? 0 : 1]} title={p.title} /> : home ? <PopulationBars /> : <DependentBars />}
               <Link href={href} tabIndex={-1} aria-hidden="true" className="win-cover" />
             </div>
             <H className="display"><Link href={href}><ViewTransition name={`title-${slug}`} share="morph" default="none"><span>{p.title}</span></ViewTransition></Link></H>

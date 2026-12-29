@@ -17,8 +17,8 @@ const PAPERS = [
   },
   {
     year: "2026",
-    title: "Reconstructed mortality series understate forecast uncertainty: evidence from The Gambia and thirty countries",
-    summary: "Median innovation standard deviation is 2.95 where civil registration is complete and 1.02 where it is not (Mann-Whitney p < 0.0001), which accounts for prediction intervals two to five years wide against the United Nations' twenty."
+    title: "Why are mortality forecast intervals narrow when the input series is reconstructed? Evidence from The Gambia and thirty countries",
+    summary: "Standard models give The Gambia intervals two to five years wide against the United Nations' twenty. Smoothing in reconstructed records was the likely cause, but in thirty countries 79% of the difference between those with and without death registration came from the UN's intervals being wider."
   }
 ];
 

@@ -54,14 +54,14 @@ export const PAPERS: Paper[] = [
   {
     slug: "reconstructed-mortality-uncertainty",
     title:
-      "Reconstructed mortality series understate forecast uncertainty: evidence from The Gambia and thirty countries",
+      "Why are mortality forecast intervals narrow when the input series is reconstructed? Evidence from The Gambia and thirty countries",
     finding:
-      "Mortality forecasts for countries with incomplete death registration report intervals two to five years wide against the UN's twenty, and the gap traces to reconstruction smoothing away the variation the model estimates its uncertainty from.",
+      "For The Gambia, standard mortality models give 2074 intervals two to five years wide against the UN's twenty. Smoothing in the reconstructed records was the likely cause, and a direct test in thirty countries gives it only limited support.",
     summary:
-      "Lee-Carter in classical, Bayesian Poisson and coherent Li-Lee forms all place Gambian life expectancy in 2074 inside an interval far narrower than the United Nations reports. Three explanations are tested and the first two rejected: propagating disagreement between successive WPP revisions widens the interval by at most six per cent, and drift estimated on rolling windows varies no more than its own standard error. The absence of a long-run asymptote accounts for roughly fourteen per cent. The residual is multiplicative and independent of horizon, pointing at the innovation standard deviation. Across thirty countries the median is 2.95 where civil registration is complete and 1.02 where it is not; The Gambia sits at 1.02. A normalisation-invariant comparison gives a smaller separation, and the country groups also differ in income and age structure.",
+      "Lee-Carter in classical, Bayesian Poisson and coherent Li-Lee forms all place Gambian life expectancy in 2074 inside an interval about two to five years wide, against roughly twenty for the United Nations. The paper asks why, and does not establish which width is correct. Disagreement between successive UN revisions widens the interval by at most 6%, and drift varies by no more than its own standard error. Differences that build up with horizon account for roughly 14% of the gap. Across thirty countries the median innovation standard deviation is 2.95 where civil registration is complete and 1.02 where it is not, but this mostly does not reach the intervals: the UN interval is 3.85 times as wide as the Lee-Carter one without registration and 1.92 times with it, and 79% of that contrast comes from wider UN intervals. In a 29-year backtest, 95% Lee-Carter intervals covered 73% of years on average even in countries with registration.",
     year: 2026,
     pdf: "/papers/reconstructed-mortality-uncertainty.pdf",
-    pages: 12,
+    pages: 15,
     repo: "https://github.com/Balisa50/gambia-population-projection",
     articleUrl: "/research/gambia-2074",
     methods: ["Lee-Carter", "PyMC", "Li-Lee coherent", "Mann-Whitney", "Cohort-component"],

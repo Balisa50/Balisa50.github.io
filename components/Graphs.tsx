@@ -1,3 +1,5 @@
+import feed from "@/public/data/gambia-2026.json";
+import { CANDIDATES_2026 } from "@/lib/gambia2026";
 import e0 from "@/lib/viz/e0.json";
 import oot from "@/lib/viz/oot.json";
 import pop from "@/lib/viz/pop.json";
@@ -77,6 +79,25 @@ export function WidthBars() {
         {WIDTHS.map(([k, v], i) => <li key={k} className={i ? "" : "mine"}><span>{k}</span><div><i style={{ width: `${(v / 20) * 100}%` }} /></div><b>{v.toFixed(1)}</b></li>)}
       </ul>
       <p>95% interval for life expectancy at birth in The Gambia, in years.</p>
+    </figure>
+  );
+}
+
+/** The national result of 5 December 2026, from the same file the dashboard reads. */
+const TOTALS = feed.national.votes as Record<string, number>;
+const CAST = Object.values(TOTALS).reduce((a, b) => a + b, 0);
+const SHARES = CANDIDATES_2026.map((c) => [c.name, (100 * TOTALS[c.key]) / CAST] as [string, number]).sort((a, b) => b[1] - a[1]);
+export function VoteBars() {
+  const top = SHARES.slice(0, 4), rest = SHARES.slice(4).reduce((a, [, v]) => a + v, 0);
+  return (
+    <figure data-in className="rows">
+      <figcaption>Presidential election, December 2026, % of valid votes</figcaption>
+      <ul>
+        {[...top, [`${SHARES.length - 4} others`, rest] as [string, number]].map(([name, v], i) => (
+          <li key={name} className={i ? "" : "mine"} style={n(i)}><span>{name}</span><div><i style={{ width: `${v * 2}%` }} /></div><b>{v.toFixed(1)}</b></li>
+        ))}
+      </ul>
+      <p>{CAST.toLocaleString("en-GB")} valid votes, all 53 constituencies.</p>
     </figure>
   );
 }

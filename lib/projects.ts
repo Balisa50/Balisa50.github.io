@@ -221,7 +221,7 @@ const ALL_PROJECTS: Project[] = [
     title: "BS Real Estate",
     tagline: "A client website for a Gambian land and transport company",
     description:
-      "People buying land in The Gambia, many of them abroad, need to know the price, what they must pay first, and whether they can see the plot. I built this site for a company that sells land and delivers sand, gravel and rock. It lists the company's plots with their prices, works out the payment plan, prices a delivery, and takes bookings for a visit, by video call for buyers abroad. The staff add plots and change prices themselves from a private dashboard, so they do not need a developer for everyday updates.",
+      "People buying land in The Gambia, many of them abroad, need to know the price, what they must pay first, and whether they can see the plot. I built this site for a company that sells land and delivers sand, gravel and rock. It lists the company's plots with their prices, works out the payment plan, prices a delivery, and takes bookings for a visit, by video call for buyers abroad. The staff add plots and change prices themselves from a private dashboard.",
     tech: ["Next.js 16", "TypeScript", "Prisma 7", "PostgreSQL", "Tailwind"],
     github: "https://github.com/Balisa50/bs-real-estate",
     githubRepo: "Balisa50/bs-real-estate",

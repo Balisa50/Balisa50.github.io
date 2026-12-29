@@ -37,8 +37,7 @@ export function About() {
             <p>
               I care more about whether a number can be trusted than about how good it looks. So before I believe a model
               I look for the test most likely to break it. The cough model was tried on nine countries, each one held out
-              in turn, and it did not hold. One of my two working papers reports that negative result, and I would rather
-              publish it than tune until something is significant.
+              in turn, and it did not hold. That negative result is one of my two working papers.
             </p>
             <p>
               The mortality forecast had to predict 13 years I had hidden from it. It missed by 0.65 years on average, and
@@ -46,16 +45,12 @@ export function About() {
               never seen. One variable broke an assumption, and its page says so.
             </p>
             <p>
-              I also build the software around the model, in Python and TypeScript, because a forecast nobody can open is
-              not much use to the people it is about. Most of what is here can be opened and tried, and the code is public
-              where the data allows.
+              I write the software too, in Python and TypeScript. Most of these projects are open to try, and the code is public where the data allows.
             </p>
           </div>
           <h2 className="display mt-24 text-[clamp(2.11rem,4.4vw,3.83rem)]">Where my work is going</h2>
           <p className="measure mt-8 text-[1.1875rem] leading-[1.6] text-text-secondary">
-            One question runs through both of my papers: does a model, and the uncertainty it reports, still hold when it is
-            used in a country it was not built for? It matters most in places like The Gambia, where models are often
-            borrowed from elsewhere. I intend to keep working on it, with more depth in Bayesian methods and in mortality and
+            One question runs through both of my papers: does a model, and the uncertainty it reports, still hold in a country it was not built for? I intend to keep working on it, with more depth in Bayesian methods and in mortality and
             risk modelling. Alongside my coursework I am studying for the actuarial exams.
           </p>
         </div>

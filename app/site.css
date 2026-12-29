@@ -347,8 +347,15 @@ main { overflow-x: clip; }
 
 /* ---------- about and contact ---------- */
 .about-lead { max-width: 46em; font-size: clamp(1.25rem, 1.75vw, 1.6875rem); line-height: 1.5; letter-spacing: -0.015em; color: rgb(var(--text)); }
-.ways, .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 4vw; margin-top: 3rem; }
-.ways h3, .tools h3 { font-size: clamp(1.375rem, 1.8vw, 1.75rem); font-weight: 650; line-height: 1.15; letter-spacing: -0.025em; color: #fff; } .ways p, .tools p { margin-top: 1rem; font-size: 1.125rem; line-height: 1.55; color: rgb(var(--text)); } .ways p:last-child { color: rgb(var(--text-2)); }
+.kit { display: grid; gap: 2rem 4vw; margin-top: 3.5rem; padding-top: 2.25rem; border-top: 1px solid rgb(var(--rule-2)); }
+.kit h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
+.kit ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 2.75rem 1rem; }
+.kit svg { width: 3.25rem; height: 3.25rem; fill: #fff; transition: fill 0.25s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); } .kit li:hover svg { fill: var(--tone); transform: translateY(-4px); }
+.kit span { display: block; margin-top: 1rem; font-size: 1.0625rem; font-weight: 500; color: rgb(var(--text)); }
+.kit p { max-width: 41rem; margin-top: 2.5rem; font-size: 1.125rem; line-height: 1.55; color: rgb(var(--text-2)); }
+@media (min-width: 1024px) { .kit { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } }
+@media (max-width: 520px) { .kit ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem 0.75rem; } .kit svg { width: 2.75rem; height: 2.75rem; } .kit span { font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .kit svg { transition: none; } .kit li:hover svg { transform: none; } }
 .touch { flex: 1; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; gap: 4rem 7vw; max-width: 1760px; margin-inline: auto; width: 100%; padding: clamp(3rem, 8svh, 7rem) 4vw clamp(4rem, 9svh, 7rem); }
 .touch h1 { font-size: clamp(3rem, 6.4vw, 7rem); line-height: 0.95; } .touch > div > p { max-width: 30rem; margin-top: 1.75rem; font-size: 1.1875rem; line-height: 1.55; color: rgb(var(--text)); }
 .touch .touch-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; max-width: none; } .touch-mail a { font-size: clamp(1.1875rem, 1.7vw, 1.5rem); font-weight: 650; color: #fff; overflow-wrap: anywhere; } .touch-mail a:hover { color: var(--tone); }
@@ -359,7 +366,7 @@ main { overflow-x: clip; }
 .write legend, .write > label { font-size: 1.0625rem; font-weight: 600; color: #fff; } .write fieldset > div { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
 .write fieldset label { position: relative; } .write fieldset input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .write fieldset span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.125rem; border: 1px solid rgb(var(--rule-2)); border-radius: 999px; font-size: 1rem; font-weight: 550; color: rgb(var(--text)); transition: background-color 0.2s, color 0.2s; } .write input:checked + span { background: var(--tone); border-color: var(--tone); color: #000; } .write input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
 .write > label input, .write textarea { display: block; width: 100%; margin-top: 0.625rem; padding: 0.875rem 1.125rem; border: 1px solid rgb(var(--rule-2)); border-radius: 18px; background: #000; font-size: 1.0625rem; font-weight: 400; color: #fff; resize: vertical; } .write .pill { justify-self: start; }
-@media (max-width: 1023px) { .touch, .essay-part { grid-template-columns: minmax(0, 1fr); } .essay-part h2 { position: static; } .ways, .tools { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1023px) { .touch, .essay-part { grid-template-columns: minmax(0, 1fr); } .essay-part h2 { position: static; } }
 @media (max-width: 767px) { .essay-facts { grid-template-columns: minmax(0, 1fr); } .cols.one .cols-plot { gap: 2%; } .rows.stack li { grid-template-columns: 1fr; } .rows.stack li > div { grid-row: auto; } }
 .part-lead { max-width: 44rem; margin-top: 2rem; font-size: clamp(1.1875rem, 1.6vw, 1.5rem); line-height: 1.5; color: rgb(var(--text)); }
 .win .win-note { font-size: 0.9375rem; color: rgb(var(--text-2)); }

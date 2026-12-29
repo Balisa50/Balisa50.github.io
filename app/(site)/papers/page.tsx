@@ -71,10 +71,10 @@ export default function PapersPage() {
                 checks them.
               </p>
               <p>
-                In both studies the answer has been &ldquo;not as well as reported&rdquo;. Mortality
-                forecasts for countries with incomplete death registration give intervals two to five years wide where
-                the UN gives twenty, because reconstruction smooths away the variation the model learns its uncertainty
-                from. And removing a recording-site bias from cough audio did not reveal a disease signal underneath.
+                In both studies my first explanation did not hold up. I thought The Gambia&rsquo;s forecasts were so
+                sure of themselves because its death records had been rebuilt and smoothed. Tested in thirty countries,
+                that explained little of it. And removing a recording-site bias from cough audio did not reveal a
+                disease signal underneath.
               </p>
               <p>
                 Each study holds out data the model never saw, such as an entire country or a run of recent years. The
@@ -111,15 +111,23 @@ export default function PapersPage() {
               <li><b>Do the UN&rsquo;s own revisions disagree?</b>They do, a little. Carrying that through widens my range by 6% at most.</li>
               <li><b>Is the trend itself unstable?</b>No. Measured over different stretches of years, it moves no more than its own error.</li>
               <li><b>Is a long-run ceiling missing?</b>That is some of it, about 14%.</li>
-              <li><b>Is the history too smooth?</b>This is most of it. Where deaths are not all registered, the past has been rebuilt by a model, and the bad years are smoothed away.</li>
+              <li><b>Is the history too smooth?</b>I was fairly sure this was the answer. Where deaths are not all registered, the past is rebuilt by a model and the bad years are smoothed away. So I tested it.</li>
             </ol>
             <div className="paper-cols">
               <div className="paper-text">
                 <h3>Thirty countries, side by side</h3>
                 <p>A forecast learns how uncertain to be from how much its history jumps from year to year. I measured that jump for thirty countries. Where deaths are registered the median is 2.95. Where the series is rebuilt it is 1.02, and The Gambia sits exactly there.</p>
-                <p>So a narrow range for such a country says more about how its data was made than about its future.</p>
-                <h3>Why this is not proof</h3>
-                <p>The two groups of countries also differ in income and in age, so what I show is an association. A comparison that does not depend on how the model is scaled gives a smaller gap.</p>
+                <h3>Then the direct test</h3>
+                <p>If smoothing were the reason, the forecast ranges themselves should be much narrower where the past is rebuilt. They are only a little narrower, and that could be chance. Most of the difference, 79%, comes from the other side: the UN gives wider ranges to those countries.</p>
+                <p>The UN&rsquo;s range was the wider one in all thirty, even where every death is registered. And when I hid 29 years from the model, its 95% range caught only 73% of them on average in the countries with the best records.</p>
+                <p>Which range is right for The Gambia is still open. The two groups also differ in income and age, so this cannot be put down to registration alone.</p>
+                <Results
+                  title="Range widths in years, typical country"
+                  head={["", "Registered", "Rebuilt", "The Gambia"]}
+                  rows={[["United Nations", "5.56", "9.22", "9.39"], ["My model", "2.81", "2.43", "2.37"], ["UN divided by mine", "1.92", "3.85", "3.96"]]}
+                  best={(r, i) => i > 0 && r[0] === "UN divided by mine"}
+                  note="Medians of 15 countries in each group, averaged over forecasts of 1, 10, 25 and 50 years."
+                />
               </div>
               <Results
                 title="Yearly movement in death rates, 30 countries"

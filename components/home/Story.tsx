@@ -34,8 +34,8 @@ export function Story() {
             <p className="piece-links"><Link href="/papers/#site-invariant-cough-screening" className="pill">Read the cough study</Link></p>
           </article>
           <article data-in className="piece-words">
-            <h3>Why do some forecasts look too sure?</h3>
-            <p className="piece-text"><Rich>Many countries do not register every death, so their history is rebuilt by models. The rebuilding =smooths out the bad years=, and a forecast trained on it looks *more certain than it should*.</Rich></p>
+            <h3>Why is my forecast so sure of itself?</h3>
+            <p className="piece-text"><Rich>My range for life expectancy in The Gambia is *four to eight times narrower* than the UN’s. I blamed the rebuilt death records. Then I tested that in thirty countries, and =it explained little of it=.</Rich></p>
             <p className="piece-links"><Link href="/papers/#reconstructed-mortality-uncertainty" className="pill">Read the forecast study</Link></p>
           </article>
         </div>
@@ -43,9 +43,9 @@ export function Story() {
 
       <section id="work" className="part">
         <h2>Projects</h2>
-        <Wall home slugs={["balisa", "gambia-legal-aid", "gambia-population-projection", "nova"]} />
+        <Wall home slugs={["balisa", "gambia-legal-aid", "gambia-population-projection", "election-night", "nova"]} />
         <p className="rest">
-          Also here: <Link href="/case-studies/election-night/">the live count of the 2026 election</Link>, <Link href="/case-studies/ayat/">a map of the Qur&rsquo;an by meaning</Link>, <Link href="/case-studies/life-insurance-risk/">a life insurance model</Link> and <Link href="/work/">the rest of my work</Link>.
+          Also here: <Link href="/case-studies/ayat/">a map of the Qur&rsquo;an by meaning</Link>, <Link href="/case-studies/life-insurance-risk/">a life insurance model</Link> and <Link href="/work/">the rest of my work</Link>.
         </p>
       </section>
     </div>

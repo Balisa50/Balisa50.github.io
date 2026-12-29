@@ -17,7 +17,7 @@ export default function WorkPage() {
         <div className="mx-auto w-full max-w-shell px-5 pb-14 pt-10 sm:px-[4vw] sm:pb-20 sm:pt-14">
           <h1 className="display text-[clamp(3.25rem,8.5vw,8.5rem)]">Work</h1>
           <p className="mb-14 mt-6 max-w-[34em] text-[clamp(1.1875rem,1.7vw,1.5rem)] leading-[1.45] text-text-secondary">
-            Most of these projects began with something that is not yet known, or not yet usable, in The Gambia or the wider region. The question comes first and the method follows from it.</p>
+            Most of these projects began with something that is not yet known, or not yet usable, in The Gambia or the wider region. </p>
           <Wall slugs={["gambia-legal-aid", "election-night", "ayat", "gambia-population-projection", "nova", "balisa", "life-insurance-risk"]} />
         </div>
       </section>

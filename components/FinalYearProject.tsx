@@ -20,8 +20,7 @@ export function FinalYearProject() {
         </div>
         <p className="prose-body text-text-secondary lg:col-span-5 lg:pt-10">
           A pipeline for deciding whether a credit-risk model can be trusted before it is used. It is built around one
-          rule: the model is judged on loans from a later period than the ones it learned from, because that is how it
-          will be used. The case study uses LendingClub loan data.
+          rule: the model is judged on loans from a later period than the ones it learned from. The case study uses LendingClub loan data.
         </p>
       </div>
       <ol className="mt-14 grid grid-cols-1 gap-y-8 md:grid-cols-[60fr_20fr_20fr] md:gap-y-0">
