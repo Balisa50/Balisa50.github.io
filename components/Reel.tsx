@@ -15,11 +15,19 @@ export function Reel({ name, title }: { name: string; title: string }) {
       else v.pause();
     }, { threshold: 0.35 });
     io.observe(v);
-    return () => io.disconnect();
-  }, []);
+    // The still picture waits until the reader comes near it, so it never holds up the top of the page.
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      v.poster = `/clips/${name}.jpg`;
+      near.disconnect();
+    }, { rootMargin: "1500px 0px" });
+    if (document.readyState === "complete") near.observe(v);
+    else addEventListener("load", () => near.observe(v), { once: true });
+    return () => { io.disconnect(); near.disconnect(); };
+  }, [name]);
   return (
     <>
-      <video ref={video} src={`/clips/${name}.mp4`} poster={`/clips/${name}.jpg`} width={1120} height={700} muted loop playsInline preload="none" aria-label={`Recording of ${title} being used`} onPlay={() => setOn(true)} onPause={() => setOn(false)} />
+      <video ref={video} src={`/clips/${name}.mp4`} width={1120} height={700} muted loop playsInline preload="none" aria-label={`Recording of ${title} being used`} onPlay={() => setOn(true)} onPause={() => setOn(false)} />
       <button type="button" className="reel-stop" aria-label={`${on ? "Pause" : "Play"} the recording of ${title}`} onClick={() => {
         const v = video.current!;
         stopped.current = !v.paused;

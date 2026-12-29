@@ -368,3 +368,27 @@ main { overflow-x: clip; }
 @media (max-width: 767px) { .essay-facts { grid-template-columns: minmax(0, 1fr); } .cols.one .cols-plot { gap: 2%; } .rows.stack li { grid-template-columns: 1fr; } .rows.stack li > div { grid-row: auto; } }
 .part-lead { max-width: 44rem; margin-top: 2rem; font-size: clamp(1.1875rem, 1.6vw, 1.5rem); line-height: 1.5; color: rgb(var(--text)); }
 .win .win-note { font-size: 0.9375rem; color: rgb(var(--text-2)); }
+
+/* ---------- everyone, by age ---------- */
+.ages h2 { text-wrap: balance; font-size: clamp(2rem, 4vw, 3.75rem); font-weight: 700; line-height: 1; letter-spacing: -0.045em; color: #fff; }
+.ages > p { max-width: 40rem; margin-top: 1.25rem; font-size: 1.1875rem; line-height: 1.5; color: rgb(var(--text)); } .ages mark { padding: 0 0.25em; border-radius: 0.35em; background: var(--tone); color: #000; }
+.ages-pair { display: grid; gap: 3rem clamp(2.5rem, 6vw, 6rem); margin-top: 3rem; } @media (min-width: 900px) { .ages-pair { grid-template-columns: 1fr 1fr; } }
+.ages h3 { display: flex; align-items: baseline; justify-content: space-between; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; color: #fff; } .ages h3 span { font-size: 1.125rem; font-weight: 500; letter-spacing: 0; color: rgb(var(--text-2)); }
+.ages-row { display: grid; grid-template-columns: 1fr 3.75rem 1fr; align-items: center; height: 1.375rem; font-size: 0.9375rem; font-variant-numeric: tabular-nums; text-align: center; color: rgb(var(--text-2)); }
+.ages-head { height: 2.5rem; margin-top: 0.75rem; } .ages-head span:first-child { text-align: right; } .ages-head span:last-child { text-align: left; }
+.ages-row i { height: 1.125rem; border-radius: 0 5px 5px 0; background: rgb(var(--text-3)); } .ages-row i:first-child { justify-self: end; border-radius: 5px 0 0 5px; }
+.ages-row.on { color: #fff; } .ages-row.on i { background: var(--tone); }
+.ages-pair figure > p { margin-top: 1.25rem; font-size: 1.0625rem; line-height: 1.5; color: rgb(var(--text)); } .ages strong { font-weight: 600; color: #fff; }
+.ages > .ages-note { font-size: 1rem; color: rgb(var(--text-2)); }
+
+/* ---------- one run, second by second ---------- */
+.trace { margin-top: 4rem; padding: clamp(1.25rem, 3vw, 3rem); border-radius: 28px; background: rgb(var(--surface)); }
+.trace h3 { font-size: clamp(1.75rem, 2.6vw, 2.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.04em; color: #fff; }
+.trace ol { margin-top: 2rem; } .trace li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); }
+.trace li > span { padding-top: 0.1rem; font-size: 1.0625rem; font-variant-numeric: tabular-nums; color: rgb(var(--text-2)); }
+.trace li > p { position: relative; max-width: 46rem; padding: 0 0 1.75rem 2rem; border-left: 2px solid rgb(var(--rule-2)); font-size: 1.1875rem; line-height: 1.45; color: rgb(var(--text)); } .trace li:last-child > p { padding-bottom: 0; }
+.trace li > p::before { content: ""; position: absolute; left: -0.5rem; top: 0.35rem; width: 0.875rem; height: 0.875rem; border-radius: 50%; background: rgb(var(--text-3)); }
+.trace .on > p { font-weight: 600; color: #fff; } .trace .on > p::before { background: var(--tone); }
+.trace b { display: inline-block; margin-left: 0.75rem; padding: 0.1rem 0.75rem; border-radius: 999px; background: var(--tone); font-size: 0.9375rem; font-weight: 600; color: #000; }
+.trace figcaption { margin-top: 2rem; font-size: 1rem; color: rgb(var(--text-2)); }
+@media (max-width: 480px) { .trace b { display: block; width: fit-content; margin: 0.4rem 0 0; } .trace li { grid-template-columns: 3.75rem minmax(0, 1fr); } .trace li > p { padding-left: 1.25rem; font-size: 1.0625rem; } }

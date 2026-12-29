@@ -16,6 +16,25 @@ export interface System {
 }
 
 export const SYSTEMS: Record<string, System> = {
+  balisa: {
+    start: "again",
+    columns: [
+      [
+        { id: "order", name: "One order", does: "Said or typed once, in my own words. After that I am only needed for a yes." },
+        { id: "look", name: "Look", does: "It reads the window through the same tree Windows keeps for screen readers: every button, box and line of text, with no mouse and no screenshot." },
+        { id: "notes", name: "Notes on disk", does: "The steps, what is proven and what was already tried. If the run is cut off, it goes on from here." }
+      ],
+      [{ id: "plan", name: "The model plans", does: "It writes the steps and proposes the next few actions. It can only suggest. It cannot press anything itself." }],
+      [{ id: "gate", name: "The program decides", check: true, does: "Anything that would delete, send or buy waits for my yes. A click is tied to the thing it saw, so if that is gone, nothing is pressed." }],
+      [{ id: "act", name: "Act", does: "Open, press, type or read, in a window of its own, while I use the rest of the laptop." }],
+      [{ id: "again", name: "Look again", check: true, does: "The window is read after the action. A step only counts as done when something on the page proves it." }],
+      [
+        { id: "retry", name: "No proof", does: "The failure goes back to the model, which must try another way. After going in circles it has to write a new plan, twice at most, and then it stops and tells me." },
+        { id: "judge", name: "A second judge", check: true, does: "Before it may say finished, a separate check reads the order, the proofs and the window, and can send it back." }
+      ]
+    ],
+    links: [["order", "plan"], ["look", "plan"], ["notes", "plan"], ["plan", "gate"], ["gate", "act"], ["act", "again"], ["again", "retry"], ["again", "judge"]]
+  },
   "gambia-population-projection": {
     start: "engine",
     columns: [

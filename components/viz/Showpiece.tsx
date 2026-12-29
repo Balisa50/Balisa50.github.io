@@ -1,3 +1,4 @@
+import { Ages, WhatIf } from "./Ages";
 import oot from "@/lib/viz/oot.json";
 import { QuoteCheck } from "./QuoteCheck";
 import { Shock } from "./Shock";
@@ -31,15 +32,18 @@ export function Showpiece({ slug }: { slug: string }) {
     case "gambia-population-projection":
       return (
         <>
-          <p className="max-w-[60ch] text-[1.125rem] leading-[1.55] text-text-secondary">Out of a thousand simulated futures, ninety-five in every hundred end between 4.35 and 4.98 million in 2074. The gap to the UN comes from starting at the 2024 census, which counted 2.42 million.</p>
-          <div className="mt-14 grid grid-cols-1 items-start gap-x-14 gap-y-14 lg:grid-cols-2">
+          <Ages />
+          <div className="mt-20 grid grid-cols-1 items-start gap-x-14 gap-y-14 lg:grid-cols-2">
+            <div className="grid gap-y-14">
+              <WhatIf />
+              <Printed command="python src/projection.py" lines={CHECK} note="Given the UN's own inputs, my engine lands within 1% of the UN's answer." />
+            </div>
             <Results
               title="Fitted to 2010, then asked about the next thirteen years"
               head={["Year", "Forecast", "UN estimate", "95% range"]}
               rows={BACK}
               note="Life expectancy at birth. The average miss is 0.65 years, and the estimate falls inside the range in all thirteen years. Fitted only to 1980, the same model misses by 4.43 years."
             />
-            <Printed command="python src/projection.py" lines={CHECK} note="Given the UN's own inputs, my engine lands within 1% of the UN's answer." />
           </div>
         </>
       );

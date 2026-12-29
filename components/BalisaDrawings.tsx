@@ -85,46 +85,7 @@ export function BalisaArchitecture() {
   );
 }
 
-export function BalisaTurn() {
-  return (
-    <Sheet w={720} h={400} title="One turn of a long job: look, plan, ask me if it is risky, press, look for proof, save, and either go on or finish after a separate check.">
-      <Line d="M162 45H198" />
-      <Line d="M352 45H388" />
-      <Line d="M542 45H578" />
-      <Note x={548} y={37}>yes</Note>
-      <Line d="M465 70V228" />
-      <Note x={473} y={150}>no</Note>
-      <Line d="M645 70V255H542" />
-      <Line d="M390 255H352" />
-      <Line d="M275 230V182" />
-      <Note x={283} y={211}>no</Note>
-      <Line d="M275 130V72" />
-      <Line d="M200 255H164" />
-      <Note x={171} y={247}>yes</Note>
-      <Line d="M92 280V338" />
-      <Line d="M22 365H8V45H20" />
-      <Note x={16} y={160}>yes, next turn</Note>
-      <Line d="M162 365H198" />
-      <Note x={171} y={357}>no</Note>
-      <Line d="M352 365H408" />
-      <Note x={359} y={357}>agrees</Note>
-
-      <Box x={22} y={20} w={140} lines={["Look at", "the window"]} />
-      <Box x={200} y={20} w={152} lines={["Planning model", "picks next steps"]} />
-      <Box x={390} y={20} w={152} lines={["Would it delete,", "send or buy?"]} tone="mine" />
-      <Box x={580} y={20} w={130} lines={["Wait for", "my yes"]} />
-      <Box x={200} y={130} w={152} lines={["Try another way,", "or a new plan"]} />
-      <Box x={390} y={230} w={152} lines={["Press the thing", "it saw"]} />
-      <Box x={200} y={230} w={152} lines={["Is the proof", "on the page?"]} tone="mine" />
-      <Box x={22} y={230} w={140} lines={["Mark it done,", "save to disk"]} />
-      <Box x={22} y={340} w={140} lines={["Anything left?"]} />
-      <Box x={200} y={340} w={152} lines={["A separate check", "of the result"]} tone="mine" />
-      <Box x={410} y={340} w={132} lines={["Tell me", "the result"]} tone="ends" />
-    </Sheet>
-  );
-}
-
-const DRAWN = { "balisa-architecture": BalisaArchitecture, "balisa-turn": BalisaTurn };
+const DRAWN = { "balisa-architecture": BalisaArchitecture };
 export type DrawnName = keyof typeof DRAWN;
 
 export function Drawn({ name, caption }: { name: DrawnName; caption: string }) {

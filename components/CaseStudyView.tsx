@@ -52,7 +52,7 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
       <Nav />
       <main id="main">
         <header id="top"><Cover slug={slug} problem={study.problem} /></header>
-        {slug !== "balisa" && <section data-room="ink" aria-label="Try it">
+        {slug !== "balisa" && <section data-room="ink" aria-label="What it produced">
           <div className={`${WRAP} py-12 sm:py-16`}><Showpiece slug={slug} /></div>
           {slug === "election-night" && <div id="election" className={`${WRAP} scroll-mt-20 pb-12 sm:pb-16`}><ElectionFold /></div>}
         </section>}
@@ -97,6 +97,17 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
                   <Picture drawing={d} />
                 </div>
               ))}
+              {arch?.trace && (
+                <figure className="trace">
+                  <h3>{arch.trace.title}</h3>
+                  <ol>
+                    {arch.trace.lines.map(([at, did, shows]) => (
+                      <li key={at} className={shows ? "on" : undefined}><span>{at}</span><p>{did}{shows && <b>{shows}</b>}</p></li>
+                    ))}
+                  </ol>
+                  <figcaption>{arch.trace.caption}</figcaption>
+                </figure>
+              )}
               {arch?.log && (
                 <div className="mt-16">
                   <h3 className="text-[1.5rem] font-medium leading-snug text-ink">{arch.log.title}</h3>

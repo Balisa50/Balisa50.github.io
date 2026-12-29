@@ -293,7 +293,10 @@ export function Portrait({ scene = "home" }: { scene?: Scene }) {
       cv.parentElement!.dataset.live = "true";
       wake();
     };
-    photo.src = "/img/abdoulie.webp";
+    // The page itself comes first. Until this starts, the plain photo is showing.
+    const begin = () => { if (!off) photo.src = "/img/abdoulie.webp"; };
+    if (document.readyState === "complete") begin();
+    else addEventListener("load", begin, { once: true });
     return () => {
       off = true;
       cancelAnimationFrame(raf);

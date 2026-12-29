@@ -29,6 +29,8 @@ export interface Architecture extends Drawing {
   /** Further drawings under a heading of their own, for a system where the order of events matters as much as the parts. */
   more?: Array<Drawing & { title: string }>;
   /** Lines from a real run, copied from the log and only shortened. */
+  /** What happened in one run: the second, what it did, and what that line shows. */
+  trace?: { title: string; caption: string; lines: ([string, string] | [string, string, string])[] };
   log?: { title: string; caption: string; lines: string[] };
 }
 
@@ -48,9 +50,14 @@ export const ARCHITECTURE: Record<string, Architecture> = {
 
   balisa: {
     caption:
-      "The parts, and where each one runs. The models can only suggest an action. The parts in gold are ordinary code I can test, and they have the last word.",
+      "A long job goes round one loop: look, plan, decide, act, look again. The model can only suggest an action. The parts marked as checks have the last word.",
     drawn: "balisa-architecture",
     more: [
+      {
+        title: "The parts, and where each one runs",
+        caption: "The parts in gold are ordinary code I can test.",
+        drawn: "balisa-architecture"
+      },
       {
         title: "One order, from start to end",
         caption:
@@ -78,16 +85,24 @@ export const ARCHITECTURE: Record<string, Architecture> = {
   end
   Job->>Win: Look once more
   Job-->>Me: Finished, with the result`
-      },
-      {
-        title: "Inside one turn of a long job",
-        caption:
-          "Most of the work went into the gold boxes. A step without proof is tried another way, and after going in circles it has to write a new plan, twice at most, before it stops and tells me.",
-        drawn: "balisa-turn"
       }
     ],
+    trace: {
+      title: "A mistake it caught by itself",
+      caption:
+        "From the run in the recording on the front page, 29 December 2026: 11 turns, 127 seconds. Some lines are joined, nothing is left out.",
+      lines: [
+        ["34 s", "Opens the to-do page and types in all six tasks."],
+        ["49 s", "Ticks Old notes and Old receipts."],
+        ["60 s", "Types Wash clothes a second time.", "The mistake"],
+        ["68 s", "Presses Clear completed. One action before it had no name the program knows, so the program refused it."],
+        ["71 s", "Reads the page: \u201c5 items left!\u201d There should be four.", "Caught"],
+        ["101 s", "Writes a new step for itself, \u201cRefresh the TodoMVC page to start clean\u201d, and does the whole job again."],
+        ["125 s", "Reads the page: \u201c4 items left!\u201d Only now may it say it is finished.", "Proven"]
+      ]
+    },
     log: {
-      title: "A few lines from a real run",
+      title: "A few lines from another run",
       caption:
         "The order was to add ten tasks to a public to-do page, clear those with Gemini in the name and leave the rest. At turn 6 it looked for one that was already gone, and pressed nothing. An earlier version pressed its neighbour.",
       lines: [
