@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Opens the election dashboard inside its room on the home page. The dashboard
+ * Opens the election dashboard inside its case study. The dashboard
  * is a separate chunk, so the page stays light until someone asks for it.
  * A link to #election opens it directly.
  */

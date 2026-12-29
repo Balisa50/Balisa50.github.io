@@ -29,6 +29,7 @@ const config: Config = {
           faint: "rgb(var(--text-3) / <alpha-value>)"
         },
         here: "rgb(var(--here) / <alpha-value>)",
+        red: "rgb(var(--red) / <alpha-value>)",
         elsewhere: "rgb(var(--elsewhere) / <alpha-value>)",
         accent: { DEFAULT: "rgb(var(--here) / <alpha-value>)", soft: "rgb(var(--surface) / <alpha-value>)" },
         cyan: { DEFAULT: "rgb(var(--here) / <alpha-value>)", dark: "rgb(var(--here) / <alpha-value>)" },

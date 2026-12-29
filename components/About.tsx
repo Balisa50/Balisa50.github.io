@@ -9,7 +9,7 @@ export function About() {
       <section data-room="ink" className="relative -mt-16 overflow-hidden">
         <div className="mx-auto grid w-full max-w-shell grid-cols-1 items-end gap-x-14 px-5 sm:px-10 lg:min-h-[100svh] lg:grid-cols-12">
           <div className="relative z-10 pb-20 pt-6 lg:col-span-7 lg:col-start-6 lg:pb-24 lg:pt-36">
-            <h1 className="display text-[clamp(2.5rem,5.6vw,5.5rem)] !leading-[1.02]">I turn statistical theory into tools that people can check.</h1>
+            <h1 className="display text-[clamp(3.55rem,7.952vw,7.81rem)]">I turn statistical theory into tools that people can check.</h1>
             <div className="mt-10 max-w-[36rem] space-y-5 text-[1.1875rem] leading-[1.55] text-text-secondary">
               <p>
                 I am in the final year of a BSc in Statistics at KNUST in Kumasi, as a Mastercard Foundation Scholar. I
@@ -24,14 +24,14 @@ export function About() {
               </p>
             </div>
           </div>
-          <Image src="/img/portrait.webp" alt="Abdoulie Balisa" width={1056} height={930} priority sizes="(min-width: 1024px) 50vw, 110vw" className="-order-1 mt-16 h-auto w-full lg:absolute lg:-left-[7%] lg:bottom-0 lg:order-none lg:mt-0 lg:h-[82%] lg:w-[54%] lg:object-contain lg:object-[0%_100%]" />
+          <Image src="/img/portrait.webp" alt="Abdoulie Balisa" width={1100} height={1386} priority sizes="(min-width: 1024px) 50vw, 110vw" className="-order-1 mt-16 h-auto w-full lg:absolute lg:-left-[7%] lg:bottom-0 lg:order-none lg:mt-0 lg:h-[82%] lg:w-[54%] lg:object-contain lg:object-[0%_100%]" />
         </div>
       </section>
 
-      <section data-room="light">
+      <section data-room="ink">
         <div className="mx-auto grid w-full max-w-shell grid-cols-1 gap-x-16 gap-y-14 px-5 py-20 sm:px-10 sm:py-28 lg:grid-cols-2">
           <div>
-            <h2 className="display text-[clamp(1.875rem,3.6vw,3.25rem)]">How I work</h2>
+            <h2 className="display text-[clamp(2.662rem,5.112vw,4.615rem)]">How I work</h2>
             <div className="prose-body measure mt-6 space-y-5 text-text-secondary">
               <p>
                 I care more about whether a number can be trusted than about how good it looks. In practice that means a
@@ -46,7 +46,7 @@ export function About() {
             </div>
           </div>
           <div>
-            <h2 className="display text-[clamp(1.875rem,3.6vw,3.25rem)]">Where it is going</h2>
+            <h2 className="display text-[clamp(2.662rem,5.112vw,4.615rem)]">Where it is going</h2>
             <div className="prose-body measure mt-6 space-y-5 text-text-secondary">
               <p>
                 One question runs through both papers: does a model, and the uncertainty it reports, still hold when it

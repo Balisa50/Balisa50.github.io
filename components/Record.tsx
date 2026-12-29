@@ -23,9 +23,9 @@ export function Record() {
     ["On my own", own.map(as)]
   ];
   return (
-    <section id="experience" data-room="light" aria-labelledby="record-heading" className="scroll-mt-16">
+    <section id="experience" data-room="ink" aria-labelledby="record-heading" className="scroll-mt-16">
       <div className="mx-auto w-full max-w-shell px-5 py-20 sm:px-10 sm:py-28">
-        <h2 id="record-heading" className="display text-[clamp(2.25rem,5vw,4.5rem)]">Record</h2>
+        <h2 id="record-heading" className="display text-[clamp(3.195rem,7.1vw,6.39rem)]">Record</h2>
         {groups.map(([g, items]) => (
           <div key={g} className="mt-12 grid grid-cols-1 gap-x-12 border-t-2 border-ink pt-4 lg:grid-cols-12">
             <h3 className="ui text-[1.1875rem] font-semibold text-ink lg:col-span-3">{g}</h3>

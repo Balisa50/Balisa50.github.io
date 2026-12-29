@@ -8,7 +8,7 @@ export function Footer({ bare = false }: { bare?: boolean }) {
       <div className="mx-auto w-full max-w-shell px-5 pb-10 pt-20 sm:px-10 sm:pt-28">
         {!bare && (
           <>
-            <h2 className="display settle max-w-[14ch] text-[clamp(2.75rem,8vw,7.5rem)]">Ask me how a number was made.</h2>
+            <h2 className="display settle max-w-[14ch] text-[clamp(3.905rem,11.36vw,10.65rem)]">Ask me how a number was made.</h2>
             <a
               href={`mailto:${PROFILE.email}`}
               className="ui mt-10 inline-block break-all border-b border-rule-strong pb-1 text-[clamp(1.125rem,2.4vw,2rem)] font-medium text-ink transition-colors hover:border-ink"

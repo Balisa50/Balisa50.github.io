@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { Curtain } from "@/components/Curtain";
 import { SkipLink } from "@/components/SkipLink";
 import { PROFILE } from "@/lib/projects";
 
-// One family, kept in the repository so a build never depends on a font server.
-const hanken = localFont({
-  src: "./fonts/hanken-latin.woff2",
-  weight: "100 900",
-  variable: "--font-display",
-  display: "swap"
-});
+// Two faces that belong together: League Gothic revives Alternate Gothic No. 1
+// (1903) and Libre Franklin revives Franklin Gothic (1902), both drawn by Morris
+// Fuller Benton. One shouts like a film poster, the other reads like a paper.
+// Kept in the repository so a build never depends on a font server.
+const poster = localFont({ src: "./fonts/league-gothic.woff2", weight: "400", variable: "--font-poster", display: "swap" });
+const franklin = localFont({ src: "./fonts/libre-franklin.woff2", weight: "100 900", variable: "--font-display", display: "swap" });
 
 const description =
   "Abdoulie Balisa, a Gambian statistics student at KNUST. Statistical models, the checks that say whether to trust them, and the software that puts them to use.";
@@ -77,10 +77,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={hanken.variable}>
+    <html lang="en" className={`${poster.variable} ${franklin.variable}`}>
       <body data-room="ink">
         <SkipLink />
         {children}
+        <Curtain />
 
         {/* Register the service worker (progressive enhancement) */}
         <script

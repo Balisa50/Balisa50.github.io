@@ -18,13 +18,13 @@ export const ELECTION_ID = "gambia-2026";
 export const FEED_PATH = "/data/gambia-2026.json";
 
 export const CANDIDATES_2026 = [
-  { key: "NPP", name: "Adama Barrow", party: "National People's Party", short: "Barrow", color: "#1D4ED8" },
-  { key: "UDP", name: "Ousainou Darboe", party: "United Democratic Party", short: "Darboe", color: "#D97706" },
-  { key: "UNITE", name: "Talib Ahmed Bensouda", party: "UNITE", short: "Bensouda", color: "#7C3AED" },
-  { key: "TOURAY", name: "Isatou Touray", party: "Independent", short: "Touray", color: "#BE123C" },
-  { key: "PAP", name: "Ebrima Tabora Manneh", party: "People's Alliance Party", short: "Manneh", color: "#0891B2" },
-  { key: "DARBO", name: "Lamin J. Darbo", party: "Independent", short: "Darbo", color: "#65A30D" },
-  { key: "GIBBA", name: "Almameh Gibba", party: "Independent", short: "Gibba", color: "#C026D3" }
+  { key: "NPP", name: "Adama Barrow", party: "National People's Party", short: "Barrow", color: "#6C9CF5" },
+  { key: "UDP", name: "Ousainou Darboe", party: "United Democratic Party", short: "Darboe", color: "#E9A23B" },
+  { key: "UNITE", name: "Talib Ahmed Bensouda", party: "UNITE", short: "Bensouda", color: "#A98BF2" },
+  { key: "TOURAY", name: "Isatou Touray", party: "Independent", short: "Touray", color: "#E8617F" },
+  { key: "PAP", name: "Ebrima Tabora Manneh", party: "People's Alliance Party", short: "Manneh", color: "#45BAD2" },
+  { key: "DARBO", name: "Lamin J. Darbo", party: "Independent", short: "Darbo", color: "#9CC24B" },
+  { key: "GIBBA", name: "Almameh Gibba", party: "Independent", short: "Gibba", color: "#DB7BE4" }
 ] as const;
 export type CandidateKey = (typeof CANDIDATES_2026)[number]["key"];
 

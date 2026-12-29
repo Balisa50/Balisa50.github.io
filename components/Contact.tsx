@@ -5,9 +5,9 @@ import { ContactForm } from "./ContactForm";
 /** The phone number stays in the CV, not in the page source. */
 export function Contact() {
   return (
-    <section data-room="light" aria-labelledby="contact-heading" className="flex-1">
+    <section data-room="ink" aria-labelledby="contact-heading" className="flex-1">
       <div className="mx-auto w-full max-w-shell px-5 pb-20 pt-16 sm:px-10 sm:pb-28 sm:pt-24">
-        <h1 id="contact-heading" className="display text-[clamp(3rem,11vw,10rem)]">Contact</h1>
+        <h1 id="contact-heading" className="display text-[clamp(4.26rem,15.62vw,14.2rem)]">Contact</h1>
         <div className="mt-10 grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-12">
           <p className="prose-body measure text-text lg:col-span-6">
             Thank you for taking the time to look through my work. If you have a question about a project or a paper,

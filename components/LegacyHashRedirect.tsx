@@ -17,8 +17,8 @@ import { useRouter } from "next/navigation";
  * instead of bouncing between the fragment and its destination.
  */
 const MOVED: Record<string, string> = {
+  "#election": "/case-studies/election-night/#election",
   "#projects": "/work",
-  "#work": "/work",
   "#papers": "/papers",
   "#skills": "/about",
   "#stack": "/about",

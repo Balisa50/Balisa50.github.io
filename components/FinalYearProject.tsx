@@ -16,7 +16,7 @@ export function FinalYearProject() {
       <div className="grid grid-cols-1 gap-x-12 gap-y-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="label">Final-year project at KNUST, in progress</p>
-          <h3 className="display settle mt-4 text-[clamp(2.5rem,5.6vw,5.25rem)]">Model Validation Engine</h3>
+          <h3 className="display settle mt-4 text-[clamp(3.55rem,7.952vw,7.455rem)]">Model Validation Engine</h3>
         </div>
         <p className="prose-body text-text-secondary lg:col-span-5 lg:pt-10">
           A pipeline for deciding whether a credit-risk model can be trusted before anyone uses it. One rule runs

@@ -1,4 +1,5 @@
 import { Columns } from "./Columns";
+import { Futures } from "./Futures";
 import { OutOfTime } from "./OutOfTime";
 import { QuoteCheck } from "./QuoteCheck";
 import { Shock } from "./Shock";
@@ -10,7 +11,12 @@ import { swingRows } from "@/lib/swing";
 export function Showpiece({ slug }: { slug: string }) {
   switch (slug) {
     case "gambia-population-projection":
-      return <OutOfTime />;
+      return (
+        <>
+          <div className="-mx-5 mb-28 sm:-mx-10 sm:mb-40"><Futures /></div>
+          <OutOfTime />
+        </>
+      );
     case "election-night":
       return <Swing {...swingRows()} />;
     case "gambia-legal-aid":

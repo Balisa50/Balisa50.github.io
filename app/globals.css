@@ -3,14 +3,15 @@
 @tailwind utilities;
 
 /* ---------------------------------------------------------------------------
-   Black, white and photographs.
+   Black, white, photographs, and one red.
 
-   The page itself has no accent colour. Two muted tones appear only inside the
+   Red is only ever a line or a light: the seam between pages, the mark under
+   the current link, the progress of a project, the futures leaving the census. Two muted tones appear only inside the
    charts, where they mean something: `elsewhere` (sand) is anything borrowed,
    assumed or fitted on other data; `here` (steel) is what was measured or
    tested in the place itself.
 
-   A section is either dark or light. Components name tokens, never colours.
+   Components name tokens, never colours.
 --------------------------------------------------------------------------- */
 
 :root,
@@ -25,20 +26,8 @@
   --rule-2: 82 82 88;
   --here: 138 186 238;
   --elsewhere: 224 172 98;
+  --red: 229 9 20;
 }
-[data-room="light"] {
-  --bg: 245 245 243;
-  --surface: 233 233 230;
-  --ink: 12 12 13;
-  --text: 36 36 38;
-  --text-2: 86 86 90;
-  --text-3: 102 102 106;
-  --rule: 217 217 213;
-  --rule-2: 160 160 158;
-  --here: 32 88 160;
-  --elsewhere: 146 84 10;
-}
-
 [data-room] {
   background-color: rgb(var(--bg));
   color: rgb(var(--text));
@@ -67,11 +56,13 @@ body {
 
 /* ---------- type ---------- */
 
-/* One family throughout. Size and space do the work, not weight. */
+/* Titles are set like a film poster; everything meant to be read is Franklin. */
 .display {
-  font-weight: 500;
-  letter-spacing: -0.042em;
-  line-height: 1;
+  font-family: var(--font-poster), Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.002em;
+  line-height: 0.88;
+  text-transform: uppercase;
   color: rgb(var(--ink));
   text-wrap: balance;
 }
@@ -122,14 +113,14 @@ body {
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  background-image: linear-gradient(currentColor, currentColor);
+  background-image: linear-gradient(rgb(var(--red)), rgb(var(--red)));
   background-repeat: no-repeat;
   background-position: 0 calc(50% + 0.75em);
-  background-size: 100% 1px;
+  background-size: 100% 2px;
   transition: background-size 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .link:hover {
-  background-size: 0% 1px;
+  background-size: 0% 2px;
   background-position: 100% calc(50% + 0.75em);
 }
 .link-underline {
@@ -196,28 +187,93 @@ body {
   animation: arrive 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* Page changes: the old page leaves quickly, the new one settles in, and a
-   project's title travels from the list to its case study. */
+/* Between pages, two black halves part along a red seam. */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+.curtain i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: rgb(9 9 10);
+}
+.curtain i:nth-child(1) {
+  left: 0;
+  border-right: 3px solid rgb(var(--red));
+  animation: part-l 0.95s 0.22s cubic-bezier(0.76, 0, 0.18, 1) forwards;
+}
+.curtain i:nth-child(2) {
+  right: 0;
+  border-left: 3px solid rgb(var(--red));
+  animation: part-r 0.95s 0.22s cubic-bezier(0.76, 0, 0.18, 1) forwards;
+}
+.curtain b {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  margin-left: -1.5px;
+  background: rgb(var(--red));
+  transform-origin: top;
+  animation: seam 0.24s cubic-bezier(0.5, 0, 0.2, 1) both, gone 0.01s 0.26s forwards;
+}
+@keyframes part-l {
+  to {
+    transform: translateX(-101%);
+    visibility: hidden;
+  }
+}
+@keyframes part-r {
+  to {
+    transform: translateX(101%);
+    visibility: hidden;
+  }
+}
+@keyframes seam {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes gone {
+  to {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .curtain {
+    display: none;
+  }
+}
+/* A red line that draws itself as its section arrives. */
+.redline {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: rgb(var(--red));
+  transform-origin: left;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .redline {
+      animation: draw-x linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    .panel-progress {
+      animation: draw-x linear both;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
 ::view-transition-group(.morph) {
   animation-duration: 0.45s;
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-::view-transition-old(.page) {
-  animation: page-out 0.16s ease-in both;
-}
-::view-transition-new(.page) {
-  animation: page-in 0.4s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-@keyframes page-out {
-  to {
-    opacity: 0;
-  }
-}
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -293,6 +349,51 @@ body {
   background: rgb(var(--ink));
   border-color: rgb(var(--ink));
   color: rgb(var(--bg));
+}
+
+/* ---------- panels ----------
+   One project fills the screen. The next slides over it while the one beneath
+   sinks back and dims, like prints on a table. */
+.panel {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: clip;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .panel-in {
+      animation: sink linear both;
+      animation-range: entry 0% entry 100%;
+      transform-origin: 50% 30%;
+    }
+    .panel-words {
+      animation: words linear both;
+      animation-range: entry 45% entry 100%;
+    }
+    .panel-pic {
+      animation: open linear both;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes sink {
+  to {
+    transform: scale(0.9);
+    opacity: 0.2;
+  }
+}
+@keyframes words {
+  from {
+    opacity: 0;
+    transform: translateY(6rem);
+  }
+}
+@keyframes open {
+  from {
+    transform: scale(1.35);
+  }
 }
 
 /* ---------- covers ----------

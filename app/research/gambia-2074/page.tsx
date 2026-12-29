@@ -46,7 +46,7 @@ function Fig({ src, alt, caption }: { src: string; alt: string; caption: string 
 }
 
 function H({ id, children }: { id: string; children: React.ReactNode }) {
-  return <h2 id={id} className="display mt-20 scroll-mt-24 text-[clamp(1.75rem,3.4vw,2.75rem)] first:mt-0">{children}</h2>;
+  return <h2 id={id} className="display mt-20 scroll-mt-24 text-[clamp(2.485rem,4.828vw,3.905rem)] first:mt-0">{children}</h2>;
 }
 
 function P({ children }: { children: React.ReactNode }) {
@@ -57,10 +57,10 @@ export default function GambiaResearchArticle() {
   return (
     <>
     <Nav />
-    <main id="main" data-room="light">
+    <main id="main" data-room="ink">
       <header data-room="ink">
         <div className="mx-auto w-full max-w-shell px-5 pb-16 pt-14 sm:px-10 sm:pb-24 sm:pt-20">
-          <h1 className="display text-[clamp(2.75rem,9.5vw,9rem)]">The Gambia in 2074</h1>
+          <h1 className="display text-[clamp(3.905rem,13.49vw,12.78rem)]">The Gambia in 2074</h1>
           <p className="ui mt-7 max-w-[44ch] text-[clamp(1.25rem,2vw,1.75rem)] font-medium leading-[1.3] text-text">
             An independent projection for The Gambia, built on the 2024 census and the same family of methods the UN
             applies. It lands about 13% below the official figure by 2074. The code and inputs are open, so the numbers

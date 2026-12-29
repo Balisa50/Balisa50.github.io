@@ -11,6 +11,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Cover } from "@/components/Cover";
 import { Drawn } from "@/components/BalisaDrawings";
+import { ElectionFold } from "@/components/ElectionFold";
 import { Footer } from "@/components/Footer";
 import { Mermaid } from "@/components/Mermaid";
 import { StudyNav } from "@/components/StudyNav";
@@ -22,8 +23,7 @@ import { PROJECTS, type Project } from "@/lib/projects";
 import { ROOMS } from "@/lib/rooms";
 import { SYSTEMS } from "@/lib/systems";
 
-/** The election chart was drawn for a light ground; the rest sit on black. */
-const GROUND: Record<string, string> = { "election-night": "light" };
+
 const ORDER = ["gambia-population-projection", "election-night", "gambia-legal-aid", "nova", "ayat", "life-insurance-risk"];
 
 /** Long studies open with the main decisions; the rest are one click away. */
@@ -32,7 +32,6 @@ const WRAP = "mx-auto w-full max-w-shell px-5 sm:px-10";
 
 export function CaseStudyView({ project, study }: { project: Project; study: CaseStudy; standalone: boolean }) {
   const slug = project.slug;
-  const room = GROUND[slug] ?? "ink";
   const arch = architectureFor(slug);
   const system = SYSTEMS[slug];
   const facts = ROOMS[slug];
@@ -63,12 +62,13 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
           </div>
         </section>
 
-        <section data-room={room} aria-label="Try it">
+        <section data-room="ink" aria-label="Try it">
           <div className={slug === "ayat" ? "pb-20" : `${WRAP} py-20 sm:py-28`}><Showpiece slug={slug} /></div>
+          {slug === "election-night" && <div id="election" className={`${WRAP} scroll-mt-20 pb-20 sm:pb-28`}><ElectionFold /></div>}
         </section>
 
         {study.why && (
-          <section id="why" data-room="light">
+          <section id="why" data-room="ink">
             <div className={`${WRAP} pt-20 sm:pt-28`}>
               <Split title="What it does better" lead={study.why.need} />
               <Comparison {...study.why.compare} />
@@ -77,7 +77,7 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
           </section>
         )}
 
-        <section id="outcome" data-room="light" className="scroll-mt-14">
+        <section id="outcome" data-room="ink" className="scroll-mt-14">
           <div className={`${WRAP} py-20 sm:py-28`}>
             <H2>What it does today</H2>
             <ul className="mt-10 grid grid-cols-1 gap-x-14 border-t border-ink md:grid-cols-2">
@@ -94,7 +94,7 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
         </section>
 
         {(system || arch) && (
-          <section id="architecture" data-room="light" className="scroll-mt-14">
+          <section id="architecture" data-room="ink" className="scroll-mt-14">
             <div className={`${WRAP} py-20 sm:py-28`}>
               <Split title="How it fits together" lead={arch?.caption ?? ""} />
               <div className="mt-14">{system ? <SystemMap system={system} /> : arch && <Picture drawing={arch} />}</div>
@@ -117,7 +117,7 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
           </section>
         )}
 
-        <section id="decisions" data-room="light" className="scroll-mt-14">
+        <section id="decisions" data-room="ink" className="scroll-mt-14">
           <div className={`${WRAP} py-20 sm:py-28`}>
             <H2>The decisions that shaped it</H2>
             <Decisions items={study.decisions.slice(0, SHOWN)} />
@@ -201,7 +201,7 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
           <span className="cover-shade" aria-hidden="true" />
           <span className={`${WRAP} relative block pb-14 pt-56 sm:pt-80`}>
             <span className="block text-[1.125rem] text-text">Next case study</span>
-            <span className="display mt-3 block text-[clamp(2.75rem,7.5vw,7rem)]">{next.title}</span>
+            <span className="display mt-3 block text-[clamp(3.905rem,10.65vw,9.94rem)]">{next.title}</span>
           </span>
         </Link>
       </main>
@@ -211,7 +211,7 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
 }
 
 function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="display settle text-[clamp(2rem,4.8vw,4.25rem)]">{children}</h2>;
+  return <h2 className="display settle text-[clamp(2.84rem,6.816vw,6.035rem)]">{children}</h2>;
 }
 
 function Split({ title, lead }: { title: string; lead: string }) {

@@ -62,7 +62,7 @@ export function Nav() {
                 </Link>
                 {active && (
                   <ViewTransition name="nav-mark" share="morph" default="none">
-                    <span className="absolute inset-x-0 bottom-1.5 h-px bg-ink" />
+                    <span className="absolute inset-x-0 bottom-1 h-[3px] bg-red" />
                   </ViewTransition>
                 )}
               </li>

@@ -747,7 +747,7 @@ export function ElectionNight({ embedded = false }: { embedded?: boolean } = {})
 
       {/* Election switch */}
       <div className={`${embedded ? "" : "mt-8 "}flex flex-wrap items-center gap-x-4 gap-y-2`}>
-      <div role="tablist" aria-label="Election" className="inline-flex rounded-[8px] border border-rule-strong bg-white p-0.5 text-[13px]">
+      <div role="tablist" aria-label="Election" className="inline-flex rounded-[8px] border border-rule-strong bg-[#131315] p-0.5 text-[13px]">
         {([2026, 2021] as const).map((y) => (
           <button
             key={y}
@@ -758,7 +758,7 @@ export function ElectionNight({ embedded = false }: { embedded?: boolean } = {})
               pickedRef.current = true;
               if (year !== y) switchTo(y);
             }}
-            className={`inline-flex items-center gap-2 rounded-[6px] px-3.5 py-1.5 ${year === y ? "bg-ink text-white" : "text-text-secondary hover:text-ink"}`}
+            className={`inline-flex items-center gap-2 rounded-[6px] px-3.5 py-1.5 ${year === y ? "bg-ink text-background" : "text-text-secondary hover:text-ink"}`}
           >
             {y === 2026 && phase !== "declared" && <span className={`h-1.5 w-1.5 rounded-full ${year === y ? "bg-[#F87171]" : "bg-[#DC2626]"}`} aria-hidden="true" />}
             {y === 2026 ? (phase === "declared" ? "2026 · declared" : "2026 · live") : "2021 · replay"}
@@ -772,14 +772,14 @@ export function ElectionNight({ embedded = false }: { embedded?: boolean } = {})
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 text-[13px]">
         <span
           className={`inline-flex items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-[12px] font-medium ${
-            s.final ? "bg-ink text-white" : running ? "bg-accent-soft text-ink" : "bg-surface text-text-secondary"
+            s.final ? "bg-ink text-background" : running ? "bg-accent-soft text-ink" : "bg-surface text-text-secondary"
           }`}
         >
-          <span className={`h-1.5 w-1.5 rounded-full ${s.final ? "bg-white" : running ? "animate-pulse bg-accent" : "bg-text-faint"}`} aria-hidden="true" />
+          <span className={`h-1.5 w-1.5 rounded-full ${s.final ? "bg-[#131315]" : running ? "animate-pulse bg-accent" : "bg-text-faint"}`} aria-hidden="true" />
           {statusText}
         </span>
         {live ? (
-          <span className="numeral rounded-[6px] border border-rule bg-white px-2.5 py-1.5 text-ink">
+          <span className="numeral rounded-[6px] border border-rule bg-[#131315] px-2.5 py-1.5 text-ink">
             {feedState === "error"
               ? "feed unreachable, retrying"
               : s.feedUpdated
@@ -788,14 +788,14 @@ export function ElectionNight({ embedded = false }: { embedded?: boolean } = {})
           </span>
         ) : (
           <>
-            <span className="numeral rounded-[6px] border border-rule bg-white px-2.5 py-1.5 text-ink">
+            <span className="numeral rounded-[6px] border border-rule bg-[#131315] px-2.5 py-1.5 text-ink">
               {stamp(s.t)} · sheet {n}/{TOTAL}
             </span>
             <button
               type="button"
               onClick={() => setPlaying(!playing)}
               disabled={s.final}
-              className="rounded-[6px] border border-rule-strong bg-white px-3 py-1.5 text-ink hover:border-ink disabled:opacity-40"
+              className="rounded-[6px] border border-rule-strong bg-[#131315] px-3 py-1.5 text-ink hover:border-ink disabled:opacity-40"
             >
               {playing ? "Pause" : s.t === 0 ? "Start" : "Resume"}
             </button>
@@ -806,7 +806,7 @@ export function ElectionNight({ embedded = false }: { embedded?: boolean } = {})
                   type="button"
                   aria-pressed={speed === v}
                   onClick={() => setSpeed(v)}
-                  className={`px-2.5 py-1.5 ${speed === v ? "bg-ink text-white" : "bg-white text-text-secondary hover:text-ink"}`}
+                  className={`px-2.5 py-1.5 ${speed === v ? "bg-ink text-background" : "bg-[#131315] text-text-secondary hover:text-ink"}`}
                 >
                   {v}×
                 </button>
@@ -816,7 +816,7 @@ export function ElectionNight({ embedded = false }: { embedded?: boolean } = {})
               type="button"
               onClick={injectFault}
               disabled={s.final}
-              className="rounded-[6px] border border-[#C2410C]/50 bg-white px-3 py-1.5 text-[#C2410C] hover:border-[#C2410C] disabled:opacity-40"
+              className="rounded-[6px] border border-[#F08A55]/50 bg-[#131315] px-3 py-1.5 text-[#F08A55] hover:border-[#F08A55] disabled:opacity-40"
             >
               Inject a bad sheet
             </button>
@@ -831,7 +831,7 @@ export function ElectionNight({ embedded = false }: { embedded?: boolean } = {})
       </div>
 
       {live && n === 0 && (
-        <div className="mt-5 rounded-[12px] border border-rule bg-white p-4 sm:p-5">
+        <div className="mt-5 rounded-[12px] border border-rule bg-[#131315] p-4 sm:p-5">
           <p className="text-[14px] font-medium text-ink">Polling day is Saturday 5 December 2026</p>
           <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-text-secondary">
             Each constituency appears here a few minutes after the IEC declares it, and the charts below fill in as they
@@ -850,7 +850,7 @@ export function ElectionNight({ embedded = false }: { embedded?: boolean } = {})
       )}
 
       {/* Pipeline */}
-      <div className="mt-5 grid grid-cols-1 gap-4 rounded-[12px] border border-rule bg-white p-4 sm:p-5 lg:grid-cols-12">
+      <div className="mt-5 grid grid-cols-1 gap-4 rounded-[12px] border border-rule bg-[#131315] p-4 sm:p-5 lg:grid-cols-12">
         <div className="min-w-0 lg:col-span-8">
           <ol className="grid grid-cols-5 gap-2">
             {STAGES.map((stg, i) => {
@@ -875,16 +875,16 @@ export function ElectionNight({ embedded = false }: { embedded?: boolean } = {})
               const flagged = tk.kind === "sheet" && tk.stage >= 2 && s.flagged.has(tk.id);
               const cls =
                 tk.status === "held"
-                  ? "border-[#C2410C] bg-[#FFF4ED] text-[#C2410C]"
+                  ? "border-[#F08A55] bg-[#2E1B12] text-[#F08A55]"
                   : tk.status === "dropped"
-                    ? "border-rule-strong bg-white text-text-faint line-through"
+                    ? "border-rule-strong bg-[#131315] text-text-faint line-through"
                     : tk.kind === "declaration"
-                      ? "border-ink bg-ink text-white"
+                      ? "border-ink bg-ink text-background"
                       : flagged
-                        ? "border-[#D97706] bg-[#FFFBEB] text-ink"
+                        ? "border-[#E9A23B] bg-[#2B2213] text-ink"
                         : tk.stage >= 3
-                          ? "border-accent bg-accent text-white"
-                          : "border-rule-strong bg-white text-ink";
+                          ? "border-accent bg-accent text-background"
+                          : "border-rule-strong bg-[#131315] text-ink";
               return (
                 <span
                   key={tk.uid}
@@ -909,7 +909,7 @@ export function ElectionNight({ embedded = false }: { embedded?: boolean } = {})
           {s.log.map((l) => (
             <li
               key={l.id}
-              className={`truncate ${l.tone === "warn" ? "text-[#B45309]" : l.tone === "muted" ? "text-text-faint" : l.tone === "info" ? "text-accent" : "text-text"}`}
+              className={`truncate ${l.tone === "warn" ? "text-[#E9A23B]" : l.tone === "muted" ? "text-text-faint" : l.tone === "info" ? "text-accent" : "text-text"}`}
             >
               {l.text}
             </li>
@@ -976,7 +976,7 @@ export function ElectionNight({ embedded = false }: { embedded?: boolean } = {})
         <Card title="Votes by candidate" note={`Running total of valid votes. Axis fixed at ${fmt(E.colMax)}.`} className="lg:col-span-5">
           <div className="relative mt-5 h-[230px] pl-9">
             {[0, 1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="absolute left-9 right-0 border-t border-[#EEECE9]" style={{ bottom: `${(i / 5) * 100}%` }}>
+              <div key={i} className="absolute left-9 right-0 border-t border-[#2A2A2D]" style={{ bottom: `${(i / 5) * 100}%` }}>
                 <span className="numeral absolute -left-9 -top-2 w-7 text-right text-[10px] text-text-faint">{i ? `${(i * E.colMax) / 5000}k` : "0"}</span>
               </div>
             ))}
@@ -1042,7 +1042,7 @@ export function ElectionNight({ embedded = false }: { embedded?: boolean } = {})
                         >
                           {v && <span className="absolute inset-0 rounded-[4px] transition-[opacity,background-color] duration-500" style={{ background: E.cands[w].color, opacity: depth }} />}
                           {(flagged || corrected) && (
-                            <span className={`absolute -right-[3px] -top-[3px] h-[7px] w-[7px] rounded-full ring-2 ring-white ${corrected ? "bg-ink" : "bg-[#D97706]"}`} />
+                            <span className={`absolute -right-[3px] -top-[3px] h-[7px] w-[7px] rounded-full ring-2 ring-white ${corrected ? "bg-ink" : "bg-[#E9A23B]"}`} />
                           )}
                         </button>
                       );
@@ -1061,7 +1061,7 @@ export function ElectionNight({ embedded = false }: { embedded?: boolean } = {})
             </span>
           ))}
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-[7px] w-[7px] rounded-full bg-[#D97706]" /> {live ? "flagged for a second look" : "sources disagree"}
+            <span className="h-[7px] w-[7px] rounded-full bg-[#E9A23B]" /> {live ? "flagged for a second look" : "sources disagree"}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-[7px] w-[7px] rounded-full bg-ink" /> {live ? "corrected after first publication" : "corrected at reconciliation"}
@@ -1185,7 +1185,7 @@ export function ElectionNight({ embedded = false }: { embedded?: boolean } = {})
               {E.seats.map((c) => {
                 const v = s.accepted.get(c.id);
                 return (
-                  <tr key={c.id} className="border-b border-[#F1EFEC]">
+                  <tr key={c.id} className="border-b border-[#2A2A2D]">
                     <td className="py-1 pr-3 text-text-faint">{c.id}</td>
                     <td className="py-1 pr-3 font-sans text-ink">{c.name}</td>
                     <td className="py-1 pr-3 font-sans">{c.region}</td>
@@ -1204,7 +1204,7 @@ export function ElectionNight({ embedded = false }: { embedded?: boolean } = {})
 
       {tip && (
         <div
-          className="pointer-events-none absolute z-20 w-max max-w-[240px] rounded-[8px] border border-rule bg-white px-3 py-2 text-[12px] leading-snug text-text-secondary shadow-[0_6px_24px_rgba(12,10,9,0.08)]"
+          className="pointer-events-none absolute z-20 w-max max-w-[240px] rounded-[8px] border border-rule bg-[#131315] px-3 py-2 text-[12px] leading-snug text-text-secondary shadow-[0_6px_24px_rgba(12,10,9,0.08)]"
           style={{ left: tip.x + 14, top: tip.y + 14 }}
         >
           {tipBody(tip.key)}
@@ -1237,7 +1237,7 @@ function Swatch({ E, c }: { E: Election; c: number }) {
 
 function Kpi({ label, value, children, wide }: { label: string; value: string; children?: ReactNode; wide?: boolean }) {
   return (
-    <div className={`min-w-0 rounded-[12px] border border-rule bg-white p-4 ${wide ? "col-span-2 lg:col-span-1" : ""}`}>
+    <div className={`min-w-0 rounded-[12px] border border-rule bg-[#131315] p-4 ${wide ? "col-span-2 lg:col-span-1" : ""}`}>
       <p className="truncate text-[11.5px] text-text-secondary">{label}</p>
       <p className="numeral mt-1.5 truncate text-[clamp(1.35rem,2.4vw,1.75rem)] leading-none text-ink">{value}</p>
       <div className="mt-2 min-h-[2.6em] text-[11.5px] leading-snug text-text-secondary">{children}</div>
@@ -1247,7 +1247,7 @@ function Kpi({ label, value, children, wide }: { label: string; value: string; c
 
 function Card({ title, note, className = "", children }: { title: string; note?: string; className?: string; children: ReactNode }) {
   return (
-    <div className={`min-w-0 rounded-[12px] border border-rule bg-white p-4 sm:p-5 ${className}`}>
+    <div className={`min-w-0 rounded-[12px] border border-rule bg-[#131315] p-4 sm:p-5 ${className}`}>
       <p className="text-[14px] font-medium text-ink">{title}</p>
       {note && <p className="mt-0.5 text-[12px] text-text-secondary">{note}</p>}
       {children}
@@ -1351,31 +1351,31 @@ function ShareChart({ s, hoverK, setHoverK }: { s: State; hoverK: number | null;
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="block max-w-full" role="img" aria-label="Each candidate's share of the votes counted so far, after each declaration">
         {[0, 0.2, 0.4, 0.6].map((v) => (
           <g key={v}>
-            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="#EEECE9" />
-            <text x={L - 6} y={y(v) + 3.5} textAnchor="end" fontSize="10" fill="#A8A29E">
+            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="#2A2A2D" />
+            <text x={L - 6} y={y(v) + 3.5} textAnchor="end" fontSize="10" fill="#8C8C92">
               {v * 100}%
             </text>
           </g>
         ))}
-        <line x1={L} x2={W - R} y1={y(0.5)} y2={y(0.5)} stroke="#A8A29E" strokeDasharray="3 4" />
-        <text x={L + 4} y={y(0.5) - 4} fontSize="9.5" fill="#78716C">
+        <line x1={L} x2={W - R} y1={y(0.5)} y2={y(0.5)} stroke="#8C8C92" strokeDasharray="3 4" />
+        <text x={L + 4} y={y(0.5) - 4} fontSize="9.5" fill="#9A9AA0">
           majority
         </text>
         {(narrow ? [1, 20, 40, 53] : [1, 10, 20, 30, 40, 53]).map((k) => (
-          <text key={k} x={x(k)} y={H - 7} textAnchor="middle" fontSize="10" fill="#A8A29E">
+          <text key={k} x={x(k)} y={H - 7} textAnchor="middle" fontSize="10" fill="#8C8C92">
             {k}
           </text>
         ))}
         {s.clinch && (
           <g>
-            <line x1={x(s.clinch.k)} x2={x(s.clinch.k)} y1={T} y2={H - B} stroke="#0C0A09" strokeDasharray="2 3" />
-            <text x={x(s.clinch.k) - 4} y={T + 9} textAnchor="end" fontSize="9.5" fill="#0C0A09">
+            <line x1={x(s.clinch.k)} x2={x(s.clinch.k)} y1={T} y2={H - B} stroke="#FAFAF9" strokeDasharray="2 3" />
+            <text x={x(s.clinch.k) - 4} y={T + 9} textAnchor="end" fontSize="9.5" fill="#FAFAF9">
               out of reach
             </text>
           </g>
         )}
         {h.length === 0 && (
-          <text x={(L + W - R) / 2} y={H / 2} textAnchor="middle" fontSize="11" fill="#A8A29E">
+          <text x={(L + W - R) / 2} y={H / 2} textAnchor="middle" fontSize="11" fill="#8C8C92">
             Lines start with the first result
           </text>
         )}
@@ -1394,18 +1394,18 @@ function ShareChart({ s, hoverK, setHoverK }: { s: State; hoverK: number | null;
           ))}
         {last &&
           order.map((c) => (
-            <circle key={c} cx={x(last.k)} cy={y(last.shares[c])} r={top3.includes(c) ? 4 : 3} fill={E.cands[c].color} stroke="#fff" strokeWidth="2" />
+            <circle key={c} cx={x(last.k)} cy={y(last.shares[c])} r={top3.includes(c) ? 4 : 3} fill={E.cands[c].color} stroke="#141416" strokeWidth="2" />
           ))}
         {ends.map((e) => (
-          <text key={e.c} x={x(last!.k) + 9} y={e.yy + 3.5} fontSize="10.5" fill="#1C1917">
+          <text key={e.c} x={x(last!.k) + 9} y={e.yy + 3.5} fontSize="10.5" fill="#FAFAF9">
             {E.cands[e.c].short} {pct(last!.shares[e.c])}
           </text>
         ))}
         {hp && (
           <g>
-            <line x1={x(hp.k)} x2={x(hp.k)} y1={T} y2={H - B} stroke="#57534E" />
+            <line x1={x(hp.k)} x2={x(hp.k)} y1={T} y2={H - B} stroke="#A4A4AA" />
             {top3.map((c) => (
-              <circle key={c} cx={x(hp.k)} cy={y(hp.shares[c])} r="4" fill={E.cands[c].color} stroke="#fff" strokeWidth="2" />
+              <circle key={c} cx={x(hp.k)} cy={y(hp.shares[c])} r="4" fill={E.cands[c].color} stroke="#141416" strokeWidth="2" />
             ))}
           </g>
         )}
@@ -1413,7 +1413,7 @@ function ShareChart({ s, hoverK, setHoverK }: { s: State; hoverK: number | null;
       </svg>
       {hp && (
         <div
-          className="pointer-events-none absolute top-1 z-10 w-max rounded-[8px] border border-rule bg-white px-3 py-2 text-[11.5px] leading-snug text-text-secondary shadow-[0_6px_24px_rgba(12,10,9,0.08)]"
+          className="pointer-events-none absolute top-1 z-10 w-max rounded-[8px] border border-rule bg-[#131315] px-3 py-2 text-[11.5px] leading-snug text-text-secondary shadow-[0_6px_24px_rgba(12,10,9,0.08)]"
           style={x(hp.k) / W > 0.55 ? { right: `${(1 - x(hp.k) / W) * 100 + 2}%` } : { left: `${(x(hp.k) / W) * 100 + 2}%` }}
         >
           <p className="text-ink">
@@ -1459,8 +1459,8 @@ function MarginChart({ s, onTip, offTip }: { s: State; onTip: (key: string) => (
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="block max-w-full" role="img" aria-label="Barrow's margin over Darboe in each declared constituency, sorted">
         {[-0.4, 0, 0.4, 0.8].map((v) => (
           <g key={v}>
-            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={v === 0 ? "#78716C" : "#EEECE9"} />
-            <text x={L - 6} y={y(v) + 3.5} textAnchor="end" fontSize="10" fill="#A8A29E">
+            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={v === 0 ? "#9A9AA0" : "#2A2A2D"} />
+            <text x={L - 6} y={y(v) + 3.5} textAnchor="end" fontSize="10" fill="#8C8C92">
               {v > 0 ? "+" : v < 0 ? "−" : ""}
               {Math.round(Math.abs(v * 100))}
             </text>
@@ -1473,7 +1473,7 @@ function MarginChart({ s, onTip, offTip }: { s: State; onTip: (key: string) => (
             <g key={r.id} onMouseMove={onTip(`mar:${r.id}`)} onMouseLeave={offTip}>
               <rect x={L + i * slot} y={T} width={slot} height={H - T - B} fill="transparent" />
               <rect x={L + i * slot + 1} y={top} width={Math.max(1, slot - 2)} height={hgt} rx="1.5" fill={r.m >= 0 ? E.cands[0].color : E.cands[1].color} />
-              {r.prev !== null && <line x1={L + i * slot} x2={L + (i + 1) * slot} y1={y(r.prev)} y2={y(r.prev)} stroke="#57534E" strokeWidth="2" />}
+              {r.prev !== null && <line x1={L + i * slot} x2={L + (i + 1) * slot} y1={y(r.prev)} y2={y(r.prev)} stroke="#A4A4AA" strokeWidth="2" />}
             </g>
           );
         })}
@@ -1529,7 +1529,7 @@ function Verdict({ s }: { s: State }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const a = useMemo(() => analyse(roundOf(s), E.live ? round2021() : null, final), [s, E, n, version, final]);
   return (
-    <div className="mt-4 rounded-[12px] border border-rule bg-white p-4 sm:p-6">
+    <div className="mt-4 rounded-[12px] border border-rule bg-[#131315] p-4 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <p className="text-[14px] font-medium text-ink">{final ? "The verdict" : "The reading so far"}</p>
         <p className="text-[12px] text-text-secondary">
@@ -1592,34 +1592,34 @@ function SwingScatter({ a, color }: { a: Analysis; color: string }) {
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="mt-3 block max-w-full" role="img" aria-label={`Each constituency's ${c.short} share in ${c.year} against now`} onMouseLeave={() => setHover(null)}>
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#EEECE9" />
-            <line x1={x(t)} x2={x(t)} y1={T} y2={H - B} stroke="#F5F4F2" />
-            <text x={L - 6} y={y(t) + 3.5} textAnchor="end" fontSize="10" fill="#A8A29E">
+            <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#2A2A2D" />
+            <line x1={x(t)} x2={x(t)} y1={T} y2={H - B} stroke="#232326" />
+            <text x={L - 6} y={y(t) + 3.5} textAnchor="end" fontSize="10" fill="#8C8C92">
               {Math.round(t * 100)}%
             </text>
-            <text x={x(t)} y={H - B + 14} textAnchor="middle" fontSize="10" fill="#A8A29E">
+            <text x={x(t)} y={H - B + 14} textAnchor="middle" fontSize="10" fill="#8C8C92">
               {Math.round(t * 100)}%
             </text>
           </g>
         ))}
-        <text x={W - R} y={H - 3} textAnchor="end" fontSize="10" fill="#78716C">
+        <text x={W - R} y={H - 3} textAnchor="end" fontSize="10" fill="#9A9AA0">
           {c.year} share →
         </text>
-        <line x1={x(lo)} y1={y(lo)} x2={x(hi)} y2={y(hi)} stroke="#A8A29E" strokeDasharray="4 4" />
+        <line x1={x(lo)} y1={y(lo)} x2={x(hi)} y2={y(hi)} stroke="#8C8C92" strokeDasharray="4 4" />
         {fitOk && (
           <line
             x1={x(lo)}
             y1={y(Math.min(hi, Math.max(lo, c.intercept + c.slope * lo)))}
             x2={x(hi)}
             y2={y(Math.min(hi, Math.max(lo, c.intercept + c.slope * hi)))}
-            stroke="#1C1917"
+            stroke="#FAFAF9"
             strokeWidth="2"
           />
         )}
         {c.swings.map((d, i) => (
           <g key={d.name} onMouseEnter={() => setHover(i)}>
             <circle cx={x(d.prev)} cy={y(d.cur)} r="11" fill="transparent" />
-            <circle cx={x(d.prev)} cy={y(d.cur)} r={hover === i ? 6 : 4.5} fill={color} fillOpacity={hover === null || hover === i ? 0.9 : 0.35} stroke="#fff" strokeWidth="1.5" />
+            <circle cx={x(d.prev)} cy={y(d.cur)} r={hover === i ? 6 : 4.5} fill={color} fillOpacity={hover === null || hover === i ? 0.9 : 0.35} stroke="#141416" strokeWidth="1.5" />
           </g>
         ))}
       </svg>
@@ -1653,11 +1653,11 @@ function RegionSwing({ a, color }: { a: Analysis; color: string }) {
                 {r.region} <span className="text-text-faint">{r.seats}</span>
               </span>
               <span className="relative h-3.5">
-                <span className="absolute inset-y-0 left-1/2 w-px bg-[#A8A29E]" aria-hidden="true" />
+                <span className="absolute inset-y-0 left-1/2 w-px bg-[#8C8C92]" aria-hidden="true" />
                 <span
                   className="absolute inset-y-0.5 rounded-[3px]"
                   style={{
-                    background: r.swing >= 0 ? color : "#A8A29E",
+                    background: r.swing >= 0 ? color : "#8C8C92",
                     left: r.swing >= 0 ? "50%" : `${50 - w}%`,
                     width: `${Math.max(0.5, w)}%`
                   }}
@@ -1712,7 +1712,7 @@ function Reconcile({ s }: { s: State }) {
           </thead>
           <tbody>
             {r.check.map((c, i) => (
-              <tr key={i} className="border-b border-[#F1EFEC]">
+              <tr key={i} className="border-b border-[#2A2A2D]">
                 <td className="py-1.5 pr-2 font-sans text-ink">
                   <span className="inline-flex items-center gap-1.5">
                     <Swatch E={E} c={i} />
@@ -1721,7 +1721,7 @@ function Reconcile({ s }: { s: State }) {
                 </td>
                 <td className="py-1.5 pr-2 text-right text-ink">{fmt(NATIONAL_2021.votes[i])}</td>
                 <td className="py-1.5 pr-2 text-right">{fmt(c.sumA)}</td>
-                <td className={`py-1.5 pr-2 text-right ${c.gap ? "text-[#B45309]" : ""}`}>{c.gap ? signed(c.gap) : "0"}</td>
+                <td className={`py-1.5 pr-2 text-right ${c.gap ? "text-[#E9A23B]" : ""}`}>{c.gap ? signed(c.gap) : "0"}</td>
                 <td className="py-1.5 text-right text-ink">{s.final ? (c.residual === 0 ? "0 ✓" : signed(c.residual)) : "…"}</td>
               </tr>
             ))}
@@ -1735,7 +1735,7 @@ function Reconcile({ s }: { s: State }) {
         </p>
         <ul className="numeral mt-2 space-y-1 text-[12px]">
           {r.corrections.map((c) => (
-            <li key={`${c.seq}-${c.cand}`} className="flex items-center gap-2 border-b border-[#F1EFEC] py-1">
+            <li key={`${c.seq}-${c.cand}`} className="flex items-center gap-2 border-b border-[#2A2A2D] py-1">
               <Swatch E={E} c={c.cand} />
               <span className="font-sans text-ink">{c.name}</span>
               <span className="font-sans text-text-faint">{E.cands[c.cand].short}</span>
@@ -1788,7 +1788,7 @@ function LiveReconcile({ s }: { s: State }) {
         </thead>
         <tbody>
           {E.cands.map((c, i) => (
-            <tr key={c.key} className="border-b border-[#F1EFEC]">
+            <tr key={c.key} className="border-b border-[#2A2A2D]">
               <td className="py-1.5 pr-2 font-sans text-ink">
                 <span className="inline-flex items-center gap-1.5">
                   <Swatch E={E} c={i} />
@@ -1797,7 +1797,7 @@ function LiveReconcile({ s }: { s: State }) {
               </td>
               <td className="py-1.5 pr-2 text-right text-ink">{fmt(national[i])}</td>
               <td className="py-1.5 pr-2 text-right">{fmt(sums[i])}</td>
-              <td className={`py-1.5 text-right ${national[i] !== sums[i] ? "text-[#B45309]" : "text-ink"}`}>{national[i] === sums[i] ? "0 ✓" : signed(national[i] - sums[i])}</td>
+              <td className={`py-1.5 text-right ${national[i] !== sums[i] ? "text-[#E9A23B]" : "text-ink"}`}>{national[i] === sums[i] ? "0 ✓" : signed(national[i] - sums[i])}</td>
             </tr>
           ))}
         </tbody>

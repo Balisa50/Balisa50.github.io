@@ -21,7 +21,7 @@ export function Skills() {
   return (
     <section id="skills" data-room="ink" aria-labelledby="skills-heading" className="scroll-mt-16">
       <div className="mx-auto w-full max-w-shell px-5 py-20 sm:px-10 sm:py-28">
-        <h2 id="skills-heading" className="display text-[clamp(2.25rem,5vw,4.5rem)]">What I have used, and for what</h2>
+        <h2 id="skills-heading" className="display text-[clamp(3.195rem,7.1vw,6.39rem)]">What I have used, and for what</h2>
         <ul className="mt-12 border-t border-ink">
           {ROWS.map(([name, use, where, href]) => (
             <li key={name} className="grid grid-cols-1 gap-x-10 gap-y-1 border-b border-rule py-5 md:grid-cols-[15rem_1fr_15rem]">

@@ -18,12 +18,12 @@
  */
 
 export const CANDIDATES = [
-  { key: "NPP", name: "Adama Barrow", party: "National People's Party", short: "Barrow", color: "#1D4ED8" },
-  { key: "UDP", name: "Ousainou Darboe", party: "United Democratic Party", short: "Darboe", color: "#D97706" },
-  { key: "GDC", name: "Mama Kandeh", party: "Gambia Democratic Congress", short: "Kandeh", color: "#7C3AED" },
-  { key: "PDOIS", name: "Halifa Sallah", party: "PDOIS", short: "Sallah", color: "#BE123C" },
-  { key: "IND", name: "Essa Mbye Faal", party: "Independent", short: "Faal", color: "#0891B2" },
-  { key: "NUP", name: "Abdoulie Ebrima Jammeh", party: "National Unity Party", short: "Jammeh", color: "#65A30D" }
+  { key: "NPP", name: "Adama Barrow", party: "National People's Party", short: "Barrow", color: "#6C9CF5" },
+  { key: "UDP", name: "Ousainou Darboe", party: "United Democratic Party", short: "Darboe", color: "#E9A23B" },
+  { key: "GDC", name: "Mama Kandeh", party: "Gambia Democratic Congress", short: "Kandeh", color: "#A98BF2" },
+  { key: "PDOIS", name: "Halifa Sallah", party: "PDOIS", short: "Sallah", color: "#E8617F" },
+  { key: "IND", name: "Essa Mbye Faal", party: "Independent", short: "Faal", color: "#45BAD2" },
+  { key: "NUP", name: "Abdoulie Ebrima Jammeh", party: "National Unity Party", short: "Jammeh", color: "#9CC24B" }
 ] as const;
 export const NC = CANDIDATES.length;
 

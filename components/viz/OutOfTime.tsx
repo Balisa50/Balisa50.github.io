@@ -33,7 +33,7 @@ export function OutOfTime() {
     <figure>
       <div className="grid grid-cols-1 items-end gap-x-12 gap-y-6 lg:grid-cols-12">
         <figcaption className="lg:col-span-7">
-          <h4 className="display text-[clamp(1.625rem,3vw,2.75rem)] leading-[1.05]">
+          <h4 className="display text-[clamp(2.308rem,4.26vw,3.905rem)]">
             Stop the model in <span className="num text-elsewhere">{cut}</span>. {missed === 0
               ? `It catches all ${run.n} years that followed.`
               : missed === 1

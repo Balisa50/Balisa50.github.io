@@ -24,7 +24,7 @@ export default function PapersPage() {
     <>
       <section data-room="ink">
         <div className="mx-auto w-full max-w-shell px-5 pb-20 pt-16 sm:px-10 sm:pb-28 sm:pt-24">
-          <h1 className="display max-w-[14ch] text-[clamp(2.75rem,8.4vw,8rem)]">
+          <h1 className="display max-w-[14ch] text-[clamp(3.905rem,11.928vw,11.36rem)]">
             Do models built <span className="elsewhere">elsewhere</span> hold <span className="here">here?</span>
           </h1>
           <div className="mt-14 grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-12">
@@ -53,7 +53,7 @@ export default function PapersPage() {
         </div>
       </section>
 
-      <div data-room="light">
+      <div data-room="ink">
         <div className="mx-auto w-full max-w-shell px-5 sm:px-10">
           <p className="ui border-b border-rule py-6 text-[1.0625rem] font-medium text-text">
             Two working papers. Neither is peer reviewed, and neither has been submitted yet.

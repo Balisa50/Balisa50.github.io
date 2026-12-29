@@ -15,7 +15,7 @@ export default function WorkPage() {
     <>
       <section data-room="ink">
         <div className="mx-auto w-full max-w-shell px-5 pb-20 pt-20 sm:px-10 sm:pb-28 sm:pt-32">
-          <h1 className="display text-[clamp(3.25rem,9.2vw,9rem)]">Work</h1>
+          <h1 className="display text-[clamp(4.615rem,13.064vw,12.78rem)]">Work</h1>
           <p className="mb-14 mt-6 max-w-[30em] text-[clamp(1.1875rem,1.7vw,1.5rem)] leading-[1.4] text-text-secondary">
             Each of these began with a question about a place I know, and each one says where it falls short.
           </p>
@@ -23,7 +23,7 @@ export default function WorkPage() {
         </div>
       </section>
       <FinalYearProject />
-      <section data-room="light">
+      <section data-room="ink">
         <div className="mx-auto grid w-full max-w-shell grid-cols-1 gap-x-12 gap-y-4 px-5 py-16 sm:px-10 sm:py-20 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="label">Client work</p>

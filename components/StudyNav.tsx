@@ -35,7 +35,7 @@ export function StudyNav({ title, stops }: { title: string; stops: [string, stri
               <a
                 href={`#${id}`}
                 aria-current={on === id ? "location" : undefined}
-                className={`ui flex h-14 items-center whitespace-nowrap border-b pt-px text-[1rem] font-medium transition-colors ${on === id ? "border-ink text-ink" : "border-transparent text-text-secondary hover:text-ink"}`}
+                className={`ui flex h-14 items-center whitespace-nowrap border-b-[3px] pt-[3px] text-[1rem] font-medium transition-colors ${on === id ? "border-red text-ink" : "border-transparent text-text-secondary hover:text-ink"}`}
               >
                 {label}
               </a>

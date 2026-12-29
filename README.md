@@ -30,7 +30,7 @@ repositories:
 
 | Visual | Data |
 | --- | --- |
-| 1,000 futures | `public/data/futures.bin`, from `independent_projection.py` |
+| Opening picture and 1,000 futures | `public/data/futures.bin`, from `independent_projection.py` |
 | Stop the model early | `lib/viz/oot.json`, from `backtest()` in `leecarter.py`, cut-offs 1980 to 2015 |
 | Verse map (plain WebGL) | `public/data/ayat.bin`, from AYAT's `verses.json` |
 | Cough and mortality charts | results files in the two paper repositories |
