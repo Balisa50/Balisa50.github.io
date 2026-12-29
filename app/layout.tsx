@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { Curtain } from "@/components/Curtain";
 import { SkipLink } from "@/components/SkipLink";
 import { PROFILE } from "@/lib/projects";
 
@@ -81,7 +80,6 @@ export default function RootLayout({
       <body data-room="ink">
         <SkipLink />
         {children}
-        <Curtain />
 
         {/* Register the service worker (progressive enhancement) */}
         <script

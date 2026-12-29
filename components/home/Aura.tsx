@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState } from "react";
 import pop from "@/lib/viz/pop.json";
 
 /**
@@ -15,16 +15,7 @@ import pop from "@/lib/viz/pop.json";
  *
  * Without WebGL, or with reduced motion, the still picture underneath stays.
  */
-export const COUNT = 24000;
-export const MOST = 120000;
-
-/** What the "Look inside" panel can change while it runs, and what it reads back. */
-export interface Engine {
-  points: number;
-  view: 0 | 1 | 2;
-  fps: number;
-  running: boolean;
-}
+const COUNT = 24000;
 const FROM = 1962;
 const SPLIT = 2024;
 const TO = 2074;
@@ -58,7 +49,7 @@ void main(){
 const FLOW_F = `precision mediump float;varying float glow;varying float heat;void main(){vec2 c=gl_PointCoord-.5;float r=length(c)*2.;if(r>1.)discard;vec3 tint=mix(vec3(1.,.985,.96),vec3(1.55,.10,.09),heat);gl_FragColor=vec4(tint*glow*(1.-r*r),1.);}`;
 
 const FACE_V = `attribute vec2 p;uniform vec4 box;varying vec2 uv;void main(){uv=vec2(p.x,1.-p.y);gl_Position=vec4(box.xy+p*box.zw,0.,1.);}`;
-const FACE_F = `precision highp float;varying vec2 uv;uniform sampler2D photo;uniform sampler2D dir;uniform vec3 light;uniform float up;uniform float view;
+const FACE_F = `precision highp float;varying vec2 uv;uniform sampler2D photo;uniform sampler2D dir;uniform vec3 light;uniform float up;
 void main(){
   vec4 t=texture2D(photo,uv);if(t.a<.004)discard;
   vec3 g=vec3(t.r);vec3 n=normalize(texture2D(dir,uv).rgb*vec3(2.,2.,1.)-vec3(1.,1.,0.));
@@ -67,11 +58,10 @@ void main(){
   float key=max(dot(n,l),0.);float reach=1./(1.+1.1*dot(light.xy-here,light.xy-here));
   vec3 back=normalize(vec3(1.,.35,.12));float edge=pow(1.-n.z,1.7)*max(dot(n,back),0.);
   vec3 col=g*(.10+1.75*key*reach)+edge*vec3(1.25,.05,.07)*(.42+1.3*g);
-  if(view>1.5)col=texture2D(dir,uv).rgb*vec3(1.,1.,.8);else if(view>.5)col=vec3(.10+1.5*key*reach)+edge*vec3(1.25,.05,.07);
   col*=up;gl_FragColor=vec4(col*t.a+vec3(.0353,.0353,.0392)*t.a,t.a);
 }`;
 
-export function Aura({ engine }: { engine: RefObject<Engine> }) {
+export function Aura() {
   const host = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [live, setLive] = useState(false);
@@ -122,17 +112,13 @@ export function Aura({ engine }: { engine: RefObject<Engine> }) {
 
       // One row per point: its eleven future values, where it starts, a seed.
       const futures = new Uint16Array(raw);
-      const crowd = (n: number) => {
-        const rows = new Float32Array(n * 13);
-        for (let i = 0; i < n; i++) {
-          const path = i % 1000;
-          for (let k = 0; k < 11; k++) rows[i * 13 + k] = futures[path * 11 + k] / 10000;
-          rows[i * 13 + 11] = Math.random();
-          rows[i * 13 + 12] = Math.random() * 97 + 1;
-        }
-        return rows;
-      };
-      let held = COUNT;
+      const rows = new Float32Array(COUNT * 13);
+      for (let i = 0; i < COUNT; i++) {
+        const path = i % 1000;
+        for (let k = 0; k < 11; k++) rows[i * 13 + k] = futures[path * 11 + k] / 10000;
+        rows[i * 13 + 11] = Math.random();
+        rows[i * 13 + 12] = Math.random() * 97 + 1;
+      }
       const hist = new Map(pop.hist as [number, number][]);
       const past = Float32Array.from({ length: 12 }, (_, k) => {
         const y = FROM + (k / 11) * (SPLIT - FROM);
@@ -140,7 +126,7 @@ export function Aura({ engine }: { engine: RefObject<Engine> }) {
       });
       const buf = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.bufferData(gl.ARRAY_BUFFER, crowd(held), gl.STATIC_DRAW);
+      gl.bufferData(gl.ARRAY_BUFFER, rows, gl.STATIC_DRAW);
       const quad = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, quad);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
@@ -165,13 +151,15 @@ export function Aura({ engine }: { engine: RefObject<Engine> }) {
       gl.uniform1i(U(face, "dir"), 1);
       const fu = { time: U(flow, "time"), size: U(flow, "size"), ptr: U(flow, "ptr"), dpr: U(flow, "dpr"), open: U(flow, "open") };
       const fa = [A(flow, "a"), A(flow, "b"), A(flow, "c"), A(flow, "seed")];
-      const pu = { box: U(face, "box"), light: U(face, "light"), up: U(face, "up"), view: U(face, "view") };
+      const pu = { box: U(face, "box"), light: U(face, "light"), up: U(face, "up") };
       const pa = A(face, "p");
 
       let w = 1, h = 1, dpr = 1, rect = [0, 0, 1, 1];
       // Drops in steps on machines that cannot keep up, so the motion stays smooth.
       let sharp = 1;
       let slow = 0;
+      let since = 0;
+      let frames = 0;
       const size = () => {
         dpr = Math.min(devicePixelRatio || 1, 1.75) * sharp;
         w = box.clientWidth;
@@ -204,11 +192,6 @@ export function Aura({ engine }: { engine: RefObject<Engine> }) {
       const particles = (now: number, open: number) => {
         gl.useProgram(flow);
         gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-        // The full crowd is only built if someone asks for it.
-        if (engine.current.points > held) {
-          held = MOST;
-          gl.bufferData(gl.ARRAY_BUFFER, crowd(held), gl.STATIC_DRAW);
-        }
         fa.forEach((l, i) => {
           gl.enableVertexAttribArray(l);
           gl.vertexAttribPointer(l, i === 3 ? 1 : 4, gl.FLOAT, false, 52, i * 16);
@@ -219,15 +202,13 @@ export function Aura({ engine }: { engine: RefObject<Engine> }) {
         gl.uniform1f(fu.dpr, dpr);
         gl.uniform1f(fu.open, open);
         gl.blendFunc(gl.ONE, gl.ONE);
-        gl.drawArrays(gl.POINTS, 0, Math.min(held, engine.current.points));
+        gl.drawArrays(gl.POINTS, 0, COUNT);
         fa.forEach((l) => gl.disableVertexAttribArray(l));
       };
 
       let raf = 0;
       let seen = true;
       const t0 = performance.now();
-      let since = t0;
-      let frames = 0;
       const frame = (ms: number) => {
         raf = 0;
         if (!seen || document.hidden) return;
@@ -239,15 +220,14 @@ export function Aura({ engine }: { engine: RefObject<Engine> }) {
         }
         frames++;
         if (ms - since > 500) {
-          engine.current.fps = Math.round((frames * 1000) / (ms - since));
-          slow = engine.current.fps < 28 && engine.current.points <= COUNT ? slow + 1 : 0;
+          slow = (frames * 1000) / (ms - since) < 28 ? slow + 1 : 0;
+          since = ms;
+          frames = 0;
           if (slow > 2 && sharp > 0.45) {
             sharp *= 0.75;
             slow = 0;
             size();
           }
-          since = ms;
-          frames = 0;
         }
         // Until someone moves, the light drifts by itself.
         if (!touched) {
@@ -271,7 +251,6 @@ export function Aura({ engine }: { engine: RefObject<Engine> }) {
         gl.vertexAttribPointer(pa, 2, gl.FLOAT, false, 0, 0);
         gl.uniform4f(pu.box, rect[0], rect[1], rect[2], rect[3]);
         gl.uniform3f(pu.light, lx, ly, 0.62);
-        gl.uniform1f(pu.view, engine.current.view);
         gl.uniform1f(pu.up, ease(0.15, 1.8));
         gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -288,7 +267,6 @@ export function Aura({ engine }: { engine: RefObject<Engine> }) {
       io.observe(box);
       document.addEventListener("visibilitychange", wake);
       setLive(true);
-      engine.current.running = true;
       wake();
       stop = () => {
         cancelAnimationFrame(raf);
@@ -303,7 +281,7 @@ export function Aura({ engine }: { engine: RefObject<Engine> }) {
       off = true;
       stop();
     };
-  }, [engine]);
+  }, []);
 
   return (
     <div ref={host} className="absolute inset-0">

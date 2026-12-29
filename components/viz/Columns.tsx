@@ -21,7 +21,7 @@ export function Columns() {
         {rows.map(([k, , v]) => (
           <div key={k} className="grid grid-cols-[minmax(0,11.5rem)_1fr_2.75rem] items-center gap-3 border-b border-rule py-[5px]">
             <span className="ui truncate text-[0.9375rem] text-text">{nice(k)}</span>
-            <span className="relative h-2.5 bg-surface"><span className="draw-x absolute inset-y-0 left-0 bg-ink" style={{ width: `${Math.max(2, at(v))}%` }} /></span>
+            <span className="relative h-2.5 bg-surface"><span className="absolute inset-y-0 left-0 bg-ink" style={{ width: `${Math.max(2, at(v))}%` }} /></span>
             <span className="data text-right text-[0.875rem] text-ink">{v.toFixed(2)}</span>
           </div>
         ))}

@@ -7,14 +7,13 @@
  * `standalone` pages carry their own navigation so they can be shared alone.
  */
 
-import Image from "next/image";
 import Link from "next/link";
 import { Cover } from "@/components/Cover";
 import { Drawn } from "@/components/BalisaDrawings";
 import { ElectionFold } from "@/components/ElectionFold";
 import { Footer } from "@/components/Footer";
 import { Mermaid } from "@/components/Mermaid";
-import { StudyNav } from "@/components/StudyNav";
+import { Nav } from "@/components/Nav";
 import { Showpiece } from "@/components/viz/Showpiece";
 import { SystemMap } from "@/components/viz/SystemMap";
 import { architectureFor, type Drawing } from "@/lib/architecture";
@@ -24,7 +23,7 @@ import { ROOMS } from "@/lib/rooms";
 import { SYSTEMS } from "@/lib/systems";
 
 
-const ORDER = ["gambia-population-projection", "election-night", "gambia-legal-aid", "nova", "ayat", "life-insurance-risk"];
+const ORDER = ["gambia-population-projection", "gambia-legal-aid", "election-night", "nova", "ayat", "life-insurance-risk"];
 
 /** Long studies open with the main decisions; the rest are one click away. */
 const SHOWN = 4;
@@ -36,6 +35,7 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
   const system = SYSTEMS[slug];
   const facts = ROOMS[slug];
   const order = ORDER.filter((s) => CASE_STUDIES[s]);
+  const previous = PROJECTS.find((p) => p.slug === order[(order.indexOf(slug) + order.length - 1) % order.length])!;
   const next = PROJECTS.find((p) => p.slug === order[(order.indexOf(slug) + 1) % order.length])!;
 
   const stops: [string, string][] = [
@@ -49,27 +49,34 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
 
   return (
     <div className="ui">
-      <StudyNav title={project.title} stops={stops} />
+      <Nav />
       <main id="main">
-        <header id="top" className="-mt-14">
+        <header id="top" className="-mt-16">
           <Cover slug={slug} as="h1" links={false} />
         </header>
+        <nav aria-label="On this page" className="z-40 border-y border-rule bg-background lg:sticky lg:top-16">
+          <ul className={`${WRAP} flex flex-wrap gap-x-7 py-1`}>
+            {stops.map(([id, label]) => (
+              <li key={id}><a href={`#${id}`} className="flex min-h-11 items-center text-[1rem] text-text-secondary hover:text-ink">{label}</a></li>
+            ))}
+          </ul>
+        </nav>
 
-        <section id="problem" data-room="ink" className="scroll-mt-14">
-          <div className={`${WRAP} py-20 sm:py-28`}>
+        <section id="problem" data-room="ink" className="scroll-mt-16 lg:scroll-mt-28">
+          <div className={`${WRAP} py-12 sm:py-16`}>
             <h2 className="text-[1.125rem] text-text-secondary">The problem</h2>
             <p className="mt-6 max-w-[34em] text-[clamp(1.375rem,2.35vw,2.125rem)] font-medium leading-[1.34] tracking-[-0.028em] text-ink">{study.problem}</p>
           </div>
         </section>
 
         <section data-room="ink" aria-label="Try it">
-          <div className={slug === "ayat" ? "pb-20" : `${WRAP} py-20 sm:py-28`}><Showpiece slug={slug} /></div>
-          {slug === "election-night" && <div id="election" className={`${WRAP} scroll-mt-20 pb-20 sm:pb-28`}><ElectionFold /></div>}
+          <div className={slug === "ayat" ? "pb-20" : `${WRAP} py-12 sm:py-16`}><Showpiece slug={slug} /></div>
+          {slug === "election-night" && <div id="election" className={`${WRAP} scroll-mt-20 pb-12 sm:pb-16`}><ElectionFold /></div>}
         </section>
 
         {study.why && (
           <section id="why" data-room="ink">
-            <div className={`${WRAP} pt-20 sm:pt-28`}>
+            <div className={`${WRAP} pt-12 sm:pt-16`}>
               <Split title="What it does better" lead={study.why.need} />
               <Comparison {...study.why.compare} />
               <p className="mt-5 max-w-[60ch] text-[1rem] leading-[1.5] text-text-faint">{study.why.note}</p>
@@ -77,8 +84,8 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
           </section>
         )}
 
-        <section id="outcome" data-room="ink" className="scroll-mt-14">
-          <div className={`${WRAP} py-20 sm:py-28`}>
+        <section id="outcome" data-room="ink" className="scroll-mt-16 lg:scroll-mt-28">
+          <div className={`${WRAP} py-12 sm:py-16`}>
             <H2>What it does today</H2>
             <ul className="mt-10 grid grid-cols-1 gap-x-14 border-t border-ink md:grid-cols-2">
               {study.outcome.map((t) => (
@@ -94,8 +101,8 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
         </section>
 
         {(system || arch) && (
-          <section id="architecture" data-room="ink" className="scroll-mt-14">
-            <div className={`${WRAP} py-20 sm:py-28`}>
+          <section id="architecture" data-room="ink" className="scroll-mt-16 lg:scroll-mt-28">
+            <div className={`${WRAP} py-12 sm:py-16`}>
               <Split title="How it fits together" lead={arch?.caption ?? ""} />
               <div className="mt-14">{system ? <SystemMap system={system} /> : arch && <Picture drawing={arch} />}</div>
               {arch?.more?.map((d) => (
@@ -117,8 +124,8 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
           </section>
         )}
 
-        <section id="decisions" data-room="ink" className="scroll-mt-14">
-          <div className={`${WRAP} py-20 sm:py-28`}>
+        <section id="decisions" data-room="ink" className="scroll-mt-16 lg:scroll-mt-28">
+          <div className={`${WRAP} py-12 sm:py-16`}>
             <H2>The decisions that shaped it</H2>
             <Decisions items={study.decisions.slice(0, SHOWN)} />
             {study.decisions.length > SHOWN && (
@@ -143,8 +150,8 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
         </section>
 
         {study.pivots.length > 0 && (
-          <section id="pivots" data-room="ink" className="scroll-mt-14">
-            <div className={`${WRAP} py-20 sm:py-28`}>
+          <section id="pivots" data-room="ink" className="scroll-mt-16 lg:scroll-mt-28">
+            <div className={`${WRAP} py-12 sm:py-16`}>
               <H2>What broke, and what I changed</H2>
               <ol className="mt-12 grid grid-cols-1 gap-x-14 gap-y-12 lg:grid-cols-2">
                 {study.pivots.map((t) => {
@@ -171,8 +178,8 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
           </section>
         )}
 
-        <section id="takeaway" data-room="ink" className="scroll-mt-14">
-          <div className={`${WRAP} py-20 sm:py-32`}>
+        <section id="takeaway" data-room="ink" className="scroll-mt-16 lg:scroll-mt-28">
+          <div className={`${WRAP} py-12 sm:py-16`}>
             <h2 className="text-[1.25rem] font-medium text-ink">What I learned</h2>
             <p className="mt-6 max-w-[26em] text-[clamp(1.625rem,3.4vw,3.125rem)] font-medium leading-[1.18] tracking-[-0.018em] text-ink">{study.takeaway}</p>
             <div className="mt-16 grid grid-cols-1 gap-x-14 gap-y-10 border-t border-ink pt-6 lg:grid-cols-12">
@@ -196,22 +203,27 @@ export function CaseStudyView({ project, study }: { project: Project; study: Cas
           </div>
         </section>
 
-        <Link href={`/case-studies/${next.slug}/`} data-room="ink" className="group relative block overflow-hidden">
-          <Image src={`/img/${next.slug}.jpg`} alt="" width={1760} height={1100} sizes="100vw" className="absolute inset-0 h-full w-full object-cover opacity-70 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.03] group-hover:opacity-100" />
-          <span className="cover-shade" aria-hidden="true" />
-          <span className={`${WRAP} relative block pb-14 pt-56 sm:pt-80`}>
-            <span className="block text-[1.125rem] text-text">Next case study</span>
-            <span className="display mt-3 block text-[clamp(3.905rem,10.65vw,9.94rem)]">{next.title}</span>
-          </span>
-        </Link>
+        <nav aria-label="Other projects" className="border-t border-rule">
+          <div className={`${WRAP} grid grid-cols-1 gap-x-12 gap-y-6 py-10 sm:grid-cols-[1fr_auto_1fr] sm:items-end`}>
+            <Link href={`/case-studies/${previous.slug}/`} className="group">
+              <span className="block text-[1rem] text-text-secondary">Previous</span>
+              <span className="display mt-1 block text-[clamp(1.75rem,2.6vw,2.5rem)] group-hover:text-red-text">{previous.title}</span>
+            </Link>
+            <Link href="/work" className="link justify-self-start sm:justify-self-center">All work</Link>
+            <Link href={`/case-studies/${next.slug}/`} className="group sm:text-right">
+              <span className="block text-[1rem] text-text-secondary">Next</span>
+              <span className="display mt-1 block text-[clamp(1.75rem,2.6vw,2.5rem)] group-hover:text-red-text">{next.title}</span>
+            </Link>
+          </div>
+        </nav>
       </main>
-      <Footer bare />
+      <Footer />
     </div>
   );
 }
 
 function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="display settle text-[clamp(2.84rem,6.816vw,6.035rem)]">{children}</h2>;
+  return <h2 className="display text-[clamp(2.84rem,6.816vw,6.035rem)]">{children}</h2>;
 }
 
 function Split({ title, lead }: { title: string; lead: string }) {

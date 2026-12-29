@@ -3,14 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, ViewTransition } from "react";
+import { LINKS } from "@/lib/links";
 import { PROFILE } from "@/lib/projects";
 
-export const LINKS = [
-  { href: "/work", label: "Work" },
-  { href: "/papers", label: "Research" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" }
-];
+/** Case studies belong to Work and the article to Research, so the menu always shows where you are. */
+const inSection = (path: string, href: string) =>
+  path === href || (href === "/work" && path.startsWith("/case-studies")) || (href === "/papers" && path.startsWith("/research"));
 
 const normalise = (p: string) => (p !== "/" && p.endsWith("/") ? p.slice(0, -1) : p);
 
@@ -48,7 +46,7 @@ export function Nav() {
 
         <ul className="hidden items-center gap-9 md:flex">
           {LINKS.map((l) => {
-            const active = current === l.href;
+            const active = inSection(current, l.href);
             return (
               <li key={l.href} className="relative">
                 <Link
@@ -104,7 +102,7 @@ export function Nav() {
               <Link
                 href={l.href}
                 onClick={() => setOpen(false)}
-                aria-current={current === l.href ? "page" : undefined}
+                aria-current={inSection(current, l.href) ? "page" : undefined}
                 className="display flex items-center justify-between py-5 text-[2.5rem]"
               >
                 {l.label}

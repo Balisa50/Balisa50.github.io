@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FinalYearProject } from "@/components/FinalYearProject";
-import { WorkIndex } from "@/components/WorkIndex";
+import { ProjectList } from "@/components/ProjectList";
 import { PROJECTS } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -14,12 +14,12 @@ export default function WorkPage() {
   return (
     <>
       <section data-room="ink">
-        <div className="mx-auto w-full max-w-shell px-5 pb-20 pt-20 sm:px-10 sm:pb-28 sm:pt-32">
-          <h1 className="display text-[clamp(4.615rem,13.064vw,12.78rem)]">Work</h1>
-          <p className="mb-14 mt-6 max-w-[30em] text-[clamp(1.1875rem,1.7vw,1.5rem)] leading-[1.4] text-text-secondary">
+        <div className="mx-auto w-full max-w-shell px-5 pb-14 pt-10 sm:px-10 sm:pb-20 sm:pt-14">
+          <h1 className="display text-[clamp(3rem,7vw,6rem)]">Work</h1>
+          <p className="mb-8 mt-3 max-w-[30em] text-[clamp(1.1875rem,1.7vw,1.5rem)] leading-[1.4] text-text-secondary">
             Each of these began with a question about a place I know, and each one says where it falls short.
           </p>
-          <WorkIndex />
+          <ProjectList />
         </div>
       </section>
       <FinalYearProject />
