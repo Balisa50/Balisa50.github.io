@@ -30,27 +30,8 @@ export interface Paper {
   badges?: string[];
 }
 
-/**
- * Ordered newest first. Both ask the same question of different data:
- * does a model, or the uncertainty it reports, survive being moved to a country
- * it was not fitted on.
- */
+/** Papers that can be read now. The cough study is being revised and is described on the research page. */
 export const PAPERS: Paper[] = [
-  {
-    slug: "site-invariant-cough-screening",
-    title:
-      "Site-invariant representations for cough-audio screening: removing the confound does not recover disease signal",
-    finding:
-      "Adversarial training removes the recording site from cough representations, and disease accuracy does not improve, because predicting a country's base rate already beats listening to the cough.",
-    summary:
-      "Cough classifiers for respiratory disease report strong accuracy and fail at new clinics. Published work traces this to representations that organise by recording device rather than by disease, and notes that device-diverse training helps without isolating or auditing the mechanism. This implements the correction: randomised device simulation plus an adversarial site head with gradient reversal, audited by a probe trained on frozen features to recover the site, so invariance is measured rather than assumed. Across nine countries under leave-one-country-out, probe leakage falls from 0.018 to zero in eight of nine folds (p = 0.012), while disease AUC does not move (0.464 to 0.489, p = 0.359). A null model that discards the audio and predicts each country's base rate scores 0.741, above every fold measured.",
-    year: 2026,
-    pdf: "/papers/site-invariant-cough-screening.pdf",
-    pages: 8,
-    repo: "https://github.com/Balisa50/cough-tb-invariance",
-    methods: ["PyTorch", "Domain adversarial training", "Gradient reversal", "Leave-one-country-out", "COUGHVID"],
-    badges: ["Negative result", "Code available"]
-  },
   {
     slug: "reconstructed-mortality-uncertainty",
     title:

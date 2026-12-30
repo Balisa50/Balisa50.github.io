@@ -3,17 +3,16 @@ import Link from "next/link";
 import { WidthBars } from "@/components/Graphs";
 import { Code, Results } from "@/components/Source";
 import { PAPERS, type Paper } from "@/lib/papers";
-import cough from "@/lib/viz/cough.json";
+
 import sigma from "@/lib/viz/sigma.json";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/papers/" },
   title: "Research",
   description:
-    "Two working papers by Abdoulie Balisa, on mortality forecasts and cough-audio screening, and the question they share. Not peer reviewed."
+    "A working paper on mortality forecasts and a cough-audio study being revised, by Abdoulie Balisa. Not peer reviewed."
 };
 
-const COUNTRY: Record<string, string> = { AR: "Argentina", BR: "Brazil", CH: "Switzerland", ES: "Spain", FR: "France", IR: "Iran", TR: "Türkiye", US: "United States", UZ: "Uzbekistan" };
 const group = (reg: boolean) => (sigma as [string, boolean, number][]).filter((r) => r[1] === reg).sort((a, b) => b[2] - a[2]);
 const PAIRS = group(true).map(([n, , v], i) => {
   const [m, , w] = group(false)[i];
@@ -28,7 +27,7 @@ const NEXT = [
   "Retrieval systems that can say they do not know"
 ];
 
-const mortality = PAPERS.find((p) => p.slug.includes("mortality"))!, coughs = PAPERS.find((p) => p.slug.includes("cough"))!;
+const mortality = PAPERS.find((p) => p.slug.includes("mortality"))!;
 
 function Head({ p }: { p: Paper }) {
   return (
@@ -54,7 +53,7 @@ function Abstract({ p }: { p: Paper }) {
   );
 }
 
-/** Both papers, each told the way its own argument runs. */
+/** The mortality paper, and a note on the cough study while it is being revised. */
 export default function PapersPage() {
   return (
     <>
@@ -70,13 +69,12 @@ export default function PapersPage() {
                 reconstructed from neighbours, screening tools validated in other clinics. The numbers those models report, including how uncertain they are, are not always checked where they are used.
               </p>
               <p>
-                In both studies my first explanation did not hold up. I thought The Gambia&rsquo;s forecasts were so
+                My first explanations have not held up. I thought The Gambia&rsquo;s forecasts were so
                 sure of themselves because its death records had been rebuilt and smoothed. Tested in thirty countries,
-                that explained little of it. And removing a recording-site bias from cough audio did not reveal a
-                disease signal underneath.
+                that explained little of it. And I found a mistake in my cough study, which is now being revised.
               </p>
               <p>
-                Each study holds out data the model never saw, such as an entire country or a run of recent years. The code is published.
+                Both hold out data the model never saw, such as an entire country or a run of recent years. The code for the mortality paper is published.
               </p>
               <p>
                 The next step is to tell in advance when a model will transfer and when it will not, and to report uncertainty
@@ -100,7 +98,7 @@ export default function PapersPage() {
       <div data-room="ink">
         <div className="mx-auto w-full max-w-shell px-5 sm:px-[4vw]">
           <p className="ui border-b border-rule py-6 text-[1.0625rem] font-medium text-text">
-            Two working papers. Neither is peer reviewed, and neither has been submitted yet.
+            One working paper and one study being revised. Neither is peer reviewed, and neither has been submitted yet.
           </p>
           <article id={mortality.slug} className="paper">
             <Head p={mortality} />
@@ -140,25 +138,14 @@ export default function PapersPage() {
             <Abstract p={mortality} />
           </article>
 
-          <article id={coughs.slug} className="paper">
-            <Head p={coughs} />
-            <div className="paper-cols">
-              <Results
-                title="AUC in each country, held out one at a time"
-                head={["Held out", "People", "Original", "Site removed"]}
-                rows={(cough as [string, number, number, number][]).map(([s, n, a, b]) => [COUNTRY[s], n, a.toFixed(3), b.toFixed(3)]).concat([["Mean", "", "0.464", "0.489"]])}
-                best={(r, i) => i > 1 && Number(r[i]) > 0.5}
-                note="Gold is better than guessing, which is 0.5. Knowing the country alone gives 0.741."
-              />
-              <div className="paper-text">
-                <p>Programs that listen for illness in a cough do well where they were trained and badly in a new clinic. One explanation is that they learn the recording device instead of the illness. If so, taking the device away should leave the illness behind.</p>
-                <p>So I trained a network while punishing it for knowing where each cough was recorded. Then a second model tried to recover the place from what the network had learned, to check that it was really gone. In eight of nine countries it was.</p>
-                <p><strong>The illness did not appear.</strong> The score went from 0.464 to 0.489, which could easily be chance (p = 0.359). Guessing from the country alone, without listening to any cough, scores 0.741.</p>
-                <p>These are COVID-19 coughs from the COUGHVID collection. People reported their own illness, and an expert had checked only 4% of the recordings. Country stands in for device. So the result is about this collection, and it says nothing about tuberculosis.</p>
-              </div>
+          <article id="site-invariant-cough-screening" className="paper">
+            <h2>Screening coughs in a country the model has not heard</h2>
+            <p className="paper-line">Being revised, December 2026</p>
+            <div className="paper-text mt-10 max-w-[68ch]">
+              <p>Programs that listen for illness in a cough often do well where they were trained and badly in a new clinic. One explanation is that they learn the phone or the place instead of the illness. I am testing that on COVID-19 coughs from nine countries, with one country held out at a time.</p>
+              <p>In September I wrote that I had made a network forget where each cough was recorded. The check behind that was too weak to support it, so I have taken the paper down while I revise it.</p>
+              <p>The recordings come from the COUGHVID collection, where people reported their own illness. The study is not about tuberculosis.</p>
             </div>
-            <div className="mt-16"><Code name="cough" mark={[[42, 44]]} note="The layer that makes the network forget. Going forward it changes nothing. Going back, it flips the sign, so the network is punished for knowing where a cough was recorded." /></div>
-            <Abstract p={coughs} />
           </article>
         </div>
       </div>

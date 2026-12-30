@@ -6,7 +6,7 @@ import { code, Frame, Out, site } from "./Frame";
 export function Ayat() {
   const slug = "ayat";
   return (
-    <Frame slug={slug} name="ayat" onward={<>Another feature that did not survive its test is in <Link href="/papers/#site-invariant-cough-screening">the cough study</Link>.</>}>
+    <Frame slug={slug} name="ayat" onward={<>Another idea of mine that did not survive its test is in <Link href="/papers/#reconstructed-mortality-uncertainty">the mortality paper</Link>.</>}>
       <p className="cs-lead">
         I have read the Qur&rsquo;an my whole life, and for years on a phone, where it is a list of 6,236 numbered verses. But
         the book keeps referring back to itself, and a list hides that. AYAT is a map where verses that say similar things

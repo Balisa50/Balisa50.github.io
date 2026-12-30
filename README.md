@@ -32,7 +32,7 @@ a fixed commit (`lib/excerpts.json`).
 | 2074 projection, what-if table | `lib/viz/pop.json`, `lib/viz/model.json`, from `independent_projection.py` |
 | Held-out years | `lib/viz/oot.json`, from `backtest()` in `leecarter.py` |
 | Interval widths | `lib/viz/e0.json`, from `horizon_divergence.csv` |
-| Thirty countries, cough study | `lib/viz/sigma.json`, `lib/viz/cough.json`, from the two paper repositories |
+| Thirty countries | `lib/viz/sigma.json`, from the mortality paper repository |
 | Insurance claims | `lib/viz/life.json`, from `pipeline_results.json` |
 | 2026 election | `public/data/gambia-2026.json` |
 

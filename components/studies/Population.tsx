@@ -19,7 +19,7 @@ const BACK = (oot.runs["2010"].rows as number[][]).filter(([y]) => y % 2 === 1).
 export function Population() {
   const slug = "gambia-population-projection";
   return (
-    <Frame slug={slug} name="population" onward={<>Why my range for life expectancy is so much narrower than the UN&rsquo;s became <Link href="/papers/#reconstructed-mortality-uncertainty">one of my two papers</Link>.</>}>
+    <Frame slug={slug} name="population" onward={<>Why my range for life expectancy is so much narrower than the UN&rsquo;s became <Link href="/papers/#reconstructed-mortality-uncertainty">a working paper</Link>.</>}>
       <p className="cs-lead">
         How many classrooms, clinics and pensions will The Gambia need? Those plans rest on a population projection, and the
         UN&rsquo;s was finished before the 2024 census came out. I built another from the census itself.

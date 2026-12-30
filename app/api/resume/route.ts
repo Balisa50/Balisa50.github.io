@@ -18,7 +18,7 @@ export async function GET() {
       label: PROFILE.title,
       url: "https://balisa50.github.io",
       summary:
-        "Final-year statistics student at KNUST and Mastercard Foundation Scholar, from The Gambia. Two working papers, and projects in forecasting, retrieval and synthetic data.",
+        "Final-year statistics student at KNUST and Mastercard Foundation Scholar, from The Gambia. One working paper, one study being revised, and projects in forecasting, retrieval and synthetic data.",
       location: { city: "Fajikunda", countryCode: "GM", region: "Remote" },
       profiles: [
         {

@@ -6,14 +6,14 @@ export const metadata: Metadata = {
   title: "Background",
   robots: { index: false, follow: false },
   description:
-    "Statistics undergraduate at KNUST, two working papers, and data science and machine learning projects across forecasting, survival analysis, and retrieval."
+    "Statistics undergraduate at KNUST, a working paper, and data science and machine learning projects across forecasting, survival analysis, and retrieval."
 };
 
 const PAPERS = [
   {
     year: "2026",
-    title: "Site-invariant representations for cough-audio screening: removing the confound does not recover disease signal",
-    summary: "Adversarial domain-invariance removed recording site from cough representations in eight of nine held-out countries (p = 0.012), but a null model using country prevalence alone beat the classifier (0.741 against 0.489). Reported as a negative result."
+    title: "Cough-audio screening across nine countries (being revised)",
+    summary: "Tests whether a model trained on coughs from some countries can detect self-reported COVID-19 in another. The first version, from September 2026, claimed more than its test could show and has been taken down."
   },
   {
     year: "2026",
@@ -81,7 +81,7 @@ const PROJECTS = [
     tech: "Python, PyTorch, FastAPI, Docker, Next.js",
     bullets: [
       "Implemented a Conditional Tabular GAN from the original paper in PyTorch, including mode-specific normalization, WGAN-GP and conditional training-by-sampling.",
-      "Reported statistical similarity 0.94, correlation L1 0.05, train-on-synthetic test-on-real 0.92 and a distance-to-closest-record privacy ratio of 1.10.",
+      "Scored it against reference data I simulated: statistical similarity 0.94, correlation L1 0.05, usefulness for training 0.92 and a distance-to-closest-record privacy ratio of 1.10.",
       "Added a rule-based generation mode for populations with no source dataset."
     ],
     link: "/case-studies/nova",
@@ -170,15 +170,15 @@ export default function ResumePage() {
         Work in data science, machine learning and statistical modelling, mainly
         in Python, R and SQL. Projects run end to end, from data pipeline to
         working interface, with validation documented as carefully as results.
-        Two working papers test whether a model, or the uncertainty it
-        reports, holds up when moved to a country it was never fitted on.
+        My research tests whether a model, or the uncertainty it
+        reports, holds up in a country it was never fitted on.
       </p>
 
-      <SectionHeading>Working papers</SectionHeading>
+      <SectionHeading>Research</SectionHeading>
       <p className="mb-6 text-[14px] italic text-text-faint">
-        Manuscripts, unrefereed and not submitted. Full texts at{" "}
+        Not peer reviewed and not submitted. The mortality paper can be read on the{" "}
         <Link href="/papers" className="link-underline text-text">
-          /papers
+          research page
         </Link>
         .
       </p>

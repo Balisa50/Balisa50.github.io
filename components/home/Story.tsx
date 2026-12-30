@@ -26,12 +26,12 @@ export function Story() {
 
       <section id="research" className="part">
         <h2>Research</h2>
-        <p className="part-lead">My two papers test models on countries or years they were not trained on. Both are working drafts. Most of the projects below can be tried online.</p>
+        <p className="part-lead">I test models on countries or years they were not trained on. One paper is a working draft, and one study is being revised. Most of the projects below can be tried online.</p>
         <div className="asks">
           <article data-in className="piece-words">
             <h3>Can a model hear illness in a cough?</h3>
-            <p className="piece-text"><Rich>I trained a network to spot COVID-19 from a cough and tested it on nine countries it had never heard. I made it forget where each cough was recorded. In eight of the nine it did, and =the illness still could not be found=.</Rich></p>
-            <p className="piece-links"><Link href="/papers/#site-invariant-cough-screening" className="pill">Read the cough study</Link></p>
+            <p className="piece-text"><Rich>Programs that listen to coughs often do badly in a new clinic. I am testing why, on recordings from nine countries. I found a mistake in my first version, so =the study is being revised=.</Rich></p>
+            <p className="piece-links"><Link href="/papers/#site-invariant-cough-screening" className="pill">About the cough study</Link></p>
           </article>
           <article data-in className="piece-words">
             <h3>Why is my forecast so sure of itself?</h3>
