@@ -50,13 +50,13 @@ const ALL_PROJECTS: Project[] = [
     title: "The Gambia 2074",
     tagline: "An independent population projection for The Gambia to 2074",
     description:
-      "The Gambia's official population projections were prepared before its 2024 census. This project builds an independent projection from the census itself, and places the population at 4.66 million in 2074, about 0.7 million below the United Nations figure. As a check on the method, the model reproduces the UN's own projection to within 1 percent when given the UN's inputs. The projection uses the Lee-Carter mortality model over 1,000 simulated futures, and is compared with Bayesian and multi-country versions of it.",
+      "The Gambia's official population projections were prepared before its 2024 census. This project builds an independent projection from the census itself, and places the population at 4.66 million in 2074 on its central path, about 0.7 million below the United Nations figure. The 95 percent range, 3.10 to 7.38 million, includes both. As a check on the method, the model reproduces the UN's own projection to within 1 percent when given the UN's inputs. The projection uses the Lee-Carter mortality model over 1,000 simulated futures, and is compared with Bayesian and multi-country versions of it.",
     tech: ["Python", "PyMC", "MCMC", "NumPy", "Pandas", "Matplotlib"],
     github: "https://github.com/Balisa50/gambia-population-projection",
     githubRepo: "Balisa50/gambia-population-projection",
     articleUrl: "https://balisa50.github.io/research/gambia-2074",
     status: "live",
-    metric: "4.66 million by 2074 (95% interval 4.35 to 4.98 million) · reproduces the UN projection within 1% from the same inputs",
+    metric: "4.66 million by 2074 (95% interval 3.10 to 7.38 million) · reproduces the UN projection within 1% from the same inputs",
     accent: "violet",
     fallbackStars: 0,
     featured: true

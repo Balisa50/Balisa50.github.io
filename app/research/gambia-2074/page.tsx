@@ -49,7 +49,7 @@ export default function GambiaResearchArticle() {
             <p className="cover-problem">An independent projection for The Gambia, built on the 2024 census. It lands about 13% below the official figure by 2074. The code and inputs are open, so the numbers can be checked.</p>
           </div>
           <dl className="essay-facts">
-            {[["4.66m", "people by 2074, with a 95% range of 4.35 to 4.98 million"], ["13%", "below the UN's current figure"], ["1%", "from the UN projection when given the same inputs"]].map(([v, l]) => (
+            {[["4.66m", "people by 2074 on the central path; the 95% range is 3.10 to 7.38 million"], ["13%", "below the UN's current figure"], ["1%", "from the UN projection when given the same inputs"]].map(([v, l]) => (
               <div key={v}><dt>{l}</dt><dd>{v}</dd></div>
             ))}
           </dl>
@@ -84,8 +84,9 @@ export default function GambiaResearchArticle() {
           <p>I also tested the mortality model on years it had not seen. Trained on data up to 2010 and asked to predict 2011 to 2023, it was off by about two-thirds of a year on average, and the UN&apos;s estimate was inside its range every year. That is encouraging, but 13 years is a much shorter test than the 50 years it is used for here.</p>
         </Part>
         <Part id="result" title="What the projection says">
-          <p>I then ran the projection from the census a thousand times, each run with a slightly different future for mortality and fertility. The spread of those runs gives the range. The population reaches about 3.74 million by 2050 and 4.66 million by 2074, with a 95% range of 4.35 to 4.98 million.</p>
-          <p>By 2074 that is about 0.7 million below the UN&apos;s figure. Given the UN&apos;s inputs, my engine gives nearly the UN&apos;s answer. Almost all of the difference comes from starting at the census count.</p>
+          <p>I then ran the projection from the census a thousand times, each run with a different future for mortality and fertility. The spread of those runs gives the range. On the central path the population reaches about 3.74 million by 2050 and 4.66 million by 2074. The 95% range for 2074 is 3.10 to 7.38 million.</p>
+          <p>Nearly all of that width comes from births. If families stay larger or smaller than expected for decades, the difference compounds with every generation. An earlier version of this page gave a much narrower range, because my code drew a new birth rate every year and the high and low years cancelled out. I corrected it in December 2026 and checked the new method against the range the UN publishes.</p>
+          <p>The central figure for 2074 is about 0.7 million below the UN&apos;s, and the UN&apos;s is well inside my range. Given the UN&apos;s inputs, my engine gives nearly the UN&apos;s answer. Almost all of the difference between the two comes from starting at the census count.</p>
         </Part>
         <div className="essay-fig"><PopulationBars /></div>
         <Part id="dividend" title="More workers, then more elders">
@@ -94,7 +95,7 @@ export default function GambiaResearchArticle() {
         </Part>
         <div className="essay-fig"><DependentBars /></div>
         <Part id="limits" title="What I&apos;m not sure about">
-          <p>Migration is the biggest open question. It changes a lot from year to year in The Gambia, and I treated it as one central scenario. The detailed census tables will also sharpen the starting point once they are fully published.</p>
+          <p>Future births are the biggest unknown, and the range includes them. Migration is outside it: it changes a lot from year to year in The Gambia, and I treated it as one central scenario. The true range is probably wider still. The detailed census tables will also sharpen the starting point once they are fully published.</p>
           <p>Two checks are still to do: comparing the model with the actual life tables from the Farafenni and Basse research sites, and with an independent global reconstruction. Both need data I have to collect by hand.</p>
         </Part>
           <section id="bottom" className="essay-end">

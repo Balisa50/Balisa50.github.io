@@ -43,25 +43,22 @@ function lifeTable(s: Sex, k: number, female: boolean, L: Float64Array): number 
 
 const Lf = new Float64Array(A), Lm = new Float64Array(A), nf = new Float64Array(A), nm = new Float64Array(A);
 
-/** One draw of chance: two drifts, then a shock for each sex and for births in each year. */
-export const DRAWS = 2 + 3 * YEARS;
-
 export interface Year { total: number; young: number; old: number; life: number }
 /** Women and men at each age, 0 to 100 and over. */
 export interface Ages { f: number[]; m: number[] }
 export const CENSUS: Ages = { f: model.f, m: model.m };
 
-/** One future. Without `z` it is the central path; with it, one possible world. */
-export function project(c: Choices, z?: Float32Array, at = 0, end?: (ages: Ages) => void): Year[] {
+/** The central path under the given choices. The range is worked out in the Python repository. */
+export function project(c: Choices, end?: (ages: Ages) => void): Year[] {
   const f = Float64Array.from(c.start === "census" ? model.f : model.unF);
   const m = Float64Array.from(c.start === "census" ? model.m : model.unM);
   const out: Year[] = [];
   let kf = model.F.k0, km = model.M.k0;
-  const df = model.F.drift * c.health + (z ? z[at] * model.F.se : 0);
-  const dm = model.M.drift * c.health + (z ? z[at + 1] * model.M.se : 0);
+  const df = model.F.drift * c.health;
+  const dm = model.M.drift * c.health;
   for (let h = 0; h < YEARS; h++) {
-    kf += df + (z ? z[at + 2 + h] * model.F.sigma : 0);
-    km += dm + (z ? z[at + 2 + YEARS + h] * model.M.sigma : 0);
+    kf += df;
+    km += dm;
     const openF = lifeTable(model.F, kf, true, Lf), openM = lifeTable(model.M, km, false, Lm);
     let allF = 0, allM = 0, movers = 0, mothers = 0;
     for (let a = 0; a < A; a++) {
@@ -73,7 +70,7 @@ export function project(c: Choices, z?: Float32Array, at = 0, end?: (ages: Ages)
       allM += m[a];
       if (a <= 64) movers += f[a] + m[a];
     }
-    const tfr = Math.max(0.5, model.tfr[h] + ((c.births - CENTRAL.births) * (h + 1)) / YEARS + (z ? z[at + 2 + 2 * YEARS + h] * model.tfrSd[h] : 0));
+    const tfr = Math.max(0.5, model.tfr[h] + ((c.births - CENTRAL.births) * (h + 1)) / YEARS);
     const births = mothers * tfr;
     nf[0] = (births / (1 + model.srb)) * Lf[0];
     nm[0] = ((births * model.srb) / (1 + model.srb)) * Lm[0];
@@ -94,22 +91,4 @@ export function project(c: Choices, z?: Float32Array, at = 0, end?: (ages: Ages)
   }
   end?.({ f: [...f], m: [...m] });
   return out;
-}
-
-/** The same draws every time, so two runs differ only by what was assumed. */
-export function chance(runs: number): Float32Array {
-  const z = new Float32Array(runs * DRAWS);
-  let s = 2074;
-  const u = () => {
-    s = (s + 0x6d2b79f5) | 0;
-    let t = Math.imul(s ^ (s >>> 15), 1 | s);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  for (let i = 0; i < z.length; i += 2) {
-    const r = Math.sqrt(-2 * Math.log(1 - u())), a = 2 * Math.PI * u();
-    z[i] = r * Math.cos(a);
-    if (i + 1 < z.length) z[i + 1] = r * Math.sin(a);
-  }
-  return z;
 }

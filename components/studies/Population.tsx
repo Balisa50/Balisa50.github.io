@@ -36,7 +36,7 @@ export function Population() {
             title="The Gambia in 2074, millions of people"
             head={["", "2074", "Starts from", "What it is"]}
             rows={[
-              ["From the census", "4.66", "The 2024 census, 2.42 million", "My projection. In 95 of every 100 simulated futures it lands between 4.35 and 4.98."],
+              ["From the census", "4.66", "The 2024 census, 2.42 million", "My central projection. In 95 of every 100 simulated futures it lands between 3.10 and 7.38."],
               ["From the UN's estimate", "5.35", "2.79 million in 2024", "The UN's published medium projection."]
             ]}
             best={(r, i) => i === 1 && r[0] === "From the census"}
@@ -46,6 +46,10 @@ export function Population() {
           Fewer people at the start means fewer mothers, and fewer children every year after that. That is most of the gap
           between 4.66 and 5.35. I noticed it halfway through: the UN&rsquo;s figure for 2023, 2.73 million, is about 13% above what the
           census counted a year later. So I started again from the count.
+        </p>
+        <p>
+          Both figures are middle paths. My range is wide enough to include the UN&rsquo;s, and nearly all of that width is
+          births: with births held at the middle path it would be 4.53 to 4.77.
         </p>
         <div className="cs-wide"><WhatIf /></div>
       </section>
@@ -123,6 +127,27 @@ export function Population() {
           team publishes the same series on GitHub, which I could pin to one version. Then my laptop ran down to 50 MB of
           disk, so the big files are read as a stream and only The Gambia&rsquo;s rows are kept.
         </p>
+      </section>
+
+      <section>
+        <h2>A range that was too narrow</h2>
+        <p>
+          An earlier version of this page said 4.35 to 4.98 million. My code gave every simulated future a new birth rate each year, so
+          high years and low years cancelled out. In a real country a high birth rate lasts, and more children become more
+          mothers. Now each future keeps its rate high or low throughout.
+        </p>
+        <div className="cs-wide">
+          <Results
+            title="Range for 2074 when the engine starts from the UN's own population"
+            head={["How long a birth rate lasts", "95% range, millions"]}
+            rows={[
+              ["One year, my old version", "5.11 to 5.84"],
+              ["Throughout, what I use now", "3.44 to 8.61"],
+              ["The UN's published range", "3.30 to 9.16"]
+            ]}
+            best={(r, i) => i === 1 && r[0] === "Throughout, what I use now"}
+          />
+        </div>
       </section>
 
       <section>

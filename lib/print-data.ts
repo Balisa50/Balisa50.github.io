@@ -51,7 +51,7 @@ export const PRINT_ENTRIES: PrintEntry[] = [
       {
         src: "/figures/gambia-2074-projection.png",
         caption:
-          "The independent projection against the UN medium variant: 4.66 million by 2074, with a 95 percent interval of 4.35 to 4.98 million, about 0.7 million below the UN. This projection is based on the 2024 census; the UN's was finalised before it."
+          "The independent projection against the UN medium variant: 4.66 million by 2074 on the central path, about 0.7 million below the UN. The 95 percent interval is 3.10 to 7.38 million, so it includes the UN figure. This projection is based on the 2024 census; the UN's was finalised before it."
       },
       {
         src: "/figures/gambia-2074-backtest.png",
@@ -68,7 +68,7 @@ export const PRINT_ENTRIES: PrintEntry[] = [
       { value: "65.86", label: "Life table reproduces the published e₀ for 2023" },
       { value: "0.65 yr", label: "Mean backtest error over 13 years" },
       { value: "±1%", label: "Engine matches the UN projection before re-basing" },
-      { value: "4.66M", label: "Projected 2074 population, 4.35 to 4.98M" }
+      { value: "4.66M", label: "Central 2074 population, 95% range 3.10 to 7.38M" }
     ]
   },
   {

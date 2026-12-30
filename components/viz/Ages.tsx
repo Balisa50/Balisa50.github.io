@@ -2,7 +2,7 @@ import { CENSUS, CENTRAL, project, type Ages as People, type Choices } from "@/l
 import { Results } from "@/components/Source";
 
 let in2074: People = CENSUS;
-const end = project(CENTRAL, undefined, 0, (a) => { in2074 = a; }).at(-1)!;
+const end = project(CENTRAL, (a) => { in2074 = a; }).at(-1)!;
 
 const sum = (v: number[], from: number, to: number) => v.slice(from, to).reduce((a, b) => a + b, 0);
 const both = (p: People, from = 0, to = 101) => sum(p.f, from, to) + sum(p.m, from, to);

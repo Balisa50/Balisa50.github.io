@@ -288,7 +288,7 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
         headers: ["What a planner needs", "The UN projection (WPP 2024)", "This projection"],
         rows: [
           ["Starting population", "2.73 million for 2023, finalised before the census came out", "The 2024 census count, about 2.42 million"],
-          ["Population in 2074", "About 0.7 million higher", "4.66 million, with a 95% range of 4.35 to 4.98 million"],
+          ["Population in 2074", "About 0.7 million higher", "4.66 million on the central path, with a 95% range of 3.10 to 7.38 million"],
           ["Method", "One standard method for every country", "Three mortality methods compared; they agree on life expectancy in 2074 to within about 0.8 years"],
         ],
       },
@@ -353,14 +353,14 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
       "Lee-Carter backtest (fit up to 2010, predict 2011 to 2023): 0.65-year mean error, with the UN estimate inside the 95% range every year",
       "The three mortality methods agree on life expectancy in 2074 to within about 0.8 years.",
       "Cohort-component engine validated to within 1% of WPP's published projection",
-      "Population reaches 4.66M by 2074 (range 4.35 to 4.98M), from a census base rather than the UN's pre-census estimate",
+      "Population reaches 4.66M by 2074 on the central path (95% range 3.10 to 7.38M), from a census base rather than the UN's pre-census estimate",
       "The demographic dividend quantified: the dependency ratio falls from 77 to 49 while old-age dependency triples",
       "Full research report plus a plain-language policy brief written for Gambian media and planners",
     ],
     regret:
       "I haven't yet digitised the Farafenni and Basse HDSS published life tables or run a GBD cross-check. Both would turn the validation chapter from 'validated against the UN's reconstruction' into 'validated against independent empirical Gambian data'. I flagged them as remaining data tasks rather than inventing numbers. I'd also fit the Bayesian model sex-specifically for the projection and add the UN's own bayesPop as a fourth benchmark.",
     takeaway:
-      "The UN projection was finalised before the 2024 census, so its base is out of date. Re-basing on the census moves the 2074 figure down by roughly 0.7 million.",
+      "The UN projection was finalised before the 2024 census, so its base is out of date. Re-basing on the census moves the central 2074 figure down by roughly 0.7 million, though the UN figure is still inside my range.",
   },
   "ayat": {
     slug: "ayat",

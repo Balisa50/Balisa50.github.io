@@ -49,7 +49,7 @@ export function LifeBars() {
 }
 
 /** Dependents for every 100 people of working age. From reports/research-report.md, section on age structure. */
-const AGES = [["2023", 71.7, 5.4], ["2074", 31.8, 17.8]] as const;
+const AGES = [["2023", 71.7, 5.4], ["2074", 31.9, 17.8]] as const;
 export function DependentBars() {
   return (
     <figure data-in className="rows stack">
