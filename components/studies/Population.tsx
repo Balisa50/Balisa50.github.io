@@ -104,7 +104,8 @@ export function Population() {
         <p>
           It was my first time fitting this in a fully Bayesian way, and the chains refused to mix. The age pattern and the
           trend were trading off against each other. Fixing the age pattern at the average of the observed rates, which is
-          how Lee and Carter define it, took r-hat from about 1.02 to 1.010. Each full run took about eight minutes
+          how Lee and Carter define it, removed that conflict. The worst r-hat is still between 1.01 and 1.02, just over the usual
+          limit of 1.01, but doubling the draws moved no forecast by more than 0.1 years. Each full run took about eight minutes
           without a compiler, so I learned to try a short one first. In 2074 the three models agree on life
           expectancy to within about 0.8 years.
         </p>

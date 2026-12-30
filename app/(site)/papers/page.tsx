@@ -105,8 +105,8 @@ export default function PapersPage() {
             <p className="paper-say">Ask my models how long Gambians will live in 2074 and they give a range two to five years wide. The UN gives twenty. Where did all that doubt go?</p>
             <ol className="tried">
               <li><b>Do the UN&rsquo;s own revisions disagree?</b>They do, a little. Carrying that through widens my range by 6% at most.</li>
-              <li><b>Is the trend itself unstable?</b>No. Measured over different stretches of years, it moves no more than its own error.</li>
-              <li><b>Is a long-run ceiling missing?</b>That is some of it, about 14%.</li>
+              <li><b>Did the pace change?</b>Yes. Death rates fell 1.6 times as fast in 1990&ndash;2019 as in 1950&ndash;79. Allowing for that widens my 50-year range by 43%, and the UN&rsquo;s is still about three times as wide.</li>
+              <li><b>Does the gap grow with the years?</b>A little. About 14% of it builds up over the forecast, which is mostly the same change of pace.</li>
               <li><b>Is the history too smooth?</b>Only a little. I was fairly sure this was the answer, since the past is rebuilt by a model where deaths are not all registered, and the bad years are smoothed away. The test below did not bear it out.</li>
             </ol>
             <div className="paper-cols">
@@ -116,7 +116,7 @@ export default function PapersPage() {
                 <h3>Then the direct test</h3>
                 <p>If smoothing were the reason, the forecast ranges themselves should be much narrower where the past is rebuilt. They are only a little narrower, and that could be chance. Most of the difference, 79%, comes from the other side: the UN gives wider ranges to those countries.</p>
                 <p>The UN&rsquo;s range was the wider one in all thirty, even where every death is registered.</p>
-                <p>I also ran two tests on years the model had not seen. For The Gambia alone, fitted up to 2010, its 95% range held in all 13 years that followed. The harder one used all thirty countries, fitted only up to 1990. Over the next 29 years The Gambia was inside its range every time, but the average was 73% of years where deaths are registered and 51% where they are rebuilt. The Gambia passing both does not make the method safe.</p>
+                <p>I also ran two tests on years the model had not seen. For The Gambia alone, fitted up to 2010, its 95% range held in all 13 years that followed. The harder one used all thirty countries, fitted only up to 1990. Over the next 29 years The Gambia was inside its range every time, but the average was 73% of years where deaths are registered and 51% where they are rebuilt. Part of that was the starting point: begun from the real 1990 rates, the registered countries reach 84%. Every miss there was people living longer than my range allowed. The Gambia passing both does not make the method safe.</p>
                 <p>Which range is right for The Gambia is still open. The two groups also differ in income and age, so this cannot be put down to registration alone.</p>
                 <Results
                   title="Range widths in years, typical country"

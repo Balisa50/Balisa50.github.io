@@ -323,7 +323,7 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
       {
         call: "Bayesian Poisson Lee-Carter with a_x fixed and b ~ Dirichlet(1).",
         reason:
-          "Estimating a_x, b_x and k_t jointly creates the classic Lee-Carter identifiability ridge, and NUTS would not mix (r-hat ~1.02). Fixing a_x at the empirical mean log-rate (which is literally how Lee & Carter define it) and constraining b to the simplex via a Dirichlet removed the ridge and let the chains converge, while still propagating full parameter and forecast uncertainty into life expectancy.",
+          "Estimating a_x, b_x and k_t jointly creates the classic Lee-Carter identifiability ridge, and NUTS mixed poorly. Fixing a_x at the empirical mean log-rate (which is literally how Lee & Carter define it) and constraining b to the simplex via a Dirichlet removed the ridge, while still propagating full parameter and forecast uncertainty into life expectancy.",
       },
       {
         call: "Validate the projection engine against WPP before trusting it with my own inputs.",
@@ -339,7 +339,7 @@ const ALL_CASE_STUDIES: Record<string, CaseStudy> = {
     pivots: [
       "The UN WPP /data API returned 401 across every variant I tried. Instead of chasing a token, I reverse-engineered the download site, found it builds file URLs from a runtime manifest, and then discovered the cleaner source entirely: the UN team's `PPgp/wpp2024` package on GitHub. Pinned a commit, streamed and filtered to Gambia. The blocker turned into a more citable, more reproducible pipeline.",
       "The PyMC conda environment failed mid-install with 'No space left on device', the disk was at 50 MB. I cleared regenerable caches, confirmed system Python already had numpy/scipy/pandas, and installed PyMC lean via pip into system Python rather than the multi-GB conda toolchain. The Bayesian model that 'needed' conda ran fine on a 200-line pip install.",
-      "The first Bayesian fit would not converge. The 101-dimensional Dirichlet plus a free a_x left a ridge in the posterior. Fixing a_x at the empirical mean (the classical definition) dropped max r-hat from ~1.02 to 1.010 and lifted the effective sample size into the thousands for the parameters that matter.",
+      "The first Bayesian fit would not converge. The 101-dimensional Dirichlet plus a free a_x left a ridge in the posterior. Fixing a_x at the empirical mean (the classical definition) removed it. The maximum r-hat is still between 1.01 and 1.02, slightly above the usual 1.01, but doubling the draws changed no forecast by more than 0.1 years.",
       "Halfway through I noticed WPP's 2023 population (2,728,905) sits about 13% above the 2024 census (around 2.42M), and runs above every historical Gambian census too. WPP was finalised before the census came out, so I rebuilt the projection on the census base.",
     ],
     weaknesses: [

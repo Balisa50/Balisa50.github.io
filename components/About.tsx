@@ -35,7 +35,7 @@ export function About() {
               in turn. My first paper on it claimed more than its test could show, so I took it down and am revising it.
             </p>
             <p>
-              The mortality forecast for The Gambia had to predict 13 years I had hidden from it. It missed by 0.65 years on average, and stayed inside its 95% range every time. Then I tried the same method on thirty countries over 29 years, and there it was often too sure of itself. The insurance model was scored on the 30% of policies it had
+              The mortality forecast for The Gambia had to predict 13 years I had hidden from it. It missed by 0.65 years on average, and stayed inside its 95% range every time. Then I tried the same method on thirty countries over 29 years, and there people often lived longer than its range allowed. The insurance model was scored on the 30% of policies it had
               never seen. One variable broke an assumption, and its page says so.
             </p>
             <p>
