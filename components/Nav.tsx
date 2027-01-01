@@ -47,16 +47,18 @@ export function Nav() {
   return (
     <header data-open={open} data-solid={solid} className={`sticky top-0 z-50 bg-background ${home ? "home-nav" : ""}`}>
       <nav aria-label="Primary" className="mx-auto flex h-16 w-full max-w-shell items-center justify-between px-5 sm:px-[4vw]">
-        <Link
-          href="/"
-          onClick={() => setOpen(false)}
-          aria-current={current === "/" ? "page" : undefined}
-          className="flex min-h-11 items-center text-[1.0625rem] font-medium tracking-[-0.02em] text-ink"
-        >
-          {PROFILE.fullName}
-        </Link>
+        {/* Home already shows my name in full, so here it is only the way back. */}
+        {current !== "/" && (
+          <Link
+            href="/"
+            onClick={() => setOpen(false)}
+            className="flex min-h-11 items-center text-[1.0625rem] font-medium tracking-[-0.02em] text-ink"
+          >
+            {PROFILE.fullName}
+          </Link>
+        )}
 
-        <ul className="hidden items-center gap-9 md:flex">
+        <ul className="ml-auto hidden items-center gap-9 md:flex">
           {LINKS.map((l) => {
             const active = inSection(current, l.href);
             return (
@@ -94,7 +96,7 @@ export function Nav() {
           aria-expanded={open}
           aria-controls="menu"
           onClick={() => setOpen((v) => !v)}
-          className="ui min-h-11 px-1 text-[1.0625rem] font-medium text-ink md:hidden"
+          className="ui ml-auto min-h-11 px-1 text-[1.0625rem] font-medium text-ink md:hidden"
         >
           {open ? "Close" : "Menu"}
         </button>
